@@ -11,6 +11,7 @@ export const FEEDBACK_APPS = {
   "futari-ios": "Futari iPhone",
   "sainbainauu-web": "Sain baina uu Web",
   "sainbainauu-app": "Sain baina uu App",
+  "zaza-app": "Zaza App",
 } as const;
 
 export type FeedbackApp = keyof typeof FEEDBACK_APPS;
