@@ -514,7 +514,7 @@ export const en = {
         {
           name: "Launch Website",
           description:
-            "A single-page site for a small business: what you do, where you are, what it costs, and how to reach you.",
+            "A single-page site for a business: what you do, where you are, what it costs, and how to reach you.",
           price: "¥30,000–88,000",
           timeline: "1–2 weeks",
           features: [
