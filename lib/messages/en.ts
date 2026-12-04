@@ -350,9 +350,9 @@ export const en = {
           description: "Improving this website’s design, UX, and performance.",
         },
         "local-business": {
-          title: "Small Business Website",
+          title: "Local Shop Website",
           description:
-            "A simple and practical website for independent shops and small local businesses.",
+            "A simple and practical website for independent shops and local businesses.",
         },
       },
     },
@@ -645,7 +645,7 @@ export const en = {
 
     availabilityLabel: "Available for New Projects",
     availability:
-      "From the face of your business to booking and admin systems — helping small businesses get chosen, and work lighter.",
+      "From the face of your business to booking and admin systems — helping businesses get chosen, and work lighter.",
 
     form: {
       nameLabel: "Name",
