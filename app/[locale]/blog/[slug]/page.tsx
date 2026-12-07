@@ -124,7 +124,7 @@ export default async function BlogDetailPage({
   const post = await getBlogPost(slug, locale);
   if (!post) notFound();
 
-  // [FIX] notFound() 後の型を明示的に確定させる
+  // notFound() 後の型を明示的に確定させる
   const currentPost = post;
 
   const processed = await remark().use(html, { sanitize: true }).process(currentPost.content);
@@ -180,7 +180,7 @@ export default async function BlogDetailPage({
               <div className="space-y-6 sm:space-y-8">
                 <BlogPostHero post={currentPost} locale={locale} />
 
-                {/* [mobile-toc] hero直下に表示 */}
+                {/* mobile の目次: hero直下に表示 */}
                 <div className="lg:hidden">
                   <BlogPostTOC headings={headings} locale={locale} mode="mobile" />
                 </div>
@@ -198,7 +198,7 @@ export default async function BlogDetailPage({
                 <RelatedPostsRow posts={related} locale={locale} />
               </div>
 
-              {/* [desktop-toc] 右サイドのみ */}
+              {/* desktop の目次: 右サイドのみ */}
               <aside className="hidden lg:block">
                 <BlogPostTOC headings={headings} locale={locale} mode="desktop" />
               </aside>

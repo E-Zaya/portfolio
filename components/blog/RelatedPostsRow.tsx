@@ -8,7 +8,6 @@ import {
 } from "@/components/blog/blog-utils";
 
 type Props = {
-  // [FIX] props統一
   posts: PostMeta[];
   locale: Locale;
   // 見出し。省略時は「関連記事」
