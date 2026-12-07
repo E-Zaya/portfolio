@@ -8,8 +8,8 @@ import {
 
 const resend = new Resend(process.env.RESEND_API_KEY);
 
-function corsHeaders(origin: string | null): HeadersInit {
-  if (!origin || !isAllowedOrigin(origin)) return {};
+function corsHeaders(origin: string | null, selfHost: string): HeadersInit {
+  if (!origin || !isAllowedOrigin(origin, selfHost)) return {};
   return {
     "Access-Control-Allow-Origin": origin,
     "Access-Control-Allow-Methods": "POST, OPTIONS",
@@ -21,17 +21,19 @@ function corsHeaders(origin: string | null): HeadersInit {
 
 export function OPTIONS(req: Request) {
   const origin = req.headers.get("origin");
-  if (!isAllowedOrigin(origin)) return new Response(null, { status: 403 });
-  return new Response(null, { status: 204, headers: corsHeaders(origin) });
+  const selfHost = new URL(req.url).host;
+  if (!isAllowedOrigin(origin, selfHost)) return new Response(null, { status: 403 });
+  return new Response(null, { status: 204, headers: corsHeaders(origin, selfHost) });
 }
 
 export async function POST(req: Request) {
   const origin = req.headers.get("origin");
-  const headers = corsHeaders(origin);
+  const selfHost = new URL(req.url).host;
+  const headers = corsHeaders(origin, selfHost);
   const reply = (body: object, status = 200) =>
     Response.json(body, { status, headers });
 
-  if (!isAllowedOrigin(origin)) {
+  if (!isAllowedOrigin(origin, selfHost)) {
     return reply({ ok: false, error: "Origin not allowed." }, 403);
   }
 

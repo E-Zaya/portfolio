@@ -100,17 +100,25 @@ export function parseFeedback(body: unknown): ParseResult {
   };
 }
 
-/** ブラウザからの送信を受けてよいサイト。Native アプリは Origin を付けない */
-export function isAllowedOrigin(origin: string | null): boolean {
+/** vercel.app のうち、送信を受けてよい Web 版の本番 URL */
+const VERCEL_APP_HOSTS = new Set(["type-mon.vercel.app", "sain-baina-uu.vercel.app"]);
+
+/**
+ * ブラウザからの送信を受けてよいサイト。Native アプリは Origin を付けない。
+ * *.vercel.app を丸ごと通すと誰でも自分の Vercel から送れるので、
+ * vercel.app は名前を決め打ちし、preview はこのサイト自身 (selfHost) だけ通す。
+ */
+export function isAllowedOrigin(origin: string | null, selfHost?: string): boolean {
   if (!origin) return true;
   try {
-    const { protocol, hostname } = new URL(origin);
+    const { protocol, hostname, host } = new URL(origin);
     if (hostname === "localhost" || hostname === "127.0.0.1") return true;
     if (protocol !== "https:") return false;
+    if (selfHost && host === selfHost) return true;
     return (
       hostname === "ezaya.dev" ||
       hostname.endsWith(".ezaya.dev") ||
-      hostname.endsWith(".vercel.app")
+      VERCEL_APP_HOSTS.has(hostname)
     );
   } catch {
     return false;

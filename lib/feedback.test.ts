@@ -45,6 +45,11 @@ describe("isAllowedOrigin", () => {
     expect(isAllowedOrigin("http://type-mon.vercel.app")).toBe(false);
     expect(isAllowedOrigin("garbage")).toBe(false);
   });
+  it("知らない vercel.app は断り、このサイト自身の preview は通す", () => {
+    expect(isAllowedOrigin("https://evil.vercel.app")).toBe(false);
+    expect(isAllowedOrigin("https://portfolio-abc.vercel.app", "portfolio-abc.vercel.app")).toBe(true);
+    expect(isAllowedOrigin("https://evil.vercel.app", "portfolio-abc.vercel.app")).toBe(false);
+  });
 });
 
 describe("isRateLimited", () => {
