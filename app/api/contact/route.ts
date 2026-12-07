@@ -1,13 +1,8 @@
 import { Resend } from "resend";
+import { parseContact } from "@/lib/contact-message";
+import { isAllowedOrigin, isRateLimited } from "@/lib/feedback";
 
 const resend = new Resend(process.env.RESEND_API_KEY);
-
-type ContactPayload = {
-  name?: string;
-  email?: string;
-  message?: string;
-  company?: string;
-};
 
 function escapeHtml(value: string) {
   return value
@@ -19,37 +14,45 @@ function escapeHtml(value: string) {
 }
 
 export async function POST(req: Request) {
+  if (!isAllowedOrigin(req.headers.get("origin"), new URL(req.url).host)) {
+    return Response.json({ ok: false, error: "Origin not allowed." }, { status: 403 });
+  }
+
+  let body: unknown;
   try {
-    const body = (await req.json()) as ContactPayload;
+    body = await req.json();
+  } catch {
+    return Response.json({ ok: false, error: "Invalid JSON." }, { status: 400 });
+  }
 
-    const name = body.name?.trim() ?? "";
-    const email = body.email?.trim() ?? "";
-    const message = body.message?.trim() ?? "";
-    const company = body.company?.trim() ?? "";
+  const parsed = parseContact(body);
+  if (!parsed.ok) {
+    return Response.json({ ok: false, error: parsed.error }, { status: 400 });
+  }
+  if ("drop" in parsed) return Response.json({ ok: true });
 
-    if (company) {
-      return Response.json({ ok: true });
-    }
+  const ip =
+    req.headers.get("x-forwarded-for")?.split(",")[0]?.trim() ||
+    req.headers.get("x-real-ip") ||
+    "unknown";
+  if (isRateLimited(`contact:${ip}`)) {
+    return Response.json(
+      { ok: false, error: "Too many messages. Try again later." },
+      { status: 429 },
+    );
+  }
 
-    if (!name || !email || !message) {
-      return Response.json(
-        { ok: false, error: "Missing required fields." },
-        { status: 400 },
-      );
-    }
+  const to = process.env.CONTACT_TO_EMAIL;
+  if (!to) {
+    console.error("[contact] Missing CONTACT_TO_EMAIL");
+    return Response.json({ ok: false, error: "Failed to send email." }, { status: 500 });
+  }
+  const from =
+    process.env.CONTACT_FROM_EMAIL || "Portfolio Contact <onboarding@resend.dev>";
 
-    const to = process.env.CONTACT_TO_EMAIL;
-    const from =
-      process.env.CONTACT_FROM_EMAIL ||
-      "Portfolio Contact <onboarding@resend.dev>";
+  const { name, email, message } = parsed.contact;
 
-    if (!to) {
-      return Response.json(
-        { ok: false, error: "Missing CONTACT_TO_EMAIL." },
-        { status: 500 },
-      );
-    }
-
+  try {
     const { data, error } = await resend.emails.send({
       from,
       to,
@@ -67,30 +70,14 @@ export async function POST(req: Request) {
         </div>
       `,
     });
-
-    if (error) {
+    if (error || !data?.id) {
       console.error("[contact] Resend error:", error);
-      return Response.json(
-        {
-          ok: false,
-          error: error.message || "Failed to send email.",
-        },
-        { status: 500 },
-      );
+      return Response.json({ ok: false, error: "Failed to send email." }, { status: 502 });
     }
-
-    if (!data?.id) {
-      return Response.json(
-        { ok: false, error: "Failed to send email." },
-        { status: 500 },
-      );
-    }
-
-    return Response.json({ ok: true });
-  } catch {
-    return Response.json(
-      { ok: false, error: "Failed to send email." },
-      { status: 500 },
-    );
+  } catch (error) {
+    console.error("[contact] send failed:", error);
+    return Response.json({ ok: false, error: "Failed to send email." }, { status: 502 });
   }
+
+  return Response.json({ ok: true });
 }
