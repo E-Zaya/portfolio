@@ -645,7 +645,7 @@ export const en = {
 
     availabilityLabel: "Available for New Projects",
     availability:
-      "From the face of your business to booking and admin systems — helping small businesses get chosen, and work lighter.",
+      "Websites, business systems, and mobile apps. As a developer who builds and ships my own apps, I take full responsibility for your project from planning to launch.",
 
     form: {
       nameLabel: "Name",
