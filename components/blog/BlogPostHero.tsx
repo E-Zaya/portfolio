@@ -19,10 +19,10 @@ type Props = {
 };
 
 export default function BlogPostHero({ post, locale }: Props) {
-  // [messages] blog text
+  // blog text
   const t = getMessages(locale).blog;
 
-  // [derived] safe values
+  // safe values
   const title = getSafeTitle(post.title, t.untitled);
   const summary = getSafeSummary(post.summary, t.noSummary);
   const category = getCategoryLabel(
@@ -30,13 +30,13 @@ export default function BlogPostHero({ post, locale }: Props) {
     locale,
     t.uncategorized,
   );
-  // [FIX] 詳細ページでは本文込みで読了時間を計算
+  // 詳細ページでは本文込みで読了時間を計算
   const readTime = getPostReadingMinutes(post);
   const formattedDate = formatPostDate(post.date, locale) ?? t.noDate;
 
   return (
     <section className="space-y-5 md:space-y-7">
-      {/* [topbar] mobileでは縦積み / desktopでは横並び */}
+      {/* mobileでは縦積み / desktopでは横並び */}
       <div className="flex flex-col gap-3 sm:gap-4">
         <div>
           <Link
@@ -78,7 +78,7 @@ export default function BlogPostHero({ post, locale }: Props) {
         </nav>
       </div>
 
-      {/* [cover] article cover */}
+      {/* article cover */}
       {post.cover && (
         <div className="relative h-[180px] w-full overflow-hidden rounded-md border border-border bg-card sm:h-[220px] md:h-[280px] lg:h-[320px]">
           <Image
@@ -99,7 +99,7 @@ export default function BlogPostHero({ post, locale }: Props) {
         </div>
       )}
 
-      {/* [header] title + meta */}
+      {/* title + meta */}
       <div className="space-y-3.5 md:space-y-4">
         <h1 className="max-w-4xl text-2xl font-semibold sm:text-3xl text-foreground">
           {title}
@@ -119,7 +119,7 @@ export default function BlogPostHero({ post, locale }: Props) {
         </div>
       </div>
 
-      {/* [summary] short intro */}
+      {/* short intro */}
       <p className="max-w-xl text-base text-soft">
         {summary}
       </p>

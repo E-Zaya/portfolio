@@ -15,7 +15,7 @@ export function stripMarkup(value: string): string {
     .trim();
 }
 
-// [FIX] YYYY-MM-DD を安全に解釈して timezone ずれを防ぐ
+// YYYY-MM-DD を安全に解釈して timezone ずれを防ぐ
 export function parsePostDate(date: string): Date | null {
   if (!date?.trim()) return null;
 
@@ -128,7 +128,7 @@ export function getRelatedPosts(
         Boolean(currentPost.category) &&
         normalizeCategoryKey(post.category) === currentCategoryKey;
 
-      // [FIX] 関連記事の並び順でも安全な日付パースを使う
+      // 関連記事の並び順でも安全な日付パースを使う
       const timestamp = parsePostDate(post.date)?.getTime() ?? 0;
 
       return {

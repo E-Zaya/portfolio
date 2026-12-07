@@ -54,7 +54,7 @@ export default function Button(props: ButtonProps | LinkProps) {
   const classes = cn(
     baseClass,
     variants[variant],
-    sizes[size],           // ← sizeを適用
+    sizes[size],
     className
   );
 

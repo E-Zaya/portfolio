@@ -5,17 +5,15 @@ import { getMessages, type Locale } from "@/lib/i18n";
 import { truncateText } from "@/components/blog/blog-utils";
 
 export type BlogHeading = {
-  // [FIX] TOC型統一
   id: string;
   text: string;
   level: 2 | 3;
 };
 
 type Props = {
-  // [FIX] props統一
   headings: BlogHeading[];
   locale: Locale;
-  // [FIX] mobile / desktop の両方で mount されても observer が二重起動しないようにする
+  // mobile / desktop の両方で mount されても observer が二重起動しないようにする
   mode?: "all" | "mobile" | "desktop";
 };
 
@@ -23,7 +21,7 @@ export default function BlogPostTOC({ headings, locale, mode = "all" }: Props) {
   const t = getMessages(locale).blog;
   const [active, setActive] = useState("");
 
-  // [FIX] 現在の表示モードでだけ active tracking を有効にする
+  // 現在の表示モードでだけ active tracking を有効にする
   const shouldTrackActiveHeading = useMemo(() => {
     if (typeof window === "undefined") return true;
     const isDesktop = window.matchMedia("(min-width: 1024px)").matches;
@@ -34,7 +32,7 @@ export default function BlogPostTOC({ headings, locale, mode = "all" }: Props) {
   }, [mode]);
 
   useEffect(() => {
-    // [FIX] 非表示側の TOC では observer を起動しない
+    // 非表示側の TOC では observer を起動しない
     if (!headings.length || !shouldTrackActiveHeading) return;
 
     const observer = new IntersectionObserver(
