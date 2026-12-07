@@ -113,18 +113,20 @@ export default function FeedbackForm({
   const [message, setMessage] = useState("");
   const openedAt = useRef(0);
   const textRef = useRef<HTMLTextAreaElement>(null);
-  const [fromPage, setFromPage] = useState(page);
 
   useEffect(() => {
     openedAt.current = Date.now();
-    // ezaya.dev 内のリンクから来たときは、どのページから来たかを添える
-    if (!page && appId === "portfolio" && document.referrer) {
-      try {
-        const ref = new URL(document.referrer);
-        if (ref.host === location.host) setFromPage(ref.pathname);
-      } catch {}
-    }
-  }, [page, appId]);
+  }, []);
+
+  // ezaya.dev 内のリンクから来たときは、どのページから来たかを添える
+  function sourcePage(): string {
+    if (page || appId !== "portfolio" || !document.referrer) return page;
+    try {
+      const ref = new URL(document.referrer);
+      if (ref.host === location.host) return ref.pathname;
+    } catch {}
+    return page;
+  }
 
   async function submit(formData: FormData) {
     setState("sending");
@@ -141,7 +143,7 @@ export default function FeedbackForm({
           website: String(formData.get("website") || ""),
           version,
           os,
-          page: fromPage,
+          page: sourcePage(),
           locale,
           elapsedMs: Date.now() - openedAt.current,
         }),
