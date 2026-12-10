@@ -47,7 +47,11 @@ const CONTENT: Record<
         body: "運営者が配布するアプリ「Zaza」は、学習の記録(答えた問題、連続日数、設定)を端末の中だけに保存し、外部へ送信しません。アカウント登録、広告、アクセス解析はありません。外部へ送信されるのは、アプリの「Feedback を送る」からご自身で送信した場合だけで、内容は 1 のとおりです(書いた文章、任意のメールアドレス、アプリの版、機種)。毎日のお知らせは端末の中で予約され、外部のサーバーを使いません。",
       },
       {
-        heading: "6. お問い合わせ",
+        heading: "6. アプリ「超やさしい筋トレ」",
+        body: "運営者が配布するアプリ「超やさしい筋トレ」は、トレーニングの記録(種目、重さ、回数、日付、設定)を端末の中だけに保存し、外部へ送信しません。アカウント登録、広告、アクセス解析はなく、アプリから運営者へ送られる情報はありません。記録をファイルに書き出すときの保存先は、ご自身で選びます。有料パックの購入は Apple の App Store を通じて行われ、支払いの情報を運営者が受け取ることはありません。",
+      },
+      {
+        heading: "7. お問い合わせ",
         body: "個人情報の訂正・削除のご依頼やご質問は、フッター記載のメールアドレスまたは電話番号までご連絡ください。",
       },
     ],
@@ -79,7 +83,11 @@ const CONTENT: Record<
         body: "The Zaza app, distributed by the site owner, keeps your study record (answered questions, streak, and settings) only on your device and does not send it anywhere. It has no account, no ads, and no analytics. Data leaves the app only when you choose to send feedback from \"Feedback を送る\", and it is the data described in section 1 (your message, an optional email address, the app version, and the device model). Daily reminders are scheduled on the device and use no external server.",
       },
       {
-        heading: "6. Contact",
+        heading: "6. The 超やさしい筋トレ app",
+        body: "The 超やさしい筋トレ app (a workout log), distributed by the site owner, keeps your workout record (exercises, weights, reps, dates, and settings) only on your device and does not send it anywhere. It has no account, no ads, and no analytics, and the app sends nothing to the site owner. When you export your record to a file, you choose where it is saved. Paid packs are bought through Apple's App Store, and the site owner does not receive your payment details.",
+      },
+      {
+        heading: "7. Contact",
         body: "To request correction or deletion of your information, or for any questions, please reach out via the email address or phone number in the footer.",
       },
     ],
@@ -111,7 +119,11 @@ const CONTENT: Record<
         body: "Сайтын эзэмшигчийн гаргасан «Zaza» хэрэглүүр нь суралцсан тэмдэглэл (хариулсан асуулт, дараалсан өдөр, тохиргоо)-ийг зөвхөн таны төхөөрөмж дотор хадгалах бөгөөд гадагш илгээдэггүй. Бүртгэл, зар сурталчилгаа, аналитик байхгүй. Зөвхөн «Feedback を送る» хэсгээс та өөрөө илгээсэн үед 1-д дурдсан мэдээлэл (бичсэн агуулга, хүсвэл үлдээсэн цахим шуудангийн хаяг, хэрэглүүрийн хувилбар, төхөөрөмжийн загвар) илгээгдэнэ. Өдөр тутмын сануулга нь төхөөрөмж дотор товлогддог бөгөөд гадны сервер ашигладаггүй.",
       },
       {
-        heading: "6. Холбоо барих",
+        heading: "6. «超やさしい筋トレ» хэрэглүүр",
+        body: "Сайтын эзэмшигчийн гаргасан «超やさしい筋トレ» хэрэглүүр нь дасгалын тэмдэглэл (дасгал, жин, давталт, огноо, тохиргоо)-ийг зөвхөн таны төхөөрөмж дотор хадгалах бөгөөд гадагш илгээдэггүй. Бүртгэл, зар сурталчилгаа, аналитик байхгүй. Хэрэглүүр сайтын эзэмшигч рүү ямар ч мэдээлэл илгээдэггүй. Тэмдэглэлээ файл болгон хадгалах үед хадгалах газрыг та өөрөө сонгоно. Төлбөртэй багцыг Apple-ийн App Store-оор худалдан авах бөгөөд төлбөрийн мэдээллийг сайтын эзэмшигч хүлээн авдаггүй.",
+      },
+      {
+        heading: "7. Холбоо барих",
         body: "Мэдээллээ засуулах, устгуулах хүсэлт болон асуултаа footer дэх имэйл хаяг эсвэл утасны дугаараар илгээнэ үү.",
       },
     ],
