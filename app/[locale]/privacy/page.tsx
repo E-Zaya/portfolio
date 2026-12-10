@@ -22,7 +22,7 @@ const CONTENT: Record<
 > = {
   ja: {
     title: "プライバシーポリシー",
-    updated: "最終更新日: 2026年11月28日",
+    updated: "最終更新日: 2026年12月10日",
     intro:
       "本サイト(ezaya.dev、以下「当サイト」)における個人情報の取り扱いについて、以下のとおり定めます。",
     sections: [
@@ -43,14 +43,18 @@ const CONTENT: Record<
         body: "当サイトはVercel Analyticsを利用しています。これは個人を特定しない形でページ閲覧状況を計測するもので、Cookieによる横断的な追跡は行いません。",
       },
       {
-        heading: "5. お問い合わせ",
+        heading: "5. アプリ「Zaza」",
+        body: "運営者が配布するアプリ「Zaza」は、学習の記録(答えた問題、連続日数、設定)を端末の中だけに保存し、外部へ送信しません。アカウント登録、広告、アクセス解析はありません。外部へ送信されるのは、アプリの「Feedback を送る」からご自身で送信した場合だけで、内容は 1 のとおりです(書いた文章、任意のメールアドレス、アプリの版、機種)。毎日のお知らせは端末の中で予約され、外部のサーバーを使いません。",
+      },
+      {
+        heading: "6. お問い合わせ",
         body: "個人情報の訂正・削除のご依頼やご質問は、フッター記載のメールアドレスまたは電話番号までご連絡ください。",
       },
     ],
   },
   en: {
     title: "Privacy Policy",
-    updated: "Last updated: November 28, 2026",
+    updated: "Last updated: December 10, 2026",
     intro:
       "This page explains how personal information is handled on this website (ezaya.dev).",
     sections: [
@@ -71,14 +75,18 @@ const CONTENT: Record<
         body: "This site uses Vercel Analytics, which measures page views without identifying individuals and does not use cross-site tracking cookies.",
       },
       {
-        heading: "5. Contact",
+        heading: "5. The Zaza app",
+        body: "The Zaza app, distributed by the site owner, keeps your study record (answered questions, streak, and settings) only on your device and does not send it anywhere. It has no account, no ads, and no analytics. Data leaves the app only when you choose to send feedback from \"Feedback を送る\", and it is the data described in section 1 (your message, an optional email address, the app version, and the device model). Daily reminders are scheduled on the device and use no external server.",
+      },
+      {
+        heading: "6. Contact",
         body: "To request correction or deletion of your information, or for any questions, please reach out via the email address or phone number in the footer.",
       },
     ],
   },
   mn: {
     title: "Нууцлалын бодлого",
-    updated: "Сүүлд шинэчилсэн: 2026 оны 11-р сарын 28",
+    updated: "Сүүлд шинэчилсэн: 2026 оны 12-р сарын 10",
     intro:
       "Энэ хуудсанд тус вэбсайт (ezaya.dev) дээрх хувийн мэдээллийн боловсруулалтыг тайлбарлав.",
     sections: [
@@ -99,7 +107,11 @@ const CONTENT: Record<
         body: "Тус сайт Vercel Analytics ашигладаг. Энэ нь хувь хүнийг таниулахгүйгээр хуудасны үзэлтийг хэмждэг бөгөөд хөндлөн мөрдөх cookie ашигладаггүй.",
       },
       {
-        heading: "5. Холбоо барих",
+        heading: "5. «Zaza» хэрэглүүр",
+        body: "Сайтын эзэмшигчийн гаргасан «Zaza» хэрэглүүр нь суралцсан тэмдэглэл (хариулсан асуулт, дараалсан өдөр, тохиргоо)-ийг зөвхөн таны төхөөрөмж дотор хадгалах бөгөөд гадагш илгээдэггүй. Бүртгэл, зар сурталчилгаа, аналитик байхгүй. Зөвхөн «Feedback を送る» хэсгээс та өөрөө илгээсэн үед 1-д дурдсан мэдээлэл (бичсэн агуулга, хүсвэл үлдээсэн цахим шуудангийн хаяг, хэрэглүүрийн хувилбар, төхөөрөмжийн загвар) илгээгдэнэ. Өдөр тутмын сануулга нь төхөөрөмж дотор товлогддог бөгөөд гадны сервер ашигладаггүй.",
+      },
+      {
+        heading: "6. Холбоо барих",
         body: "Мэдээллээ засуулах, устгуулах хүсэлт болон асуултаа footer дэх имэйл хаяг эсвэл утасны дугаараар илгээнэ үү.",
       },
     ],
