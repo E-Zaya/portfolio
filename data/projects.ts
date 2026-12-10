@@ -57,8 +57,8 @@ export const projectItems = [
     kind: "client",
   },
   {
-    // ホームのピックアップは kind:"client" の先頭2件 —
-    // Overlandより公式サイトを見せたいので、この順序を維持すること
+    // ホームのピックアップは kind:"client" の先頭3件 —
+    // Overlandより公式サイトを先に見せたいので、この順序を維持すること
     slug: "odootech-website",
     category: "website",
     image: "/project-images/odootech-web-hero.png",

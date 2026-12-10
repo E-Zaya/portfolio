@@ -697,46 +697,6 @@ html.light .mouse-glow::before {
 
 /* ホームのセクション縦リズム: 隣接セクションと合算して
    コンテンツ間が常に約7rem(デスクトップ)になるよう統一 */
-.home-story-intro {
-  padding-block: 4rem 3.5rem;
-}
-
-.home-statement-highlight {
-  position: relative;
-  isolation: isolate;
-}
-
-.home-statement-title {
-  text-wrap: balance;
-}
-
-.home-statement-highlight::after {
-  content: "";
-  position: absolute;
-  z-index: -1;
-  left: 50%;
-  bottom: 0.08em;
-  width: min(78%, 22rem);
-  height: 0.22em;
-  border-radius: 0.08em;
-  background: var(--marker);
-  transform: translateX(-50%) rotate(-0.5deg);
-}
-
-.home-outcome-link {
-  background: color-mix(in srgb, var(--card) 46%, transparent);
-  transition:
-    border-color 180ms ease,
-    background 180ms ease,
-    transform 180ms ease;
-}
-
-.home-outcome-link:hover {
-  border-color: color-mix(in srgb, var(--accent-2) 44%, var(--border));
-  background: color-mix(in srgb, var(--card-strong) 62%, transparent);
-  transform: translateY(-2px);
-}
-
 .home-story-section {
   padding-block: 3.5rem;
 }
@@ -756,7 +716,6 @@ html.light .mouse-glow::before {
 }
 
 .home-projects-board,
-.home-services-board,
 .home-contact-panel {
   border: 1px solid color-mix(in srgb, var(--foreground) 14%, transparent);
   border-radius: var(--radius-lg);
@@ -804,76 +763,6 @@ html.light .mouse-glow::before {
   position: relative;
 }
 
-#home-services {
-  scroll-margin-top: 2rem;
-}
-
-.home-services-board {
-  position: relative;
-}
-
-.home-services-board::before {
-  content: "";
-  position: absolute;
-  inset: 0;
-  pointer-events: none;
-  background: linear-gradient(
-    90deg,
-    transparent,
-    color-mix(in srgb, var(--accent-2) 11%, transparent),
-    transparent
-  );
-  opacity: 0.7;
-}
-
-.home-service-tier {
-  isolation: isolate;
-  border-top: 1px solid var(--border-soft);
-  transition:
-    background 220ms ease,
-    transform 220ms ease;
-}
-
-.home-service-tier:first-child {
-  border-top: 0;
-}
-
-.home-service-tier::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  z-index: -1;
-  pointer-events: none;
-  background: linear-gradient(
-    180deg,
-    color-mix(in srgb, var(--foreground) 4%, transparent),
-    transparent 42%
-  );
-  opacity: 0;
-  transition: opacity 220ms ease;
-}
-
-.home-service-tier:hover::after {
-  opacity: 1;
-}
-
-.home-service-tier-featured {
-  background: color-mix(in srgb, var(--accent-2) 7%, transparent);
-  box-shadow: inset 0 2px 0 var(--accent-2);
-}
-
-.home-service-recommended {
-  border: 1px solid color-mix(in srgb, var(--accent-2) 36%, transparent);
-  background: color-mix(in srgb, var(--accent-2) 12%, transparent);
-  color: var(--accent-2);
-}
-
-.home-service-tier-featured .home-service-icon {
-  border-color: color-mix(in srgb, var(--accent-2) 38%, var(--border));
-  background: color-mix(in srgb, var(--accent-2) 13%, transparent);
-  color: var(--accent-2);
-}
-
 .home-contact-section {
   padding-top: 3.5rem;
   padding-bottom: 6rem;
@@ -900,21 +789,6 @@ html.light .mouse-glow::before {
   opacity: 0.72;
 }
 
-@media (min-width: 48rem) {
-  .home-service-tier {
-    border-top: 0;
-    border-left: 1px solid var(--border-soft);
-  }
-
-  .home-service-tier:first-child {
-    border-left: 0;
-  }
-
-  .home-service-tier:hover {
-    transform: translateY(-3px);
-  }
-}
-
 @media (min-width: 64rem) {
   .home-project-billboard {
     border-top: 0;
@@ -927,10 +801,6 @@ html.light .mouse-glow::before {
 }
 
 @media (max-width: 47.999rem) {
-  .home-story-intro {
-    padding-block: 3rem 2.5rem;
-  }
-
   .home-story-section {
     padding-block: 2.5rem;
   }
@@ -941,23 +811,16 @@ html.light .mouse-glow::before {
   }
 
   .home-projects-board,
-  .home-services-board,
   .home-contact-panel {
     border-radius: var(--radius-md);
   }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .home-service-tier,
   .home-services-link,
   .home-inline-link,
-  .home-outcome-link,
   .home-project-arrow {
     transition: none;
-  }
-
-  .home-service-tier:hover {
-    transform: none;
   }
 }
 
@@ -1532,17 +1395,6 @@ html[data-loading] .site-content {
 /* ── Before/After デモセクション(ホーム) ──
    架空のカフェの「よくあるページ vs Zayaがつくる顔」を1枚のブラウザ枠に
    重ね、仕切りのドラッグで見比べさせる */
-
-/* Hero直上に6remの余白が既にあるため、上は詰めて下だけリズムに乗せる */
-.home-ba-section {
-  padding-block: 0 2.5rem;
-}
-
-@media (min-width: 48rem) {
-  .home-ba-section {
-    padding-block: 0 3.5rem;
-  }
-}
 
 .ba-root {
   touch-action: pan-y;

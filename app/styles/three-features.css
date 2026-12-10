@@ -48,8 +48,7 @@
   gap: 0.2rem 1rem;
   margin-top: 0.4rem;
 }
-.real-work-links a,
-.brief-plan-link {
+.real-work-links a {
   display: inline-flex;
   align-items: center;
   gap: 0.4rem;
@@ -57,12 +56,7 @@
   font-size: var(--text-xs);
   color: var(--accent-2);
 }
-.brief-plan-link {
-  justify-content: space-between;
-  margin-top: 1rem;
-}
-.real-work-links a:hover,
-.brief-plan-link:hover {
+.real-work-links a:hover {
   text-decoration: underline;
   text-underline-offset: 4px;
 }
@@ -141,8 +135,7 @@
   color: var(--accent-2);
 }
 .compact-menu-panel :focus-visible,
-.real-work-showcase :focus-visible,
-.brief-plan-link:focus-visible {
+.real-work-showcase :focus-visible {
   outline: 2px solid var(--accent-2);
   outline-offset: 3px;
 }
