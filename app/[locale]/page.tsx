@@ -1,3 +1,4 @@
+import AppsShowcase from "@/components/home/AppsShowcase";
 import BeforeAfterShowcase from "@/components/home/BeforeAfterShowcase";
 import Hero from "@/components/home/Hero";
 import HomeSalesOverview from "@/components/home/HomeSalesOverview";
@@ -18,6 +19,7 @@ export default async function HomePage({
   return (
     <div className="home-page">
       <Hero locale={locale} />
+      <AppsShowcase locale={locale} />
       <BeforeAfterShowcase locale={locale} />
       <HomeSalesOverview locale={locale} />
     </div>
