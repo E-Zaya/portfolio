@@ -1,3 +1,5 @@
+import type { AppPrice, AppSlug } from "@/data/apps";
+
 export type HeroKpi = {
   label: string;
   value: string;
@@ -169,6 +171,54 @@ export type ProjectsContent = {
   wip: {
     items: Record<string, WipMessageItem>;
   };
+};
+
+export type AppMessageItem = {
+  name: string;
+  /** 何のアプリかを短く。ほかのアプリの一覧とページの title に使う */
+  kind: string;
+  /** ひとこと。App Store のサブタイトルに合わせる */
+  tagline: string;
+  /** 2〜3文の説明。ホームとアプリのページの書き出し */
+  summary: string;
+  scope: string;
+  focus: string;
+  /** 制作の裏側。書けることがあるアプリだけ */
+  behind?: string;
+};
+
+// 自分のアプリ (data/apps.ts) の文。ホームの段とアプリのページで使う
+export type AppsContent = {
+  /** ホームの見出しと説明 */
+  title: string;
+  description: string;
+  statusReleased: string;
+  statusComing: string;
+  /** アプリのページへのリンク */
+  detailLink: string;
+  storeLink: string;
+  webLink: string;
+  /** 公開前のアプリのページに、App Store のボタンの代わりに出す文 */
+  comingNote: string;
+  /** ストア画像の一覧の読み上げ名 */
+  shotsLabel: (name: string) => string;
+  /** ページの title */
+  metaTitle: (name: string, kind: string) => string;
+  factLabels: {
+    platform: string;
+    price: string;
+    languages: string;
+  };
+  platform: string;
+  priceLabels: Record<AppPrice, string>;
+  /** アプリの画面の言語の名前。listSeparator でつなぐ */
+  languageNames: { ja: string; en: string; mn: string };
+  listSeparator: string;
+  supportLink: string;
+  othersTitle: string;
+  contactTitle: string;
+  // data/apps.ts の slug を key にする。アプリを足したら 3 言語とも足さないと型で落ちる
+  items: Record<AppSlug, AppMessageItem>;
 };
 
 export type HeroVisualContent = {
@@ -432,6 +482,7 @@ export type Messages = {
     };
   };
 
+  apps: AppsContent;
   projects: ProjectsContent;
   blog: BlogContent;
   services: ServicesContent;
