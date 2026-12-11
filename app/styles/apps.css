@@ -1,0 +1,262 @@
+/* ══════════════════════════════════════════════════════════════
+   自分のアプリ
+   - ホームの段: components/home/AppsShowcase.tsx と AppFan.tsx
+   - アプリのページ: app/[locale]/apps/[slug]/page.tsx
+   色・影・角丸は tokens.css のトークンだけを使う
+   ══════════════════════════════════════════════════════════════ */
+
+/* 日本語の見出しとひとことは、読点・中黒などの切れ目でだけ折り返す(語の途中で切らない)。
+   1 行に収まらないほど長い語だけ overflow-wrap が折る */
+.jp-phrase {
+  word-break: keep-all;
+  overflow-wrap: anywhere;
+}
+
+/* アイコンと画像の輪郭(1px、文字色の 10%)。明るい絵が明るい地に溶けないように */
+.app-icon,
+.app-shot {
+  outline: 1px solid color-mix(in srgb, var(--foreground) 10%, transparent);
+  outline-offset: -1px;
+}
+
+.app-status-live {
+  color: var(--color-success);
+}
+
+/* ── ホーム: アプリを 1 つずつ、画面と説明を左右交互に ── */
+
+/* Hero の下に 6rem の余白がもうあるので、上は詰める。
+   下は地の色が替わる実案件の帯なので、段と段の間と同じだけ空ける */
+.home-apps-section {
+  padding-block: 0 4.5rem;
+}
+
+.app-rows {
+  display: grid;
+  gap: 4.5rem;
+  margin-top: 3rem;
+}
+
+.app-row {
+  display: grid;
+  align-items: center;
+  gap: 2.25rem;
+}
+
+/* スマホは画面の絵が先、説明が後 */
+.app-row-visual {
+  display: block;
+  order: -1;
+}
+
+@media (min-width: 48rem) {
+  .home-apps-section {
+    padding-block: 0 5.5rem;
+  }
+
+  .app-rows {
+    gap: 5.5rem;
+    margin-top: 3.5rem;
+  }
+
+  .app-row {
+    grid-template-columns: minmax(0, 5fr) minmax(0, 6fr);
+    gap: 2.5rem;
+  }
+
+  .app-row-visual {
+    order: 0;
+  }
+
+  /* 偶数の段は左右を入れ替える: 絵が左、説明が右 */
+  .app-row:nth-child(even) {
+    grid-template-columns: minmax(0, 6fr) minmax(0, 5fr);
+  }
+
+  .app-row:nth-child(even) .app-row-visual {
+    order: -1;
+  }
+}
+
+@media (min-width: 64rem) {
+  .home-apps-section {
+    padding-block: 0 7rem;
+  }
+
+  .app-rows {
+    gap: 7rem;
+  }
+
+  .app-row {
+    gap: 3.5rem;
+  }
+}
+
+/* ── 画面 3 枚の扇 ──
+   中央の 1 枚は動かさない。後ろの 2 枚が、--fan-open (0〜1) に合わせて
+   中央の裏から左右へ出て、少し傾く。--fan-open は AppFan.tsx がスクロールに合わせて書く */
+.app-fan {
+  /* 中央の画面の幅。ほかの寸法はすべてここから決まる */
+  --fan-w: min(10.25rem, 43vw);
+  /* 後ろの 2 枚が外へ出る量と下がる量(自分の幅・高さに対して)、傾き */
+  --fan-spread: 52%;
+  --fan-drop: 4%;
+  --fan-tilt: 6deg;
+  --fan-open: 0;
+  position: relative;
+  /* 画面の縦横比 560:1216 */
+  height: calc(var(--fan-w) * 2.1715);
+}
+
+@media (min-width: 48rem) {
+  .app-fan {
+    --fan-w: 10.5rem;
+    --fan-spread: 54%;
+  }
+}
+
+@media (min-width: 64rem) {
+  .app-fan {
+    --fan-w: 13.75rem;
+    --fan-spread: 62%;
+    --fan-tilt: 7deg;
+  }
+}
+
+/* 動きを減らす設定と JavaScript 無しのときは、開いた形で止めておく */
+@media (prefers-reduced-motion: reduce), (scripting: none) {
+  .app-fan {
+    --fan-open: 1 !important;
+  }
+}
+
+.app-fan-screen {
+  position: absolute;
+  top: 0;
+  left: calc(50% - var(--fan-w) / 2);
+  display: block;
+  width: var(--fan-w);
+  aspect-ratio: 560 / 1216;
+  overflow: hidden;
+  /* 端末の画面の角。ストア画像から切り出した画面には角丸(幅の 11.8%)が
+     焼き込まれているので、その少し内側で切る。トークンの段(10/14/22px)は画面の形に合わない */
+  border-radius: 12.4% / 5.71%;
+  background: var(--card-strong);
+  box-shadow: var(--shadow);
+}
+
+.app-fan-screen::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  box-shadow: inset 0 0 0 1px
+    color-mix(in srgb, var(--foreground) 10%, transparent);
+  pointer-events: none;
+}
+
+.app-fan-side {
+  transform: translate(
+      calc(var(--fan-side) * var(--fan-spread) * var(--fan-open)),
+      calc(var(--fan-drop) * var(--fan-open))
+    )
+    rotate(calc(var(--fan-side) * var(--fan-tilt) * var(--fan-open)))
+    scale(0.88);
+  will-change: transform;
+}
+
+.app-fan-left {
+  --fan-side: -1;
+}
+
+.app-fan-right {
+  --fan-side: 1;
+}
+
+/* ── アプリのページ ── */
+
+/* 下は相談のパネルが続くので、ホームのセクションと同じ間にする */
+.app-page {
+  padding-bottom: 2.5rem;
+}
+
+@media (min-width: 48rem) {
+  .app-page {
+    padding-bottom: 3.5rem;
+  }
+}
+
+/* ストア画像。スマホとタブレットは横に流し、広い画面は全部を 1 列に並べる */
+.app-shots {
+  display: flex;
+  gap: 1rem;
+  overflow-x: auto;
+  scroll-snap-type: x proximity;
+  margin-inline: -1.25rem;
+  padding-inline: 1.25rem;
+  scroll-padding-inline: 1.25rem;
+  scrollbar-width: none;
+}
+
+.app-shots:focus-visible {
+  outline: 2px solid var(--accent-2);
+  outline-offset: 4px;
+}
+
+.app-shots-item {
+  flex: 0 0 58%;
+  scroll-snap-align: start;
+}
+
+@media (min-width: 40rem) {
+  .app-shots-item {
+    flex-basis: 13.25rem;
+  }
+}
+
+@media (min-width: 64rem) {
+  .app-shots {
+    display: grid;
+    grid-auto-flow: column;
+    grid-auto-columns: minmax(0, 1fr);
+    overflow: visible;
+    margin-inline: 0;
+    padding-inline: 0;
+  }
+}
+
+.app-coming {
+  border: 1px solid var(--border);
+  background: var(--card);
+}
+
+.app-facts-row {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 1.5rem;
+  padding-block: 0.875rem;
+  border-top: 1px solid var(--border-soft);
+}
+
+.app-facts-row:last-child {
+  border-bottom: 1px solid var(--border-soft);
+}
+
+.app-others {
+  border-top: 1px solid var(--border-soft);
+}
+
+@media (hover: hover) {
+  .app-other-link:hover .app-other-name {
+    text-decoration: underline;
+    text-decoration-color: var(--accent-2);
+    text-underline-offset: 0.25em;
+  }
+}
+
+.app-other-link:focus-visible {
+  outline: 2px solid var(--accent-2);
+  outline-offset: 4px;
+  border-radius: var(--radius-sm);
+}
