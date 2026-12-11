@@ -1,0 +1,133 @@
+import type { Locale } from "@/lib/i18n";
+
+// 自分でつくって App Store に出すアプリ。ここの並び順がホームに出る順になる。
+// 名前や説明の文は lib/messages/<言語>.ts の apps.items[slug] に置く。
+//
+// App Store に出た日にやること: status を "released" に替える。
+// それだけでホームとアプリのページに「App Store で見る」が出る (出たリンクは 1 回押して確かめる)。
+export type AppStatus = "released" | "coming";
+
+// 無料 / 無料で始められてアプリ内課金あり
+export type AppPrice = "free" | "freemium";
+
+export type AppItem = {
+  /** URL に出る名前: /[locale]/apps/[slug] */
+  slug: string;
+  status: AppStatus;
+  /** App Store Connect の Apple ID。公開前から決まっている */
+  appStoreId: string;
+  /** Web 版があるもの */
+  webUrl?: string;
+  price: AppPrice;
+  /** アプリの画面の言語 */
+  languages: readonly Locale[];
+  /** ホームに出す画面 3 枚 (public/apps/<slug>/screens/<言語>/1〜3.webp) がある言語。
+      見ている言語の分が無いときは先頭の言語を出す */
+  screenLocales: readonly Locale[];
+  /** アプリのページに並べるストア画像 (public/apps/<slug>/store/<言語>/1〜n.webp) がある言語。
+      無いときは先頭の言語を出す */
+  storeLocales: readonly Locale[];
+  /** ストア画像の枚数 */
+  storeCount: number;
+};
+
+const appItemList = [
+  {
+    slug: "typemon",
+    status: "released",
+    appStoreId: "6838604757",
+    webUrl: "https://type-mon.vercel.app/",
+    price: "free",
+    languages: ["mn"],
+    screenLocales: ["mn"],
+    storeLocales: ["mn", "ja"],
+    storeCount: 5,
+  },
+  {
+    slug: "futari",
+    status: "coming",
+    appStoreId: "6838605308",
+    webUrl: "https://futari.ezaya.dev/",
+    price: "freemium",
+    languages: ["ja", "en", "mn"],
+    screenLocales: ["ja", "en", "mn"],
+    storeLocales: ["ja", "en", "mn"],
+    storeCount: 6,
+  },
+  {
+    slug: "zaza",
+    status: "coming",
+    appStoreId: "6845440044",
+    webUrl: "https://zaza-lab.ezaya.dev/",
+    price: "freemium",
+    languages: ["ja"],
+    screenLocales: ["ja"],
+    storeLocales: ["ja", "en"],
+    storeCount: 6,
+  },
+  {
+    slug: "sain-baina-uu",
+    status: "coming",
+    appStoreId: "6838605564",
+    price: "freemium",
+    languages: ["ja"],
+    screenLocales: ["ja"],
+    storeLocales: ["ja", "en"],
+    storeCount: 6,
+  },
+  {
+    slug: "kintore",
+    status: "coming",
+    appStoreId: "6845437163",
+    price: "freemium",
+    languages: ["ja"],
+    screenLocales: ["ja"],
+    storeLocales: ["ja", "en", "mn"],
+    storeCount: 5,
+  },
+] as const satisfies readonly AppItem[];
+
+export type AppSlug = (typeof appItemList)[number]["slug"];
+
+/** slug が上の 5 つのどれかだと分かっているアプリ。文を引くとき messages の apps.items[slug] にそのまま使える */
+export type AppEntry = AppItem & { slug: AppSlug };
+
+export const appItems: readonly AppEntry[] = appItemList;
+
+export function getApp(slug: string): AppEntry | undefined {
+  return appItems.find((app) => app.slug === slug);
+}
+
+// 見ている言語の画像があればそれを、無ければ先頭の言語のものを使う
+function pickLocale(available: readonly Locale[], locale: Locale): Locale {
+  return available.includes(locale) ? locale : available[0];
+}
+
+/** App Store のページ。公開中のアプリだけ */
+export function appStoreUrl(app: AppItem): string | undefined {
+  return app.status === "released"
+    ? `https://apps.apple.com/app/id${app.appStoreId}`
+    : undefined;
+}
+
+export function appIcon(app: AppItem): string {
+  return `/apps/${app.slug}/icon.webp`;
+}
+
+/** ホームに出す画面。順に 中央・左・右 */
+export function appScreens(
+  app: AppItem,
+  locale: Locale,
+): readonly [string, string, string] {
+  const base = `/apps/${app.slug}/screens/${pickLocale(app.screenLocales, locale)}`;
+  return [`${base}/1.webp`, `${base}/2.webp`, `${base}/3.webp`];
+}
+
+/** アプリのページに並べるストア画像 */
+export function appStoreShots(app: AppItem, locale: Locale): string[] {
+  const base = `/apps/${app.slug}/store/${pickLocale(app.storeLocales, locale)}`;
+  return Array.from(
+    { length: app.storeCount },
+    (_, index) => `${base}/${index + 1}.webp`,
+  );
+}

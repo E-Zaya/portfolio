@@ -1,4 +1,4 @@
-// 謎にCSSモジュールがエラーになるため、宣言ファイルを追加
+// CSS / SCSS の import を TypeScript に型として認識させる宣言
 declare module '*.css' {
   const content: Record<string, string>;
   export default content;

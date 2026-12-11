@@ -8,7 +8,6 @@ import type { PostMeta } from "@/lib/notion";
 import { getMessages, type Locale } from "@/lib/i18n";
 
 type Props = {
-  // [FIX] props統一
   posts: PostMeta[];
   tags: string[];
   locale: Locale;

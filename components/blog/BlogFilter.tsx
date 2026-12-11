@@ -3,7 +3,6 @@
 import { getMessages, type Locale } from "@/lib/i18n";
 
 type Props = {
-  // [FIX] props統一
   tags: string[];
   activeTag: string;
   onTagChange: (tag: string) => void;

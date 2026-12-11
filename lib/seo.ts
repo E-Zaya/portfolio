@@ -7,7 +7,7 @@ import {
   type Messages,
 } from "@/lib/i18n";
 
-const OG_LOCALE: Record<Locale, string> = {
+export const OG_LOCALE: Record<Locale, string> = {
   ja: "ja_JP",
   mn: "mn_MN",
   en: "en_US",

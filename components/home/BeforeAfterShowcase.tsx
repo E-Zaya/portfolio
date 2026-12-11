@@ -23,7 +23,7 @@ export default function BeforeAfterShowcase({ locale }: { locale: Locale }) {
   ];
 
   return (
-    <SectionShell className="home-ba-section">
+    <SectionShell className="home-story-section">
       <div className="mx-auto max-w-5xl">
         <div className="mx-auto max-w-3xl text-center">
           <h2 className="heading-display text-balance text-2xl leading-tight text-foreground sm:text-3xl">

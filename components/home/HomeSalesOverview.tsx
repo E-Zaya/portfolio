@@ -1,16 +1,7 @@
-import { getBriefHref, briefLabels } from "@/lib/contact-brief";
 import Image from "next/image";
-import {
-  AppWindow,
-  ArrowDown,
-  ArrowUpRight,
-  Check,
-  Building2,
-  Clock3,
-  LayoutDashboard,
-  MessageCircle,
-} from "lucide-react";
+import { ArrowUpRight, MessageCircle } from "lucide-react";
 import TrackedLink from "@/components/analytics/TrackedLink";
+import BeforeAfterShowcase from "@/components/home/BeforeAfterShowcase";
 import SectionShell from "@/components/ui/SectionShell";
 import { getConsultHref, getConsultLinkProps } from "@/lib/contact";
 import { projectItems, type ProjectItem } from "@/data/projects";
@@ -18,67 +9,19 @@ import { getMessages, type Locale } from "@/lib/i18n";
 
 const featuredClientWork: readonly ProjectItem[] = projectItems
   .filter((project) => project.kind === "client")
-  .slice(0, 2);
+  .slice(0, 3);
 
 const actionClass =
   "inline-flex min-h-11 items-center justify-center gap-2 rounded-full border px-5 py-2.5 text-sm font-bold transition hover:-translate-y-0.5 focus:outline-none focus-visible:ring-2 focus-visible:ring-[color:var(--accent-2)]";
 
-// 1ページのサイト / 会社の本格サイト / 管理画面のある業務システム
-const packageIcons = [AppWindow, Building2, LayoutDashboard] as const;
-
 export default function HomeSalesOverview({ locale }: { locale: Locale }) {
   const messages = getMessages(locale);
   const t = messages.homeOverview;
-  const packages = messages.services.packages?.items;
-  const serviceItems = packages ?? messages.services.pillars;
   const consultHref = getConsultHref(locale);
   const consultLinkProps = getConsultLinkProps(locale);
-  const statementLines = messages.services.title.split("\n");
 
   return (
     <div className="home-story">
-      <SectionShell className="home-story-intro">
-        <div className="mx-auto max-w-5xl text-center">
-          <h2 className="heading-display home-statement-title text-3xl leading-[1.2] text-foreground sm:text-4xl lg:text-4xl">
-            {statementLines.map((line, index) => (
-              <span
-                key={line}
-                className={`mx-auto block w-fit max-w-full ${
-                  index === statementLines.length - 1
-                    ? "home-statement-highlight"
-                    : ""
-                }`}
-              >
-                {line}
-              </span>
-            ))}
-          </h2>
-          <p className="mx-auto mt-7 max-w-xl text-base text-soft">
-            {messages.services.intro[0]}
-          </p>
-
-          <div className="mt-9 flex flex-col items-stretch justify-center gap-3 sm:flex-row sm:items-center">
-            {messages.services.pillars.slice(0, 2).map((pillar) => (
-              <a
-                key={pillar.name}
-                href="#home-services"
-                className="home-outcome-link group inline-flex min-h-12 items-center justify-center gap-3 rounded-full border border-border px-5 text-sm font-bold text-foreground focus:outline-none focus-visible:ring-2 focus-visible:ring-[color:var(--accent-2)]"
-              >
-                <span>{pillar.name}</span>
-                <span className="hidden font-normal text-muted md:inline">
-                  {pillar.tagline}
-                </span>
-                <ArrowDown
-                  aria-hidden
-                  size={14}
-                  className="text-[color:var(--accent-2)] transition group-hover:translate-y-0.5"
-                />
-              </a>
-            ))}
-          </div>
-        </div>
-      </SectionShell>
-
       <SectionShell className="home-story-section home-projects-section">
         <div className="mx-auto max-w-6xl">
           <div className="grid gap-7 lg:grid-cols-[minmax(0,1fr)_auto] lg:items-end">
@@ -102,7 +45,7 @@ export default function HomeSalesOverview({ locale }: { locale: Locale }) {
           </div>
 
           <div className="home-projects-board mt-10 overflow-hidden">
-            <div className="grid lg:grid-cols-2">
+            <div className="grid lg:grid-cols-3">
               {featuredClientWork.map((project) => {
                 const content = messages.projects.items[project.slug];
                 const href =
@@ -134,7 +77,7 @@ export default function HomeSalesOverview({ locale }: { locale: Locale }) {
                             src={project.image}
                             alt=""
                             fill
-                            sizes="(min-width: 1024px) 50vw, 100vw"
+                            sizes="(min-width: 1024px) 33vw, 100vw"
                             className="object-cover opacity-20 transition duration-700 group-hover:scale-[1.02]"
                           />
                         )}
@@ -142,7 +85,7 @@ export default function HomeSalesOverview({ locale }: { locale: Locale }) {
                           src={primaryImage}
                           alt=""
                           fill
-                          sizes="(min-width: 1024px) 50vw, 100vw"
+                          sizes="(min-width: 1024px) 33vw, 100vw"
                           className={
                             project.category === "app"
                               ? "object-contain p-4 transition duration-500 group-hover:scale-[1.02] sm:p-6"
@@ -163,7 +106,7 @@ export default function HomeSalesOverview({ locale }: { locale: Locale }) {
                           <h3 className="mt-1 text-xl font-bold text-foreground">
                             {content.title}
                           </h3>
-                          <p className="mt-3 line-clamp-2 max-w-xl text-sm leading-7 text-soft">
+                          <p className="mt-3 line-clamp-3 max-w-xl text-sm leading-7 text-soft">
                             {content.description}
                           </p>
                         </div>
@@ -184,11 +127,13 @@ export default function HomeSalesOverview({ locale }: { locale: Locale }) {
         </div>
       </SectionShell>
 
+      <BeforeAfterShowcase locale={locale} />
+
       <SectionShell className="home-story-section home-services-section">
         <div className="mx-auto max-w-6xl">
           <div className="relative grid gap-7 xl:grid-cols-[minmax(0,1fr)_minmax(24rem,0.72fr)] xl:items-end xl:gap-16">
             <div>
-              <h2 className="heading-display max-w-4xl text-2xl leading-tight text-foreground sm:text-3xl xl:max-w-xl">
+              <h2 className="heading-display jp-phrase max-w-4xl text-2xl leading-tight text-foreground sm:text-3xl xl:max-w-xl">
                 {t.servicesTitle}
               </h2>
             </div>
@@ -204,98 +149,6 @@ export default function HomeSalesOverview({ locale }: { locale: Locale }) {
               >
                 {t.servicesLink}
               </TrackedLink>
-            </div>
-          </div>
-
-          <div
-            id="home-services"
-            className="home-services-board mt-10 overflow-hidden"
-          >
-            <div
-              className={`relative grid ${
-                serviceItems.length === 3 ? "md:grid-cols-3" : "md:grid-cols-2"
-              }`}
-            >
-              {serviceItems.map((item, index) => {
-                const PackageIcon = packageIcons[index] ?? AppWindow;
-                const features = (
-                  "features" in item ? item.features : item.forms
-                ).slice(0, 2);
-                const recommended = "recommended" in item && item.recommended;
-                const featured =
-                  recommended || (serviceItems.length === 2 && index === 1);
-                const description =
-                  "description" in item ? item.description : item.lead;
-
-                return (
-                  <article
-                    key={item.name}
-                    className={`home-service-tier relative row-span-5 grid grid-rows-subgrid p-6 sm:p-7 ${
-                      featured ? "home-service-tier-featured" : ""
-                    }`}
-                  >
-                    {/* 行は subgrid で3枚そろえる: アイコンと印 / 名前と説明 / 価格 / 項目 / 相談 */}
-                    <div className="flex items-center justify-between gap-3">
-                      <span className="home-service-icon grid h-10 w-10 shrink-0 place-items-center rounded-sm border border-border text-muted">
-                        <PackageIcon aria-hidden size={18} strokeWidth={1.6} />
-                      </span>
-                      {recommended && (
-                        <p className="home-service-recommended rounded-full px-3 py-1 text-xs font-bold">
-                          {messages.services.packages?.recommendedLabel}
-                        </p>
-                      )}
-                    </div>
-
-                    <div className="mt-6">
-                      <h3 className="text-lg font-bold text-foreground">
-                        {item.name}
-                      </h3>
-                      <p className="mt-2 text-sm leading-6 text-muted">
-                        {description}
-                      </p>
-                    </div>
-
-                    <div className="mt-6">
-                      <p className="text-xl font-bold tabular-nums text-foreground sm:text-2xl">
-                        {item.price}
-                      </p>
-                      <p className="mt-2 flex items-center gap-2 text-xs font-semibold text-muted">
-                        <Clock3 aria-hidden size={14} strokeWidth={1.8} />
-                        {item.timeline}
-                      </p>
-                    </div>
-
-                    {features.length > 0 && (
-                      <ul className="mt-6 space-y-2 border-t border-border pt-5">
-                        {features.map((feature) => (
-                          <li
-                            key={feature}
-                            className="flex items-start gap-2.5 text-sm leading-6 text-soft"
-                          >
-                            <Check
-                              aria-hidden
-                              size={14}
-                              strokeWidth={2}
-                              className="mt-1 shrink-0 text-[color:var(--accent-2)]"
-                            />
-                            {feature}
-                          </li>
-                        ))}
-                      </ul>
-                    )}
-                    {packages && (
-                      <TrackedLink
-                        href={getBriefHref(locale, { plan: String(index) })}
-                        eventName="Home Package CTA Click"
-                        eventProperties={{ locale, package: item.name }}
-                        className="brief-plan-link self-end justify-self-start"
-                      >
-                        {briefLabels[locale].consult}
-                      </TrackedLink>
-                    )}
-                  </article>
-                );
-              })}
             </div>
           </div>
         </div>

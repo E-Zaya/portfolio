@@ -1,4 +1,5 @@
 import type { MetadataRoute } from "next";
+import { appItems } from "@/data/apps";
 import { locales } from "@/lib/i18n";
 
 const BASE_URL = "https://ezaya.dev";
@@ -19,12 +20,19 @@ const staticPages: PageConfig[] = [
   { path: "/privacy",  changeFrequency: "yearly",  priority: 0.3 },
 ];
 
+// 自分のアプリのページ (data/apps.ts)
+const appPages: PageConfig[] = appItems.map((app) => ({
+  path: `/apps/${app.slug}`,
+  changeFrequency: "monthly",
+  priority: 0.8,
+}));
+
 export default function sitemap(): MetadataRoute.Sitemap {
   const entries: MetadataRoute.Sitemap = [];
   const now = new Date();
 
   for (const locale of locales) {
-    for (const page of staticPages) {
+    for (const page of [...staticPages, ...appPages]) {
       entries.push({
         url: `${BASE_URL}/${locale}${page.path}`,
         lastModified: now,

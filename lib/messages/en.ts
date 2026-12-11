@@ -135,7 +135,7 @@ export const en = {
     projectsEyebrow: "CLIENT WORK",
     projectsTitle: "Built for real businesses and real users.",
     projectsDescription:
-      "Start with a mobile app shipped to both stores and the corporate site of Mongolia's official Odoo partner.",
+      "Start with a mobile app shipped to both stores, the corporate site of Mongolia's official Odoo partner, and a multilingual travel site.",
     projectsLink: "View all projects",
     contactEyebrow: "START A PROJECT",
     contactTitle: "Tell me the one thing slowing your business down.",
@@ -182,6 +182,98 @@ export const en = {
       role: "Chief cheerleader (sidekick)",
       description:
         "The pup peeking out from corners of this site. His job is to gently cheer you on. He barks when I slack off.",
+    },
+  },
+  // The apps I make myself (data/apps.ts). Taglines follow the App Store subtitles.
+  apps: {
+    title: "Apps I designed and built myself.",
+    description:
+      "From the idea and the design to the build and the App Store release, I do it all on my own.",
+    statusReleased: "On the App Store",
+    statusComing: "Coming soon",
+    detailLink: "Learn more",
+    storeLink: "View on the App Store",
+    webLink: "Open the web version",
+    comingNote: "Coming soon to the App Store",
+    shotsLabel: (name: string) => `${name} screenshots`,
+    metaTitle: (name: string, kind: string) => `${name}: ${kind}`,
+    factLabels: {
+      platform: "Platform",
+      price: "Price",
+      languages: "Language",
+    },
+    platform: "iPhone",
+    priceLabels: {
+      free: "Free",
+      freemium: "Free, with in-app purchases",
+    },
+    languageNames: { ja: "Japanese", en: "English", mn: "Mongolian" },
+    listSeparator: ", ",
+    supportLink: "Contact support",
+    othersTitle: "Other apps",
+    contactTitle: "An app like this, for your business too.",
+    items: {
+      typemon: {
+        name: "TypeMon",
+        kind: "Mongolian keyboard",
+        tagline: "Type in Latin, get Cyrillic",
+        summary:
+          "An iPhone keyboard for Mongolian: type in Latin letters, get Cyrillic. \"sain baina uu\" becomes \"Сайн байна уу\". When a word could go two ways, you just pick from the suggestions.",
+        scope:
+          "Concept, UI design, the conversion engine, the iPhone keyboard and the App Store release, all handled on my own.",
+        focus:
+          "Making Mongolian Cyrillic typing faster for people who are used to writing in Latin letters, while keeping the interface minimal and practical.",
+        behind:
+          "Late nights staring down the conversion table, one character at a time. It's my mother tongue, so no compromises.",
+      },
+      futari: {
+        name: "Futari",
+        kind: "Couples journal",
+        tagline: "Days together & anniversaries",
+        summary:
+          "Count your days together, keep a journal only the two of you can read, and save your anniversaries, photos and the places you want to go. No one else can see any of it.",
+        scope:
+          "Concept, UI design, the SwiftUI iPhone app and its widget, and Supabase auth and database, all handled on my own.",
+        focus:
+          "Because the app handles personal memories, I focused on both warmth and trust: clear data separation and mobile flows that feel easy enough to use every day.",
+        behind:
+          "I wanted it to feel less like 'logging data' and more like coming back home, so I kept tuning spacing, words, and small moments.",
+      },
+      zaza: {
+        name: "Zaza",
+        kind: "JLPT N1 and N2 prep",
+        tagline: "Kanji, grammar, reading, audio",
+        summary:
+          "Ten questions a day for JLPT N1 and N2. Reading, listening, kanji and grammar, with an explanation after every answer. What you miss comes back for review at the right time.",
+        scope:
+          "Learning flow, question selection and review logic, audio, and the Flutter build, all handled on my own.",
+        focus:
+          "Learning apps only matter if people come back to them, so I kept the path short: today's ten questions, weak-point review and the explanation.",
+        behind:
+          "As the question set grew, the challenge became keeping the app dense but never tiring to open.",
+      },
+      "sain-baina-uu": {
+        name: "Sain baina uu",
+        kind: "Mongolian for beginners",
+        tagline: "From Cyrillic letters to real sentences",
+        summary:
+          "A first course in Mongolian for Japanese speakers. Travel the steppe with Botgo the baby camel, from Cyrillic letters to words and real sentences. The app is in Japanese.",
+        scope:
+          "Concept, lesson content, UI design, and the Flutter build, all handled on my own.",
+        focus:
+          "So that people new to Cyrillic keep going, every word comes with a kana reading, and Botgo's steppe gets livelier the more you learn.",
+      },
+      kintore: {
+        name: "超やさしい筋トレ",
+        kind: "Workout log",
+        tagline: "A workout log with form guides",
+        summary:
+          "A workout log that beginners won't get lost in. Pick an exercise and last time's weight and reps are already filled in, so all you do is tap to log. Shiromaru the Pallas's cat demonstrates the form. The app is in Japanese.",
+        scope:
+          "Concept, UI design, Shiromaru's animated form guides, and the SwiftUI build, all handled on my own.",
+        focus:
+          "The first priority was that a beginner never gets lost. Your usual exercises are there when you open the app, and you log each set with last time in view.",
+      },
     },
   },
   projects: {
@@ -645,7 +737,7 @@ export const en = {
 
     availabilityLabel: "Available for New Projects",
     availability:
-      "From the face of your business to booking and admin systems — helping businesses get chosen, and work lighter.",
+      "Websites, business systems, and mobile apps. As a developer who builds and ships my own apps, I take full responsibility for your project from planning to launch.",
 
     form: {
       nameLabel: "Name",

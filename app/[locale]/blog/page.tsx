@@ -38,7 +38,7 @@ export default async function BlogPage({
           <div className="relative z-10">
             <nav
               aria-label={t.breadcrumbAria}
-              // [FIX] Keep only the breadcrumb and remove the oversized hero/title block.
+              // Keep only the breadcrumb and remove the oversized hero/title block.
               className="mb-5 flex flex-wrap items-center gap-2 text-sm text-soft md:mb-6"
             >
               <Link href={withLocale(locale, "/")} className="transition hover:text-foreground">
@@ -50,7 +50,7 @@ export default async function BlogPage({
               <span className="font-normal text-foreground">{t.breadcrumbBlog}</span>
             </nav>
 
-            {/* [FIX] Leave a little breathing room so the list does not start too abruptly. */}
+            {/* Leave a little breathing room so the list does not start too abruptly. */}
             <div className="pt-1 md:pt-2">
               <BlogListClient posts={posts} tags={tags} locale={locale} />
             </div>
