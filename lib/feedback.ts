@@ -7,6 +7,7 @@ export const FEEDBACK_APPS = {
   "typemon-web": "TypeMon Web",
   "typemon-ios": "TypeMon iPhone",
   "typemon-mac": "TypeMon Mac",
+  "typemon-android": "TypeMon Android",
   "futari-web": "Futari Web",
   "futari-ios": "Futari iPhone",
   "sainbainauu-web": "Sain baina uu Web",
