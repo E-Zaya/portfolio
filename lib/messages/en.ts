@@ -4,12 +4,12 @@ export const en = {
   meta: {
     title: "Zaya | Web & App Development — Get chosen, work lighter",
     description:
-      "Bookings, payments, multilingual support and more. I design, build, and stay with small businesses past launch — a trustworthy face and systems that make the daily busywork disappear. Japanese, Mongolian, English.",
+      "Bookings, payments, multilingual support and more. I design, build, and stay with shops and businesses past launch — a trustworthy face and systems that make the daily busywork disappear. Japanese, Mongolian, English.",
     pages: {
       about: {
         title: "About — Background & Skills",
         description:
-          "AI-Native Product Engineer based in Ulaanbaatar. My background, tech stack (Next.js / TypeScript), and how I approach building for small businesses. Japanese, Mongolian, English.",
+          "AI-Native Product Engineer based in Ulaanbaatar. My background, tech stack (Next.js / TypeScript), and how I approach building for shops and businesses. Japanese, Mongolian, English.",
       },
       projects: {
         title: "Projects — Websites & Web Apps",
@@ -154,7 +154,7 @@ export const en = {
     title: "Hi, I'm Zaya.",
     paragraphs: [
       "I lived in Japan for ten years, then came home to Mongolia because I wanted to become someone who truly builds things.",
-      "The people I help run small shops and small businesses. Days eaten up by booking calls, good work that somehow doesn't come across — untangling that kind of \"stuck\", with websites and apps, is my job.",
+      "The people I help run shops and businesses. Days eaten up by booking calls, good work that somehow doesn't come across — untangling that kind of \"stuck\", with websites and apps, is my job.",
       "I won't promise fireworks. What I can promise: I'll listen properly, think it through with you, and stay beside you past launch. In Japanese, Mongolian, or English.",
     ],
     signature: "— from my desk in Ulaanbaatar, Zaya",
@@ -442,9 +442,9 @@ export const en = {
           description: "Improving this website’s design, UX, and performance.",
         },
         "local-business": {
-          title: "Small Business Website",
+          title: "Local Shop Website",
           description:
-            "A simple and practical website for independent shops and small local businesses.",
+            "A simple and practical website for independent shops and local businesses.",
         },
       },
     },
@@ -606,7 +606,7 @@ export const en = {
         {
           name: "Launch Website",
           description:
-            "A single-page site for a small business: what you do, where you are, what it costs, and how to reach you.",
+            "A single-page site for a business: what you do, where you are, what it costs, and how to reach you.",
           price: "¥30,000–88,000",
           timeline: "1–2 weeks",
           features: [
