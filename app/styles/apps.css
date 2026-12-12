@@ -260,3 +260,8 @@
   outline-offset: 4px;
   border-radius: var(--radius-sm);
 }
+
+/* ── プロジェクトのページ: アプリ、実案件、制作例の 3 つのまとまり ── */
+.project-group + .project-group {
+  margin-top: 4rem;
+}
