@@ -10,7 +10,7 @@ export const ja = {
       about: {
         title: "私について — 経歴・スキル",
         description:
-          "ウランバートル拠点のAI-Native Product Engineer、Zayaの経歴、技術スタック（Next.js / TypeScript）、制作に対する考え方を紹介します。日本語・モンゴル語・英語対応。",
+          "ウランバートル拠点のDeveloper、Zayaの経歴、技術スタック（Next.js / TypeScript）、制作に対する考え方を紹介します。日本語・モンゴル語・英語対応。",
       },
       projects: {
         title: "制作実績 — Web・アプリ開発事例",
@@ -45,7 +45,7 @@ export const ja = {
     },
   },
   header: {
-    subtitle: "AI-Native Product Engineer",
+    subtitle: "Developer",
     logoAria: "トップページへ移動",
     menuAria: "メニューを開く",
   },
@@ -736,7 +736,7 @@ export const ja = {
   },
 
   footer: {
-    title: "Zaya — AI-Native Product Engineer",
+    title: "Zaya — Developer",
     subtitle: "",
     copyright: "© 2026 Designed & Built by Zaya",
     emailLabel: "メール",

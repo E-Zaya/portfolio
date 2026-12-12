@@ -9,7 +9,7 @@ export const mn = {
       about: {
         title: "Миний тухай — Туршлага, ур чадвар",
         description:
-          "Улаанбаатарт төвтэй AI-Native Product Engineer Zaya. Туршлага, техник стек (Next.js / TypeScript), бизнест зориулж бүтээх арга барил. Япон, монгол, англи хэлээр.",
+          "Улаанбаатарт төвтэй Developer Zaya. Туршлага, техник стек (Next.js / TypeScript), бизнест зориулж бүтээх арга барил. Япон, монгол, англи хэлээр.",
       },
       projects: {
         title: "Бүтээлүүд — Вэб ба апп төслүүд",
@@ -45,7 +45,7 @@ export const mn = {
   },
 
   header: {
-    subtitle: "AI-Native Product Engineer",
+    subtitle: "Developer",
     logoAria: "Нүүр хуудас",
     menuAria: "Цэс нээх",
   },
