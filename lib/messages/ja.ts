@@ -58,10 +58,10 @@ export const ja = {
   ],
   hero: {
     eyebrow: "/ 選ばれる / 楽になる /",
-    title: "自分が欲しかったものを、\n",
-    highlight: "自分でつくっています。",
+    title: "日々の暮らしに、\n",
+    highlight: "小さな発明を。",
     description:
-      "はじめまして、Zayaです。日本で10年暮らした、モンゴル出身の個人開発者です。\nウランバートルから、日々の暮らしに役立つアプリを届けています。",
+      "はじめまして、Zayaです。\n日本で10年暮らした、モンゴル出身の個人開発者です。\n今はウランバートルで、iPhoneアプリをつくっています。",
     badges: ["Custom Design", "Fast Delivery", "Practical Features"],
     primaryCta: "アプリを見る",
     secondaryCta: "私について",
