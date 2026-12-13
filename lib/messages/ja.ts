@@ -50,11 +50,10 @@ export const ja = {
     menuAria: "メニューを開く",
   },
   nav: [
-    { label: "アプリ", href: "/#apps" },
-    { label: "開発実績", href: "/projects" },
-    { label: "開発日誌", href: "/blog" },
-    { label: "私について", href: "/about" },
     { label: "仕事のご相談", href: "/services" },
+    { label: "開発実績", href: "/projects" },
+    { label: "ブログ", href: "/blog" },
+    { label: "私について", href: "/about" },
     { label: "連絡先", href: "/contact" },
   ],
   hero: {

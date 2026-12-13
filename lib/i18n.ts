@@ -37,8 +37,6 @@ export function stripLocaleFromPathname(pathname: string): string {
 export function withLocale(locale: Locale, href: string): string {
   if (!href.startsWith("/")) return href;
   if (href === "/") return `/${locale}`;
-  // ホームの中の場所 ("/#apps" → "/ja#apps")
-  if (href.startsWith("/#")) return `/${locale}${href.slice(1)}`;
   return `/${locale}${href}`;
 }
 

@@ -49,11 +49,10 @@ export const en = {
     menuAria: "Open menu",
   },
   nav: [
-    { label: "Apps", href: "/#apps" },
-    { label: "Case studies", href: "/projects" },
-    { label: "Dev log", href: "/blog" },
-    { label: "About", href: "/about" },
     { label: "Work with me", href: "/services" },
+    { label: "Case studies", href: "/projects" },
+    { label: "Blog", href: "/blog" },
+    { label: "About", href: "/about" },
     { label: "Contact", href: "/contact" },
   ],
   hero: {
