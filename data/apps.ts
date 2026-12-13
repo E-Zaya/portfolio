@@ -76,7 +76,7 @@ const appItemList = [
   },
   {
     slug: "sain-baina-uu",
-    status: "coming",
+    status: "released",
     appStoreId: "6838605564",
     price: "freemium",
     languages: ["ja"],
