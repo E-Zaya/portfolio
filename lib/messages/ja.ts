@@ -210,6 +210,7 @@ export const ja = {
     listSeparator: "、",
     supportLink: "サポートに連絡する",
     othersTitle: "ほかのアプリ",
+    videoLabel: (name: string) => `${name} の紹介動画`,
     qrCaption: "iPhone のカメラで読み取ると、App Store がひらきます。",
     qrAlt: (name: string) => `${name} の App Store のページをひらく QR コード`,
     items: {

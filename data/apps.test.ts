@@ -10,6 +10,7 @@ import {
   appScreens,
   appStoreShots,
   appStoreUrl,
+  appVideo,
   getApp,
 } from "./apps";
 
@@ -27,6 +28,8 @@ describe("appItems", () => {
           ...appScreens(app, locale),
           ...appStoreShots(app, locale),
           appOgImage(app, locale),
+          appVideo(app, locale).src,
+          appVideo(app, locale).poster,
         ]),
       ];
       for (const path of paths) {
@@ -46,7 +49,18 @@ describe("appItems", () => {
         expect(appStoreShots(app, locale)[0]).toContain(`/listing/${locale}/`);
         expect(appOgImage(app, locale)).toContain(`/og/${locale}.jpg`);
       }
+      for (const locale of app.videoLocales) {
+        expect(appVideo(app, locale).src).toContain(`/video/${locale}.mp4`);
+      }
     }
+  });
+
+  // ユーザーの指示: TypeMon の動画はどの言語のページでもモンゴル語、ほかは無い言語だけ日本語
+  it("動画の無い言語のページは、TypeMon はモンゴル語、ほかは日本語の動画を出す", () => {
+    const typemon = getApp("typemon")!;
+    const kintore = getApp("kintore")!;
+    expect(appVideo(typemon, "ja").src).toBe("/apps/typemon/video/mn.mp4");
+    expect(appVideo(kintore, "mn").src).toBe("/apps/kintore/video/ja.mp4");
   });
 
   it("ストア画像は App Store の検索結果に出るのと同じ 3 枚", () => {
