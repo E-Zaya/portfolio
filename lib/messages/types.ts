@@ -225,6 +225,8 @@ export type AppsContent = {
   listSeparator: string;
   supportLink: string;
   othersTitle: string;
+  /** 1 枚目の紹介動画の読み上げ名 */
+  videoLabel: (name: string) => string;
   /** PC で開いた人向けの QR コードの横に出す文 */
   qrCaption: string;
   /** QR コードの読み上げ名 */

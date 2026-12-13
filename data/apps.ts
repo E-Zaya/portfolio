@@ -11,6 +11,7 @@ import type { Locale } from "@/lib/i18n";
 // - listing/<言語>/1〜3.webp: 各アプリの repo のストア画像 (6.9 の 1〜3 枚目) を 720x1564 の WebP に
 // - og/<言語>.jpg: SNS の共有画像 1200x630。アイコンと上の 3 枚を、1 枚目の地の色を少し暗くした地に並べる
 // - qr.svg: appStoreUrl と同じ URL の QR コード (誤り訂正 M)
+// - video/<言語>.mp4 と .webp: 1 枚目に出す紹介動画 (SNS・広告用の縦動画を 720x1280、CRF 30 にしたもの) と最初の絵
 // ストア画像を差し替えたら listing と og を作り直す。
 export type AppStatus = "released" | "coming";
 
@@ -34,6 +35,9 @@ export type AppItem = {
   /** アプリのページに並べるストア画像 (public/apps/<slug>/listing/<言語>/1〜3.webp) と
       SNS の共有画像 (public/apps/<slug>/og/<言語>.jpg) がある言語。無いときは先頭の言語を出す */
   storeLocales: readonly Locale[];
+  /** アプリのページの 1 枚目に出す紹介動画 (public/apps/<slug>/video/<言語>.mp4 と .webp) がある言語。
+      見ている言語の分が無いときは先頭の言語を出す (TypeMon はモンゴル語、ほかは日本語) */
+  videoLocales: readonly Locale[];
 };
 
 const appItemList = [
@@ -46,6 +50,7 @@ const appItemList = [
     languages: ["mn"],
     screenLocales: ["mn"],
     storeLocales: ["mn", "ja", "en"],
+    videoLocales: ["mn"],
   },
   {
     slug: "futari",
@@ -56,6 +61,7 @@ const appItemList = [
     languages: ["ja", "en", "mn"],
     screenLocales: ["ja", "en", "mn"],
     storeLocales: ["ja", "en", "mn"],
+    videoLocales: ["ja", "en", "mn"],
   },
   {
     slug: "zaza",
@@ -66,6 +72,7 @@ const appItemList = [
     languages: ["ja"],
     screenLocales: ["ja"],
     storeLocales: ["ja", "en"],
+    videoLocales: ["ja", "en"],
   },
   {
     slug: "sain-baina-uu",
@@ -75,6 +82,7 @@ const appItemList = [
     languages: ["ja"],
     screenLocales: ["ja"],
     storeLocales: ["ja", "en"],
+    videoLocales: ["ja", "en"],
   },
   {
     slug: "kintore",
@@ -84,6 +92,7 @@ const appItemList = [
     languages: ["ja"],
     screenLocales: ["ja"],
     storeLocales: ["ja", "en", "mn"],
+    videoLocales: ["ja"],
   },
 ] as const satisfies readonly AppItem[];
 
@@ -133,6 +142,15 @@ export function appStoreShots(app: AppItem, locale: Locale): string[] {
     { length: STORE_SHOT_COUNT },
     (_, index) => `${base}/${index + 1}.webp`,
   );
+}
+
+/** アプリのページの 1 枚目に出す紹介動画 (縦 9:16、720x1280) と、読み込む前に出す絵 */
+export function appVideo(
+  app: AppItem,
+  locale: Locale,
+): { src: string; poster: string } {
+  const base = `/apps/${app.slug}/video/${pickLocale(app.videoLocales, locale)}`;
+  return { src: `${base}.mp4`, poster: `${base}.webp` };
 }
 
 /** PC で開いた人がスマホで読み取る QR コード。中身は App Store のページ (appStoreUrl と同じ URL) */

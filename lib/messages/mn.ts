@@ -221,6 +221,7 @@ export const mn = {
     listSeparator: ", ",
     supportLink: "Холбоо барих",
     othersTitle: "Бусад хэрэглүүр",
+    videoLabel: (name: string) => `${name}: танилцуулах видео`,
     qrCaption: "Камераар уншуулаад үзээрэй.",
     qrAlt: (name: string) => `${name}: App Store-ын хуудас руу орох QR код`,
     items: {

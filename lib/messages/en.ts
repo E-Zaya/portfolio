@@ -211,6 +211,7 @@ export const en = {
     listSeparator: ", ",
     supportLink: "Contact support",
     othersTitle: "Other apps",
+    videoLabel: (name: string) => `${name} intro video`,
     qrCaption: "Scan with your iPhone camera to open the App Store.",
     qrAlt: (name: string) => `QR code for ${name} on the App Store`,
     items: {

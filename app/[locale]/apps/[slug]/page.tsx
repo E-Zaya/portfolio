@@ -3,6 +3,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import TrackedLink from "@/components/analytics/TrackedLink";
+import AppVideo from "@/components/apps/AppVideo";
 import SectionShell from "@/components/ui/SectionShell";
 import {
   appIcon,
@@ -11,6 +12,7 @@ import {
   appQrCode,
   appStoreShots,
   appStoreUrl,
+  appVideo,
   getApp,
 } from "@/data/apps";
 import { getMessages, locales } from "@/lib/i18n";
@@ -96,7 +98,9 @@ export default async function AppPage({ params }: { params: PageParams }) {
   const t = messages.apps;
   const item = t.items[app.slug];
   const storeUrl = appStoreUrl(app);
-  const shots = appStoreShots(app, locale);
+  // 1 枚目は紹介動画にして、ストア画像は 2・3 枚目を並べる
+  const shots = appStoreShots(app, locale).slice(1);
+  const video = appVideo(app, locale);
   const shotsLabel = t.shotsLabel(item.name);
 
   const blocks = [
@@ -191,6 +195,14 @@ export default async function AppPage({ params }: { params: PageParams }) {
 
         {/* ストア画像。スマホでは横に流すので、キーボードでも流せるように tabIndex を付ける */}
         <ul className="app-shots mt-10" aria-label={shotsLabel} tabIndex={0}>
+          <li className="app-shots-item app-shots-video">
+            <AppVideo
+              src={video.src}
+              poster={video.poster}
+              label={t.videoLabel(item.name)}
+              className="app-shot app-video h-auto w-full rounded-md"
+            />
+          </li>
           {shots.map((shot, index) => (
             <li key={shot} className="app-shots-item">
               <Image
@@ -198,7 +210,7 @@ export default async function AppPage({ params }: { params: PageParams }) {
                 alt={`${shotsLabel} ${index + 1}`}
                 width={720}
                 height={1564}
-                loading={index < 2 ? "eager" : "lazy"}
+                loading="eager"
                 sizes="(min-width: 64rem) 256px, (min-width: 40rem) 212px, 58vw"
                 className="app-shot h-auto w-full rounded-md"
               />
