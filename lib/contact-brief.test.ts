@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { getBriefHref, getContactBrief } from "./contact-brief";
+import { getBriefHref, getContactBrief, getContactTopic } from "./contact-brief";
 import { getMessages } from "./i18n";
 
 describe("contact brief", () => {
@@ -19,6 +19,14 @@ describe("contact brief", () => {
     expect(getContactBrief("ja", { project: "odootech-time" })).toContain(
       "OdooTech Time",
     );
+  });
+  it("carries the app a visitor came from and preselects app support", () => {
+    expect(getContactBrief("ja", { app: "typemon" })).toContain("TypeMon");
+    expect(getContactBrief("ja", { app: "unknown" })).toBe("");
+    expect(getContactTopic({ app: "typemon" })).toBe("app");
+    expect(getContactTopic({ topic: "work" })).toBe("work");
+    expect(getContactTopic({ topic: "nope" })).toBe("dev");
+    expect(getContactTopic({})).toBe("dev");
   });
   it("links to an editable local consultation for all locales", () => {
     expect(getBriefHref("mn", { project: "odootech-time" })).toBe(

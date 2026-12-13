@@ -5,7 +5,15 @@ const base = { name: "Zaya", email: "a@example.com", message: "サイトを作�
 
 describe("parseContact", () => {
   it("受け取れる形を通す", () => {
-    expect(parseContact(base)).toEqual({ ok: true, contact: base });
+    expect(parseContact({ ...base, topic: "work" })).toEqual({
+      ok: true,
+      contact: { ...base, topic: "work" },
+    });
+  });
+  it("ご用件が無い・知らない値なら「その他」にする", () => {
+    expect(parseContact(base)).toEqual({ ok: true, contact: { ...base, topic: "other" } });
+    const r = parseContact({ ...base, topic: "<b>x</b>" });
+    expect(r.ok && "contact" in r && r.contact.topic).toBe("other");
   });
   it("罠の欄が埋まっていたら黙って捨てる", () => {
     expect(parseContact({ ...base, company: "spam" })).toEqual({ ok: true, drop: true });
