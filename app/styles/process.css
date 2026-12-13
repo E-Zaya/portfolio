@@ -1,0 +1,561 @@
+/* 「私について」の「アプリができるまで。」(components/about/process)。
+   地・文字・罫線・面はサイトの Token をそのまま使う。
+   このサイトは :root がダークで、ライトのときだけ html.light が付く。 */
+.ez-process {
+  --ez-bg: var(--background);
+  --ez-ink: var(--foreground);
+  --ez-secondary: rgba(226, 232, 255, 0.86);
+  --ez-hair: var(--border);
+  --ez-panel: var(--card);
+  --ez-active: #a8caff;
+  --ez-glow: #142b5d;
+  --ez-soft: #0f1d46;
+  --ez-serif: var(--font-serif-ja), var(--font-ja), "Hiragino Mincho ProN", serif;
+  --ez-height: clamp(490px, 56vw, 572px);
+  container-type: inline-size;
+  width: 100%;
+  min-width: 0;
+  font:
+    14px/1.6 var(--font-ja),
+    var(--font-en),
+    system-ui,
+    sans-serif;
+  color: var(--ez-ink);
+}
+html.light .ez-process {
+  --ez-secondary: rgba(13, 16, 36, 0.84);
+  --ez-active: #294cbb;
+  --ez-glow: #cbe7fb;
+  --ez-soft: #dfe5fb;
+}
+.ez-process :focus-visible {
+  outline: 2px solid var(--ez-active);
+  outline-offset: 2px;
+}
+.ez-process .scroll:focus-visible {
+  outline-offset: -3px;
+}
+.ez-process .after video {
+  display: block;
+  max-width: 100%;
+  width: 100%;
+  height: auto;
+  max-height: 65svh;
+  object-fit: contain;
+  background: #050d21;
+  border-radius: 14px;
+  margin-top: 14px;
+}
+.ez-process .after figure {
+  margin: 16px 0;
+}
+.ez-process .after figcaption {
+  font-size: 13px;
+  color: var(--ez-secondary);
+}
+.ez-process .control button.skip {
+  font-size: 12px;
+  color: var(--ez-active);
+}
+.ez-process .control button.skip:hover {
+  text-decoration: underline;
+}
+.ez-process .control .arrows button:disabled {
+  opacity: 0.32;
+  cursor: default;
+}
+.ez-process * {
+  box-sizing: border-box;
+}
+.ez-process .shell {
+  border-radius: 0;
+  overflow: hidden;
+  position: relative;
+  background:
+    radial-gradient(ellipse at 76% 56%, var(--ez-glow), transparent 53%),
+    linear-gradient(128deg, var(--ez-panel), var(--ez-bg));
+  isolation: isolate;
+}
+.ez-process .scroll {
+  height: var(--ez-height);
+  overflow-y: auto;
+  scroll-snap-type: y mandatory;
+  scrollbar-width: none;
+  position: relative;
+  z-index: 1;
+}
+.ez-process .scroll::-webkit-scrollbar {
+  display: none;
+}
+.ez-process .scene {
+  position: sticky;
+  top: 0;
+  height: 100%;
+  pointer-events: none;
+  overflow: hidden;
+}
+.ez-process .sheets {
+  margin-top: calc(-1 * var(--ez-height));
+}
+.ez-process .sheet {
+  height: var(--ez-height);
+  scroll-snap-align: start;
+  scroll-snap-stop: always;
+}
+.ez-process .top {
+  position: absolute;
+  top: 28px;
+  left: 5%;
+  right: 5%;
+  border-bottom: 1px solid var(--ez-hair);
+  padding-bottom: 17px;
+}
+.ez-process .title {
+  color: inherit;
+  margin: 6px 0 0;
+  font: 600 clamp(24px, 4.2cqw, 34px)/1.4 var(--ez-serif);
+  letter-spacing: -0.035em;
+}
+.ez-process .copy {
+  position: absolute;
+  left: 5%;
+  top: 48%;
+  width: 41%;
+  transform: translateY(-40%);
+  z-index: 2;
+}
+.ez-process .label {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  color: var(--ez-ink);
+  font:
+    600 clamp(16px, 2.35cqw, 23px)/1.4 Georgia,
+    serif;
+}
+
+.ez-process .dot {
+  flex: none;
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+}
+.ez-process .lead {
+  margin: 15px 0 9px;
+  font: 600 clamp(17px, 2.65cqw, 23px)/1.55 var(--ez-serif);
+  letter-spacing: -0.025em;
+  text-wrap: pretty;
+}
+.ez-process .detail {
+  margin: 0;
+  font-size: clamp(14px, 1.9cqw, 16px);
+  line-height: 1.85;
+  color: var(--ez-secondary);
+  text-wrap: pretty;
+  min-height: 5.55em;
+}
+.ez-process canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+.ez-process .base {
+  position: absolute;
+  left: 52%;
+  width: 45%;
+  top: 79%;
+  text-align: center;
+  color: var(--ez-secondary);
+  font:
+    500 11px/1.4 ui-monospace,
+    monospace;
+  letter-spacing: 0.11em;
+}
+.ez-process .control {
+  position: absolute;
+  z-index: 3;
+  left: 5%;
+  right: 5%;
+  bottom: 12px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  border-top: 1px solid var(--ez-hair);
+  padding-top: 8px;
+  pointer-events: none;
+}
+.ez-process .control button {
+  font: inherit;
+  color: inherit;
+  cursor: pointer;
+  border: 0;
+  padding: 0;
+  background: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  pointer-events: auto;
+  min-height: 44px;
+  min-width: 44px;
+}
+.ez-process .control button:hover {
+  color: var(--ez-active);
+}
+.ez-process button:disabled {
+  opacity: 0.28;
+  cursor: default;
+}
+.ez-process .control .replay {
+  font-size: 12px;
+  gap: 6px;
+}
+.ez-process .control svg {
+  width: 17px;
+  height: 17px;
+}
+.ez-process .control .arrows {
+  display: flex;
+  gap: 2px;
+}
+.ez-process .control .arrows button {
+  border: 1px solid var(--ez-hair);
+  border-radius: 50%;
+}
+.ez-process .counter {
+  font:
+    500 12px ui-monospace,
+    monospace;
+  white-space: nowrap;
+}
+.ez-process .bar {
+  display: flex;
+  flex: 1;
+  gap: 4px;
+}
+.ez-process .bar i {
+  height: 3px;
+  background: var(--ez-hair);
+  flex: 1;
+  border-radius: 4px;
+  transition: background 0.25s;
+}
+@container (max-width:660px) {
+  .ez-process .shell {
+    --ez-height: 590px;
+  }
+
+  .ez-process .top {
+    top: 19px;
+    padding-bottom: 11px;
+  }
+  .ez-process .title {
+    font-size: 23px;
+    margin-top: 3px;
+  }
+  .ez-process .copy {
+    top: 101px;
+    width: 90%;
+    transform: none;
+  }
+  .ez-process .lead {
+    margin: 7px 0 4px;
+    font-size: 17px;
+  }
+  .ez-process .detail {
+    line-height: 1.65;
+    min-height: 0;
+    font-size: 13px;
+  }
+  .ez-process .base {
+    left: 0;
+    width: 100%;
+    top: 83%;
+  }
+  .ez-process .control {
+    gap: 8px;
+    bottom: 8px;
+  }
+}
+.ez-process .journey {
+  border-radius: 14px;
+  overflow: hidden;
+  background: var(--ez-bg);
+  border: 1px solid var(--ez-hair);
+}
+
+.ez-process .after {
+  background:
+    radial-gradient(ellipse at 0 10%, var(--ez-soft), transparent 48%),
+    var(--ez-bg);
+  padding: clamp(29px, 5cqw, 52px) 5% 26px;
+  position: relative;
+  border-top: 1px solid var(--ez-hair);
+}
+.ez-process .after h2 {
+  color: inherit;
+  font: 600 clamp(21px, 3.6cqw, 32px)/1.6 var(--ez-serif);
+  margin: 9px 0 11px;
+  letter-spacing: -0.04em;
+  text-wrap: pretty;
+}
+.ez-process .after p {
+  margin: 0;
+  color: var(--ez-secondary);
+  font-size: clamp(14px, 1.9cqw, 16px);
+  line-height: 1.9;
+}
+.ez-process .after .intro {
+  max-width: 44em;
+  margin-bottom: 24px;
+}
+.ez-process .after details {
+  border-top: 1px solid var(--ez-hair);
+  padding: 0;
+}
+.ez-process .after summary {
+  display: grid;
+  grid-template-columns: 30px 1fr 20px;
+  gap: 12px;
+  align-items: center;
+  cursor: pointer;
+  list-style: none;
+  padding: 19px 0;
+}
+.ez-process .after summary::-webkit-details-marker {
+  display: none;
+}
+.ez-process .after summary span {
+  font-weight: 600;
+  font-size: clamp(15px, 2.35cqw, 19px);
+  color: var(--ez-ink);
+  line-height: 1.6;
+}
+.ez-process .after summary svg {
+  width: 21px;
+  height: 21px;
+  color: var(--ez-active);
+}
+.ez-process .after summary svg:last-child {
+  width: 16px;
+  height: 16px;
+  transition: transform 0.25s;
+}
+.ez-process .after details[open] summary svg:last-child {
+  transform: rotate(180deg);
+}
+.ez-process .after .inside {
+  margin: -5px 30px 19px 42px;
+}
+.ez-process .after .sample {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 15px 0 0;
+}
+.ez-process .after .sample small {
+  font:
+    500 12px/1.65 -apple-system,
+    sans-serif;
+  color: var(--ez-active);
+}
+.ez-process .after .sample button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  padding: 0 14px;
+  min-height: 44px;
+  border: 1px solid var(--ez-hair);
+  border-radius: 24px;
+  background: var(--ez-panel);
+  font:
+    500 13px -apple-system,
+    sans-serif;
+  color: var(--ez-ink);
+  cursor: pointer;
+}
+.ez-process .after .sample button:hover {
+  border-color: var(--ez-active);
+}
+.ez-process .after .sample svg {
+  width: 15px;
+  height: 15px;
+}
+.ez-process .after .movie {
+  position: relative;
+  padding: 19px 10px;
+  text-align: center;
+  margin-top: 12px;
+  background: radial-gradient(ellipse at 50% 100%, #254482, #0c152e 88%);
+  color: #e9f2ff;
+  border-radius: 12px;
+}
+.ez-process .movie .mark {
+  font:
+    500 11px/1.6 ui-monospace,
+    monospace;
+  letter-spacing: 0.12em;
+  color: #a8cdff;
+}
+.ez-process .movie .word {
+  font:
+    500 clamp(23px, 4.8cqw, 37px)/1.55 Georgia,
+    serif;
+  margin: 14px 0 8px;
+  min-height: 1.55em;
+}
+.ez-process .movie .caption {
+  font-size: 13px;
+  color: #d4def6;
+  min-height: 2em;
+}
+.ez-process .movie .line {
+  height: 2px;
+  background: #c3dbff33;
+  overflow: hidden;
+  margin: 14px 5px 0;
+}
+.ez-process .movie .line div {
+  background: #b8daff;
+  height: 100%;
+  transform-origin: left;
+}
+.ez-process .after .mini {
+  font-size: 13px;
+  color: var(--ez-active);
+  margin-top: 12px;
+  padding-left: 12px;
+  border-left: 2px solid currentColor;
+}
+@container (max-width:660px) {
+  .ez-process .after .inside {
+    margin: -4px 0 18px;
+  }
+  .ez-process .after summary {
+    grid-template-columns: 21px 1fr 16px;
+    gap: 9px;
+  }
+  .ez-process .after .sample {
+    padding-top: 11px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .ez-process .bar i,
+  .ez-process .after summary svg:last-child {
+    transition: none;
+  }
+}
+.ez-process .label[hidden],
+.ez-process [hidden] {
+  display: none !important;
+}
+.ez-process .after .inside p + p {
+  margin-top: 10px;
+}
+.ez-process .control button.replay {
+  gap: 6px;
+  font-size: 13px;
+}
+.ez-process .after details[open] summary {
+  color: var(--ez-active);
+}
+.ez-process .after summary:hover span {
+  color: var(--ez-active);
+}
+.ez-process .after .movie {
+  overflow: hidden;
+}
+@container (max-width:480px) {
+  .ez-process .control button.skip {
+    font-size: 11px;
+  }
+  .ez-process .control .bar {
+    gap: 2px;
+  }
+  .ez-process .control .arrows {
+    gap: 0;
+  }
+  .ez-process .control {
+    gap: 5px;
+  }
+  .ez-process .control .counter {
+    font-size: 11px;
+  }
+  .ez-process .control button.replay {
+    gap: 3px;
+    font-size: 12px;
+  }
+  .ez-process .control button.skip span {
+    display: none;
+  }
+}
+@container (max-width:340px) {
+  .ez-process .control .bar {
+    visibility: hidden;
+  }
+  .ez-process .control .replay svg {
+    display: none;
+  }
+}
+.ez-process .after {
+  scroll-margin-top: var(--ez-header-offset, 90px);
+}
+.ez-process .lead {
+  color: inherit;
+}
+.ez-process .label {
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+.ez-process .control button {
+  border: 1px solid transparent;
+}
+.ez-process .control button.skip {
+  display: inline-block;
+}
+.ez-process .scroll {
+  scroll-behavior: auto;
+}
+.ez-process .after:focus-visible {
+  outline-offset: -3px;
+}
+@container (max-width:660px) {
+  .ez-process .control .skip {
+    white-space: nowrap;
+  }
+}
+.ez-process .after h2 span {
+  display: inline-block;
+}
+.ez-process .after h2 {
+  font-size: clamp(19px, 6cqw, 32px);
+}
+.ez-process .after figcaption {
+  overflow-wrap: anywhere;
+}
+@container (max-width:360px) {
+  .ez-process .after summary span {
+    font-size: 14px;
+  }
+}
+
+/* 縦の動画を何本か並べる。1 本だけのときは 1 列のまま */
+.ez-process .after .films {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(128px, 1fr));
+  gap: 6px 14px;
+}
+.ez-process .after .films:has(> figure:only-child) {
+  display: block;
+}
+.ez-process .after .films figure {
+  margin: 10px 0;
+}
+.ez-process .after .films figcaption {
+  margin-top: 8px;
+  line-height: 1.6;
+}
