@@ -12,14 +12,14 @@ export const en = {
           "AI-Native Product Engineer based in Ulaanbaatar. My background, tech stack (Next.js / TypeScript), and how I approach building for shops and businesses. Japanese, Mongolian, English.",
       },
       projects: {
-        title: "Projects — Websites & Web Apps",
+        title: "Case Studies — Apps & Client Work",
         description:
-          "Selected websites and web apps — designed, built, and supported past launch, end to end, with the tech stack behind each.",
+          "Apps I build and publish myself, and systems and sites running in real client work, with the tech stack behind each.",
       },
       services: {
-        title: "Services & Pricing",
+        title: "Work with me",
         description:
-          "Web and app development services: process, pricing, and timelines. Bookings, payments, multilingual support — systems that make daily busywork disappear.",
+          "While building and running my own apps, I also work on products for companies and individuals. iPhone apps, web apps, websites. Japanese, Mongolian, English.",
       },
       contact: {
         title: "Contact",
@@ -49,21 +49,21 @@ export const en = {
     menuAria: "Open menu",
   },
   nav: [
-    { label: "Service", href: "/services" },
-    { label: "Projects", href: "/projects" },
+    { label: "Work with me", href: "/services" },
+    { label: "Case studies", href: "/projects" },
     { label: "Blog", href: "/blog" },
     { label: "About", href: "/about" },
     { label: "Contact", href: "/contact" },
   ],
   hero: {
     eyebrow: "/ Get chosen / Work lighter /",
-    title: "A business\npeople choose.\n",
-    highlight: "A workday that\nruns itself.",
+    title: "I build the things\n",
+    highlight: "I wanted for myself.",
     description:
-      "A trustworthy face for your business, and systems that make the daily grind disappear.\nBookings, payments, customers in other languages — the hard parts are my job.",
+      "Hi, I'm Zaya. An indie developer from Mongolia who lived in Japan for ten years.\nFrom Ulaanbaatar, I ship apps that help with everyday life.",
     badges: ["Custom Design", "Fast Delivery", "Practical Features"],
-    primaryCta: "Free consultation",
-    secondaryCta: "See projects",
+    primaryCta: "See the apps",
+    secondaryCta: "About me",
     meta: {
       status: "Available for Projects",
       focus: "Websites & Apps",
@@ -279,7 +279,7 @@ export const en = {
   projects: {
     eyebrow: "",
     titleA: "",
-    titleB: "Selected Work",
+    titleB: "Case Studies",
     description:
       "Projects where I handled planning, design, implementation, and deployment myself, with attention to both usability and visual quality.",
     featuredEyebrow: "",
@@ -484,6 +484,36 @@ export const en = {
 
   // Services page content
   services: {
+    work: {
+      title: "Let's build something together.",
+      description:
+        "While building and running my own apps, I also work on products for companies and individuals. I handle everything from planning to release and the upkeep after it.",
+      itemsTitle: "What I can help with",
+      items: [
+        {
+          title: "iPhone apps",
+          text: "Swift / SwiftUI and Flutter. App Store review, in-app purchases, and updates after release.",
+        },
+        {
+          title: "Web apps and internal tools",
+          text: "Next.js and Supabase. Attendance, bookings, admin screens: tools people use every day.",
+        },
+        {
+          title: "Websites",
+          text: "A site that represents your company or service, in more than one language if needed.",
+        },
+        {
+          title: "Japanese, Mongolian, English",
+          text: "I can work and write the interface in all three.",
+        },
+        {
+          title: "Contract work and hiring",
+          text: "Joining a team is welcome too. Feel free to reach out.",
+        },
+      ],
+      cta: "Get in touch",
+      casesLink: "See case studies",
+    },
     title: "Not what I can build.\nWhat gets easier.",
     intro: [
       "What I sell isn't tech jargon like \"websites\" or \"apps\". It's a face for your business that gets you chosen, and systems that make the daily grind disappear.",

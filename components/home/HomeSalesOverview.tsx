@@ -1,7 +1,6 @@
 import Image from "next/image";
 import { ArrowUpRight, MessageCircle } from "lucide-react";
 import TrackedLink from "@/components/analytics/TrackedLink";
-import BeforeAfterShowcase from "@/components/home/BeforeAfterShowcase";
 import SectionShell from "@/components/ui/SectionShell";
 import { getConsultHref, getConsultLinkProps } from "@/lib/contact";
 import { projectItems, type ProjectItem } from "@/data/projects";
@@ -122,33 +121,6 @@ export default function HomeSalesOverview({ locale }: { locale: Locale }) {
                   </article>
                 );
               })}
-            </div>
-          </div>
-        </div>
-      </SectionShell>
-
-      <BeforeAfterShowcase locale={locale} />
-
-      <SectionShell className="home-story-section home-services-section">
-        <div className="mx-auto max-w-6xl">
-          <div className="relative grid gap-7 xl:grid-cols-[minmax(0,1fr)_minmax(24rem,0.72fr)] xl:items-end xl:gap-16">
-            <div>
-              <h2 className="heading-display jp-phrase max-w-4xl text-2xl leading-tight text-foreground sm:text-3xl xl:max-w-xl">
-                {t.servicesTitle}
-              </h2>
-            </div>
-            <div className="lg:pb-1">
-              <p className="max-w-xl text-base text-soft">
-                {t.servicesDescription}
-              </p>
-              <TrackedLink
-                href={`/${locale}/services`}
-                eventName="Home Services Click"
-                eventProperties={{ locale }}
-                className="home-services-link mt-3 inline-flex min-h-11 items-center gap-2 text-sm font-bold text-foreground focus:outline-none focus-visible:ring-2 focus-visible:ring-[color:var(--accent-2)]"
-              >
-                {t.servicesLink}
-              </TrackedLink>
             </div>
           </div>
         </div>

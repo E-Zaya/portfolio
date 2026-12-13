@@ -13,14 +13,14 @@ export const ja = {
           "ウランバートル拠点のAI-Native Product Engineer、Zayaの経歴、技術スタック（Next.js / TypeScript）、制作に対する考え方を紹介します。日本語・モンゴル語・英語対応。",
       },
       projects: {
-        title: "制作実績 — Web・アプリ開発事例",
+        title: "開発実績 — アプリと実案件",
         description:
-          "Webサイト・Webアプリの制作事例一覧。設計から公開後の運用まで一人で伴走した実績を、使用技術とあわせて紹介します。",
+          "自分でつくって公開しているアプリと、企業の仕事で動いているシステムやサイト。使った技術とあわせて紹介します。",
       },
       services: {
-        title: "サービス内容と料金",
+        title: "仕事のご相談",
         description:
-          "Web制作・アプリ開発のサービス内容、進め方、料金と納期の目安。予約・お会計・多言語対応など、お店の手間が消える仕組みづくりを提供します。",
+          "自分のアプリを開発・運営しながら、企業や個人のプロダクト開発にも携わっています。iPhone アプリ、Web アプリ、Web サイト。日本語・モンゴル語・英語対応。",
       },
       contact: {
         title: "お問い合わせ・ご相談",
@@ -50,21 +50,21 @@ export const ja = {
     menuAria: "メニューを開く",
   },
   nav: [
-    { label: "サービス", href: "/services" },
-    { label: "プロジェクト", href: "/projects" },
+    { label: "仕事のご相談", href: "/services" },
+    { label: "開発実績", href: "/projects" },
     { label: "ブログ", href: "/blog" },
     { label: "私について", href: "/about" },
     { label: "連絡先", href: "/contact" },
   ],
   hero: {
     eyebrow: "/ 選ばれる / 楽になる /",
-    title: "お店は、もっと\n選ばれる。\n",
-    highlight: "仕事は、もっと\n楽になる。",
+    title: "自分が欲しかったものを、\n",
+    highlight: "自分でつくっています。",
     description:
-      "信頼される「お店の顔」づくりと、手間が消える「仕組み」づくり。\n予約の受付も、お会計も、外国人のお客様への案内も——難しいことは、全部こちらの仕事です。",
+      "はじめまして、Zayaです。日本で10年暮らした、モンゴル出身の個人開発者です。\nウランバートルから、日々の暮らしに役立つアプリを届けています。",
     badges: ["Custom Design", "Fast Delivery", "Practical Features"],
-    primaryCta: "無料相談",
-    secondaryCta: "プロジェクトを見る",
+    primaryCta: "アプリを見る",
+    secondaryCta: "私について",
     meta: {
       status: "案件受付中",
       focus: "Websites & Apps",
@@ -133,11 +133,11 @@ export const ja = {
     projectsTitle: "実際の仕事で動いているもの。",
     projectsDescription:
       "App Store・Google Playで配信中のアプリ、モンゴルのOdoo公式パートナーのコーポレートサイト、多言語の旅行サイトをご覧ください。",
-    projectsLink: "すべての実績を見る",
+    projectsLink: "開発実績を見る",
     contactEyebrow: "START A PROJECT",
-    contactTitle: "いちばん困っていることを、一つ聞かせてください。",
+    contactTitle: "一緒に、何かつくりませんか。",
     contactDescription:
-      "まだ要件が決まっていなくても大丈夫です。ご相談には24時間以内を目安に本人が返信します。",
+      "自分のアプリを開発・運営しながら、企業や個人のプロダクト開発にも携わっています。ご依頼、業務委託、採用について、お気軽にご連絡ください。",
     contactLink: "お問い合わせページへ",
     messengerLink: "Messengerで無料相談",
   },
@@ -278,7 +278,7 @@ export const ja = {
   projects: {
     eyebrow: "",
     titleA: "",
-    titleB: "主な実績",
+    titleB: "開発実績",
     description:
       "設計・デザイン・実装まで一人で担当。使いやすさと見た目の両方にこだわってつくっています。",
     featuredEyebrow: "",
@@ -487,6 +487,36 @@ export const ja = {
 
   // サービスページのテキスト — 「選ばれる × 楽になる」2本柱・ビフォー→アフター形式・技術語ゼロ
   services: {
+    work: {
+      title: "一緒に、何かつくりませんか。",
+      description:
+        "自分のアプリを開発・運営しながら、企業や個人のプロダクト開発にも携わっています。企画から公開、その後の運用まで、ひとりで通して担当します。",
+      itemsTitle: "お手伝いできること",
+      items: [
+        {
+          title: "iPhone アプリの開発",
+          text: "Swift / SwiftUI と Flutter。App Store の審査、課金、公開後の更新まで。",
+        },
+        {
+          title: "Web アプリ・業務の仕組み",
+          text: "Next.js と Supabase。勤怠、予約、管理画面など、毎日使う道具をつくります。",
+        },
+        {
+          title: "Web サイト",
+          text: "会社やサービスの顔になるサイト。多言語にも対応します。",
+        },
+        {
+          title: "日本語・モンゴル語・英語",
+          text: "3 つの言語で、やり取りも画面の文も対応できます。",
+        },
+        {
+          title: "業務委託・採用のご相談",
+          text: "チームに入っての開発も歓迎です。まずは気軽にご連絡ください。",
+        },
+      ],
+      cta: "相談する",
+      casesLink: "開発実績を見る",
+    },
     title: "何ができるか、より。\n何が楽になるか。",
     intro: [
       "私が売っているのは、WebサイトやアプリというIT用語ではありません。「選ばれるお店の顔」と、「手間が消える仕組み」です。",
