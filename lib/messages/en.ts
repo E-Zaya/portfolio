@@ -9,7 +9,7 @@ export const en = {
       about: {
         title: "About — Background & Skills",
         description:
-          "AI-Native Product Engineer based in Ulaanbaatar. My background, tech stack (Next.js / TypeScript), and how I approach building for shops and businesses. Japanese, Mongolian, English.",
+          "Developer based in Ulaanbaatar. My background, tech stack (Next.js / TypeScript), and how I approach building for shops and businesses. Japanese, Mongolian, English.",
       },
       projects: {
         title: "Projects — Websites & Web Apps",
@@ -44,7 +44,7 @@ export const en = {
     },
   },
   header: {
-    subtitle: "AI-Native Product Engineer",
+    subtitle: "Developer",
     logoAria: "Back to home",
     menuAria: "Open menu",
   },
@@ -757,7 +757,7 @@ export const en = {
   },
 
   footer: {
-    title: "Zaya — AI-Native Product Engineer",
+    title: "Zaya — Developer",
     subtitle: "A face that gets chosen. Systems that lighten the work.",
     copyright: "© 2026 Designed & Built by Zaya",
     emailLabel: "Email",

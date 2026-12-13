@@ -115,7 +115,7 @@ export default async function LocaleLayout({
       "https://www.instagram.com/ezaya977/",
       "https://www.facebook.com/profile.php?id=61578100397690",
     ],
-    jobTitle: "AI-Native Product Engineer",
+    jobTitle: "Developer",
     knowsLanguage: ["ja", "mn", "en"],
   };
 
