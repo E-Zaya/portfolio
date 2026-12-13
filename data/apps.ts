@@ -38,6 +38,9 @@ export type AppItem = {
   /** アプリのページの 1 枚目に出す紹介動画 (public/apps/<slug>/video/<言語>.mp4 と .webp) がある言語。
       見ている言語の分が無いときは先頭の言語を出す (TypeMon はモンゴル語、ほかは日本語) */
   videoLocales: readonly Locale[];
+  /** ホームの Hero でアイコンに触れたときに流す所。紹介動画の start 秒から length 秒をくり返す。
+      動画そのものは appVideo と同じファイルなので、差し替えるときは video/ のファイルとこの 2 つの数字を直す */
+  heroPreview: { start: number; length: number };
 };
 
 const appItemList = [
@@ -51,6 +54,7 @@ const appItemList = [
     screenLocales: ["mn"],
     storeLocales: ["mn", "ja", "en"],
     videoLocales: ["mn"],
+    heroPreview: { start: 2, length: 5 },
   },
   {
     slug: "futari",
@@ -62,6 +66,7 @@ const appItemList = [
     screenLocales: ["ja", "en", "mn"],
     storeLocales: ["ja", "en", "mn"],
     videoLocales: ["ja", "en", "mn"],
+    heroPreview: { start: 0, length: 5 },
   },
   {
     slug: "zaza",
@@ -73,6 +78,7 @@ const appItemList = [
     screenLocales: ["ja"],
     storeLocales: ["ja", "en"],
     videoLocales: ["ja", "en"],
+    heroPreview: { start: 2, length: 5 },
   },
   {
     slug: "sain-baina-uu",
@@ -83,6 +89,7 @@ const appItemList = [
     screenLocales: ["ja"],
     storeLocales: ["ja", "en"],
     videoLocales: ["ja", "en"],
+    heroPreview: { start: 6, length: 4 },
   },
   {
     slug: "kintore",
@@ -93,6 +100,7 @@ const appItemList = [
     screenLocales: ["ja"],
     storeLocales: ["ja", "en", "mn"],
     videoLocales: ["ja"],
+    heroPreview: { start: 3, length: 4 },
   },
 ] as const satisfies readonly AppItem[];
 
