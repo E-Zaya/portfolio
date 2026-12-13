@@ -221,7 +221,7 @@ export const mn = {
     listSeparator: ", ",
     supportLink: "Холбоо барих",
     othersTitle: "Бусад хэрэглүүр",
-    qrCaption: "iPhone-ынхоо камераар уншуулбал App Store нээгдэнэ.",
+    qrCaption: "Камераар уншуулаад үзээрэй.",
     qrAlt: (name: string) => `${name}: App Store-ын хуудас руу орох QR код`,
     items: {
       typemon: {
