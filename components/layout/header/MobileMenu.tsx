@@ -4,12 +4,10 @@ import { createPortal } from "react-dom";
 import Link from "next/link";
 import { ArrowUpRight, X } from "lucide-react";
 import { getMessages, withLocale, type Locale } from "@/lib/i18n";
-type HeaderNavItem = { label: string; href: string };
+import { isNavActive } from "./navActive";
 type MobileMenuProps = {
   locale: Locale;
   currentPath: string;
-  primaryItems: readonly HeaderNavItem[];
-  items: readonly HeaderNavItem[];
   onClose: (options?: { restoreFocus?: boolean }) => void;
 };
 const labels = {
@@ -133,10 +131,7 @@ export default function MobileMenu({
               key={item.href}
               href={withLocale(locale, item.href)}
               aria-current={
-                currentPath === item.href ||
-                currentPath.startsWith(item.href + "/")
-                  ? "page"
-                  : undefined
+                isNavActive(currentPath, item.href) ? "page" : undefined
               }
               onClick={() => closeMenu({ restoreFocus: false })}
             >

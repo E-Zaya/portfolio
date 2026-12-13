@@ -51,10 +51,11 @@ export const mn = {
   },
 
   nav: [
-    { label: "Хамтран ажиллах", href: "/services" },
+    { label: "Хэрэглүүр", href: "/#apps" },
     { label: "Хийсэн ажлууд", href: "/projects" },
-    { label: "Блог", href: "/blog" },
+    { label: "Тэмдэглэл", href: "/blog" },
     { label: "Миний тухай", href: "/about" },
+    { label: "Хамтран ажиллах", href: "/services" },
     { label: "Холбоо барих", href: "/contact" },
   ],
 

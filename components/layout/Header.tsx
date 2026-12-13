@@ -8,7 +8,6 @@ import { cn } from "@/lib/cn";
 import ThemeToggle from "../ui/ThemeToggle";
 import LangToggle from "../ui/LangToggle";
 import DesktopNav from "./header/DesktopNav";
-import DesktopDock from "./header/DesktopDock";
 import MobileMenu from "./header/MobileMenu";
 import Logo from "./header/Logo";
 import { useHeaderScroll } from "@/hooks/useHeaderScroll";
@@ -19,17 +18,15 @@ import {
   type Locale,
 } from "@/lib/i18n";
 
-const primaryNavHrefs = ["/services", "/projects", "/blog"] as const;
+// 連絡先は上の並びに出さない (「仕事のご相談」から行ける)。スマホのメニューには残す
+const drawerOnlyHrefs = ["/contact"];
 
 export default function Header({ locale }: { locale: Locale }) {
   const pathname = usePathname();
   const cleanPath = stripLocaleFromPathname(pathname);
   const t = getMessages(locale);
-  const primaryNavItems = t.nav.filter((item) =>
-    primaryNavHrefs.includes(item.href as (typeof primaryNavHrefs)[number]),
-  );
-  const drawerNavItems = t.nav.filter(
-    (item) => !primaryNavHrefs.includes(item.href as (typeof primaryNavHrefs)[number]),
+  const primaryNavItems = t.nav.filter(
+    (item) => !drawerOnlyHrefs.includes(item.href),
   );
 
   const [mobileOpen, setMobileOpen] = useState(false);
@@ -41,15 +38,9 @@ export default function Header({ locale }: { locale: Locale }) {
 
   return (
     <>
-      <DesktopDock
-        locale={locale}
-        currentPath={cleanPath}
-        items={t.nav}
-      />
-
       <header
         className={cn(
-          "sticky top-0 z-50 transition duration-300 xl:hidden",
+          "sticky top-0 z-50 transition duration-300",
           hidden ? "-translate-y-full opacity-0" : "translate-y-0 opacity-100",
           scrolled ? "py-1.5" : "py-2.5",
         )}
@@ -91,7 +82,7 @@ export default function Header({ locale }: { locale: Locale }) {
 
               <button
                 onClick={toggleMobileMenu}
-                className="header-icon-button inline-flex h-11 w-11 items-center justify-center p-0"
+                className="header-icon-button inline-flex h-11 w-11 items-center justify-center p-0 lg:hidden"
                 aria-label={t.header.menuAria}
                 aria-expanded={mobileOpen}
                 aria-controls="site-drawer"
@@ -111,8 +102,6 @@ export default function Header({ locale }: { locale: Locale }) {
         <MobileMenu
           locale={locale}
           currentPath={cleanPath}
-          primaryItems={primaryNavItems}
-          items={drawerNavItems}
           onClose={closeMobileMenu}
         />
       )}
