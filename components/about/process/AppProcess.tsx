@@ -381,7 +381,11 @@ export default function AppProcess({ videos = films }: { videos?: Film[] }) {
                 <p>{item.body}</p>
                 {i === 0 &&
                   (videos.length ? (
-                    videos.map((v) => <Video film={v} key={v.src} />)
+                    <div className="films">
+                      {videos.map((v) => (
+                        <Video film={v} key={v.src} />
+                      ))}
+                    </div>
                   ) : (
                     <TypeMonSample />
                   ))}

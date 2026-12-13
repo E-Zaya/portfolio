@@ -542,3 +542,20 @@ html.light .ez-process {
     font-size: 14px;
   }
 }
+
+/* 縦の動画を何本か並べる。1 本だけのときは 1 列のまま */
+.ez-process .after .films {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(128px, 1fr));
+  gap: 6px 14px;
+}
+.ez-process .after .films:has(> figure:only-child) {
+  display: block;
+}
+.ez-process .after .films figure {
+  margin: 10px 0;
+}
+.ez-process .after .films figcaption {
+  margin-top: 8px;
+  line-height: 1.6;
+}

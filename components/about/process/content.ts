@@ -7,8 +7,38 @@ export type Film = {
   captions?: string;
   description?: string;
 };
+// 5 アプリの縦の紹介動画 (SNS・広告用に作ったもの)。声は無く、説明は画面の文字。
 export const films: Film[] = [
-  // { title: "TypeMon", src: "/videos/typemon.mp4", poster: "/videos/typemon.webp", captions: "/videos/typemon.ja.vtt", description: "ラテン文字がキリル文字に変わる様子。" },
+  {
+    title: "TypeMon",
+    src: "/videos/typemon.mp4",
+    poster: "/videos/typemon.webp",
+    description: "ラテン文字で打つと、キリル文字に。",
+  },
+  {
+    title: "Futari",
+    src: "/videos/futari.mp4",
+    poster: "/videos/futari.webp",
+    description: "ふたりだけの交換日記。",
+  },
+  {
+    title: "Zaza",
+    src: "/videos/zaza.mp4",
+    poster: "/videos/zaza.webp",
+    description: "JLPT N1・N2 を 1 日 10 問。",
+  },
+  {
+    title: "サインバイノー",
+    src: "/videos/sain-baina-uu.mp4",
+    poster: "/videos/sain-baina-uu.webp",
+    description: "はじめてのモンゴル語。",
+  },
+  {
+    title: "超やさしい筋トレ",
+    src: "/videos/kintore.mp4",
+    poster: "/videos/kintore.webp",
+    description: "効く所が、色でわかる。",
+  },
 ];
 
 export const steps = [
