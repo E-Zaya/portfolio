@@ -86,7 +86,7 @@ const appItemList = [
   },
   {
     slug: "kintore",
-    status: "coming",
+    status: "released",
     appStoreId: "6845437163",
     price: "freemium",
     languages: ["ja"],
