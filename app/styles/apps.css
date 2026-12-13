@@ -218,7 +218,9 @@
   .app-shots {
     display: grid;
     grid-auto-flow: column;
-    grid-auto-columns: minmax(0, 1fr);
+    /* 3 枚を大きくしすぎない。1 枚が画面の高さを超えると、下の説明まで見に行かない */
+    grid-auto-columns: 16rem;
+    gap: 1.5rem;
     overflow: visible;
     margin-inline: 0;
     padding-inline: 0;
@@ -264,4 +266,10 @@
 /* ── プロジェクトのページ: アプリ、実案件、制作例の 3 つのまとまり ── */
 .project-group + .project-group {
   margin-top: 4rem;
+}
+
+/* PC で開いた人がスマホで読み取る QR コード (アプリのページ、広い画面だけ) */
+.app-qr {
+  border: 1px solid var(--border);
+  background: var(--card);
 }
