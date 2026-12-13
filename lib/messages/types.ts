@@ -216,7 +216,10 @@ export type AppsContent = {
   listSeparator: string;
   supportLink: string;
   othersTitle: string;
-  contactTitle: string;
+  /** PC で開いた人向けの QR コードの横に出す文 */
+  qrCaption: string;
+  /** QR コードの読み上げ名 */
+  qrAlt: (name: string) => string;
   // data/apps.ts の slug を key にする。アプリを足したら 3 言語とも足さないと型で落ちる
   items: Record<AppSlug, AppMessageItem>;
 };

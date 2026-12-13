@@ -210,7 +210,8 @@ export const ja = {
     listSeparator: "、",
     supportLink: "サポートに連絡する",
     othersTitle: "ほかのアプリ",
-    contactTitle: "こういうアプリを、あなたの事業にも。",
+    qrCaption: "iPhone のカメラで読み取ると、App Store がひらきます。",
+    qrAlt: (name: string) => `${name} の App Store のページをひらく QR コード`,
     items: {
       typemon: {
         name: "TypeMon",

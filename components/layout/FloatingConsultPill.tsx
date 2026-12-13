@@ -45,7 +45,8 @@ export default function FloatingConsultPill({ locale }: { locale: Locale }) {
     return () => window.removeEventListener("scroll", onScroll);
   }, []);
 
-  if (cleanPath === "/contact") return null;
+  // アプリのページは広告の着地ページなので、App Store のボタン以外の誘いを出さない
+  if (cleanPath === "/contact" || cleanPath.startsWith("/apps/")) return null;
 
   return (
     <AnimatePresence>

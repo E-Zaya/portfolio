@@ -211,7 +211,8 @@ export const en = {
     listSeparator: ", ",
     supportLink: "Contact support",
     othersTitle: "Other apps",
-    contactTitle: "An app like this, for your business too.",
+    qrCaption: "Scan with your iPhone camera to open the App Store.",
+    qrAlt: (name: string) => `QR code for ${name} on the App Store`,
     items: {
       typemon: {
         name: "TypeMon",
