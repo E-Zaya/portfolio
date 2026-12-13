@@ -2,7 +2,7 @@ import type { HeroVisualContent, Messages } from "./types";
 
 export const en = {
   meta: {
-    title: "Zaya — Indie developer, iPhone apps",
+    title: "Zaya — Indie developer, apps and web",
     description:
       "I'm Zaya, an indie developer from Mongolia. After ten years in Japan, I now build iPhone apps and web services in Ulaanbaatar. Here are my own apps, client work, and how they get made.",
     pages: {
@@ -60,7 +60,7 @@ export const en = {
     title: "Small inventions\n",
     highlight: "for everyday life.",
     description:
-      "Hi, I'm Zaya.\nAn indie developer from Mongolia who lived in Japan for ten years.\nNow I build iPhone apps in Ulaanbaatar.",
+      "Hi, I'm Zaya.\nAn indie developer from Mongolia who lived in Japan for ten years.\nNow I develop apps and web services in Ulaanbaatar.",
     badges: ["Custom Design", "Fast Delivery", "Practical Features"],
     primaryCta: "See the apps",
     secondaryCta: "About me",

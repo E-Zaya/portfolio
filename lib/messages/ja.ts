@@ -3,7 +3,7 @@ import type { HeroVisualContent, Messages } from "./types";
 export const ja = {
   // 中身
   meta: {
-    title: "Zaya — 個人開発者・iPhoneアプリ開発",
+    title: "Zaya — 個人開発者・アプリとWebの開発",
     description:
       "モンゴル出身の個人開発者、Zayaです。日本で10年暮らし、現在はウランバートルを拠点に、iPhoneアプリやWebサービスを開発しています。個人開発のアプリ、開発実績、制作の裏側をご紹介します。",
     pages: {
@@ -61,7 +61,7 @@ export const ja = {
     title: "日々の暮らしに、\n",
     highlight: "小さな発明を。",
     description:
-      "はじめまして、Zayaです。\n日本で10年暮らした、モンゴル出身の個人開発者です。\n今はウランバートルで、iPhoneアプリをつくっています。",
+      "はじめまして、Zayaです。\n日本で10年暮らした、モンゴル出身の個人開発者です。\n今はウランバートルで、アプリとWebの開発をしています。",
     badges: ["Custom Design", "Fast Delivery", "Practical Features"],
     primaryCta: "アプリを見る",
     secondaryCta: "私について",
