@@ -62,6 +62,15 @@ export type ServicesPackage = {
 };
 
 export type ServicesContent = {
+  /** 「仕事のご相談」のページ。自分のアプリが主で、受ける仕事は 1 ページに縮めた */
+  work: {
+    title: string;
+    description: string;
+    itemsTitle: string;
+    items: { title: string; text: string }[];
+    cta: string;
+    casesLink: string;
+  };
   title: string;
   intro: string[];
   ctaLabel: string;

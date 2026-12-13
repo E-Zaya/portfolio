@@ -3,15 +3,13 @@
 import { track } from "@vercel/analytics";
 import Button from "@/components/ui/Button";
 import MarkerHighlight from "@/components/ui/MarkerHighlight";
-import { getConsultHref, getConsultLinkProps } from "@/lib/contact";
 import { getMessages, type Locale } from "@/lib/i18n";
 
 export default function HeroContent({ locale }: { locale: Locale }) {
   const t = getMessages(locale).hero;
 
-  const contactHref = getConsultHref(locale);
-  const consultLinkProps = getConsultLinkProps(locale);
-  const projectsHref = `/${locale}/projects`;
+  const appsHref = `/${locale}#apps`;
+  const aboutHref = `/${locale}/about`;
 
   // モバイルでは文単位で自然に流し、sm以上では行ごとにブロック表示(4行の大組み)
   const titleLines = t.title.split("\n").filter((line) => line.trim());
@@ -22,7 +20,7 @@ export default function HeroContent({ locale }: { locale: Locale }) {
   const headingSizeClass =
     locale === "mn"
       ? "text-xl sm:text-2xl md:text-3xl"
-      : "text-2xl sm:text-3xl lg:text-4xl";
+      : "text-xl sm:text-3xl lg:text-4xl";
 
   return (
     <div className="flex min-w-0 flex-col items-start text-left">
@@ -46,34 +44,28 @@ export default function HeroContent({ locale }: { locale: Locale }) {
         </span>
       </h1>
       {/* description */}
-      <p className="mt-4 max-w-xl whitespace-pre-line text-base text-soft sm:mt-7">
+      <p className="mt-4 max-w-xl whitespace-pre-line text-pretty text-base text-soft sm:mt-7">
         {t.description}
       </p>
 
       {/* CTAs — 長い翻訳でも切れないよう、モバイルは縦並び */}
       <div className="mt-6 grid w-full grid-cols-1 items-center gap-3 sm:mt-10 sm:flex sm:w-auto sm:flex-row">
         <Button
-          href={contactHref}
-          {...consultLinkProps}
+          href={appsHref}
           variant="primary"
           size="compact"
           className="min-h-12 w-full font-bold sm:w-auto sm:px-8 sm:py-4 sm:text-base"
-          onClick={() =>
-            track("Hero CTA Click", {
-              locale,
-              destination: locale === "mn" ? "messenger" : "contact",
-            })
-          }
+          onClick={() => track("Hero Apps Click", { locale })}
         >
           {t.primaryCta}
         </Button>
 
         <Button
-          href={projectsHref}
+          href={aboutHref}
           variant="secondary"
           size="compact"
           className="min-h-12 w-full font-semibold sm:w-auto sm:px-8 sm:py-4 sm:text-base"
-          onClick={() => track("Hero Projects Click", { locale })}
+          onClick={() => track("Hero About Click", { locale })}
         >
           {t.secondaryCta}
         </Button>
