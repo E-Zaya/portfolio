@@ -22,8 +22,8 @@ type Props = {
   children?: React.ReactNode;
 };
 
-// 上から 実案件、制作例。自分のアプリは ProjectsSection がこの上に並べる
-const groups: readonly ProjectKind[] = ["client", "sample"];
+// 実案件だけ。自分のアプリは ProjectsSection がこの上に並べる。制作例 (sample) は出さない
+const groups: readonly ProjectKind[] = ["client"];
 
 export function ProjectsClient({ locale, projects, t, children }: Props) {
   const [activeSlug, setActiveSlug] = useState<string | null>(null);
