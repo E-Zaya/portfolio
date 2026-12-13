@@ -1,8 +1,16 @@
 import { Resend } from "resend";
-import { parseContact } from "@/lib/contact-message";
+import { parseContact, type ContactTopic } from "@/lib/contact-message";
 import { isAllowedOrigin, isRateLimited } from "@/lib/feedback";
 
 const resend = new Resend(process.env.RESEND_API_KEY);
+
+// 受け取る側 (自分) が件名で見分けるための名前
+const topicLabels: Record<ContactTopic, string> = {
+  dev: "Development",
+  work: "Contract / Hiring",
+  app: "App support",
+  other: "Other",
+};
 
 function escapeHtml(value: string) {
   return value
@@ -50,19 +58,20 @@ export async function POST(req: Request) {
   const from =
     process.env.CONTACT_FROM_EMAIL || "Portfolio Contact <onboarding@resend.dev>";
 
-  const { name, email, message } = parsed.contact;
+  const { name, email, message, topic } = parsed.contact;
 
   try {
     const { data, error } = await resend.emails.send({
       from,
       to,
       replyTo: email,
-      subject: `New portfolio message from ${name}`,
+      subject: `[${topicLabels[topic]}] New portfolio message from ${name}`,
       html: `
         <div style="font-family: Arial, sans-serif; line-height: 1.7; color: #111;">
           <h2 style="margin-bottom: 16px;">New Contact Message</h2>
           <p><strong>Name:</strong> ${escapeHtml(name)}</p>
           <p><strong>Email:</strong> ${escapeHtml(email)}</p>
+          <p><strong>Topic:</strong> ${topicLabels[topic]}</p>
           <p><strong>Message:</strong></p>
           <div style="white-space: pre-wrap; padding: 12px; background: #f5f5f5; border-radius: 8px;">
             ${escapeHtml(message)}

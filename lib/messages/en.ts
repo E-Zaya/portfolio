@@ -2,14 +2,14 @@ import type { HeroVisualContent, Messages } from "./types";
 
 export const en = {
   meta: {
-    title: "Zaya | Web & App Development — Get chosen, work lighter",
+    title: "Zaya — Indie developer, iPhone apps",
     description:
-      "Bookings, payments, multilingual support and more. I design, build, and stay with shops and businesses past launch — a trustworthy face and systems that make the daily busywork disappear. Japanese, Mongolian, English.",
+      "I'm Zaya, an indie developer from Mongolia. After ten years in Japan, I now build iPhone apps and web services in Ulaanbaatar. Here are my own apps, client work, and how they get made.",
     pages: {
       about: {
-        title: "About — Background & Skills",
+        title: "About",
         description:
-          "AI-Native Product Engineer based in Ulaanbaatar. My background, tech stack (Next.js / TypeScript), and how I approach building for shops and businesses. Japanese, Mongolian, English.",
+          "About Zaya, an indie developer from Mongolia who lived in Japan for ten years. My background, the languages I work in, and how I build.",
       },
       projects: {
         title: "Case Studies — Apps & Client Work",
@@ -24,7 +24,7 @@ export const en = {
       contact: {
         title: "Contact",
         description:
-          "Tell me about your project — quotes and consultations in Japanese, Mongolian, or English. I usually reply within 1–2 business days.",
+          "Development projects, contract work, hiring, or questions about my apps — feel free to get in touch. I reply in Japanese, Mongolian, or English.",
       },
       privacy: {
         title: "Privacy Policy",
@@ -37,9 +37,9 @@ export const en = {
           "Tell us what you noticed, what got in the way, or what you want.",
       },
       blog: {
-        title: "Blog — Notes on Web Development",
+        title: "Blog — Notes on building apps",
         description:
-          "Notes on building useful websites, product decisions, and running multilingual sites.",
+          "Notes on building apps, product decisions, and working in three languages.",
       },
     },
   },
@@ -748,15 +748,15 @@ export const en = {
 
   contact: {
     eyebrow: "Contact",
-    titleA: "Start with one question:",
-    titleB: "“what would get easier?”",
+    titleA: "Feel free to",
+    titleB: "get in touch.",
     description:
       "A face for your business, and systems that make the busywork disappear. Consultation is free — I reply within 24 hours.",
 
     primaryLabel: "Free Consultation",
-    primaryTitle: "Start with an email",
+    primaryTitle: "Send a message",
     primaryDescription:
-      "“I want to take bookings online”, “I need a proper face for my business”, “I just want to know what's possible” — one line like that is enough. I reply within 24 hours.",
+      "Development projects, contract work, hiring, or questions about my apps — feel free to get in touch. I reply in Japanese, Mongolian, or English.",
 
     emailLabel: "Email Address",
     copy: "Copy Address",
@@ -769,21 +769,29 @@ export const en = {
 
     availabilityLabel: "Available for New Projects",
     availability:
-      "Websites, business systems, and mobile apps. As a developer who builds and ships my own apps, I take full responsibility for your project from planning to launch.",
+      "iPhone apps, web apps, and websites. I build and run my own apps, and handle a project on my own from planning to release and beyond.",
 
     form: {
       nameLabel: "Name",
       namePlaceholder: "Enter your name",
       emailLabel: "Email Address",
       emailPlaceholder: "you@example.com",
+      topicLabel: "Topic",
+      topics: {
+        dev: "App or web development",
+        work: "Contract work or hiring",
+        app: "App support",
+        other: "Other",
+      },
+      appHint: "Bugs and feature requests can also be sent here.",
+      appHintLink: "Send feedback",
       messageLabel: "Message",
-      messagePlaceholder:
-        "Example: Taking bookings by phone is getting overwhelming — I'd like to take them online. My budget is around ¥100,000.",
+      messagePlaceholder: "Example: I'd like to talk about building an iPhone app.",
       sending: "Zaza is running it over…",
       submit: "Send it over",
       success: "Your message has been sent.",
       error: "Failed to send your message. Please try again later.",
-      note: "Nothing needs to be decided yet. Let's figure it out together.",
+      note: "A single line is fine.",
       close: "Close",
     },
   },

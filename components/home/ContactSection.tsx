@@ -1,4 +1,5 @@
 import MarkerHighlight from "@/components/ui/MarkerHighlight";
+import type { ContactTopic } from "@/lib/contact-message";
 import { getMessages, type Locale } from "@/lib/i18n";
 import ContactForm from "./ContactForm";
 import ContactSocials from "./ContactSocials";
@@ -6,9 +7,11 @@ import ContactSocials from "./ContactSocials";
 export default function ContactSection({
   locale,
   initialMessage = "",
+  initialTopic = "dev",
 }: {
   locale: Locale;
   initialMessage?: string;
+  initialTopic?: ContactTopic;
 }) {
   const t = getMessages(locale).contact;
 
@@ -29,9 +32,10 @@ export default function ContactSection({
           <div className="grid items-stretch gap-6 lg:grid-cols-[1.2fr_0.8fr]">
             <div>
               <ContactForm
-                key={initialMessage}
+                key={`${initialTopic}:${initialMessage}`}
                 locale={locale}
                 initialMessage={initialMessage}
+                initialTopic={initialTopic}
               />
             </div>
 

@@ -17,7 +17,7 @@ export const OG_IMAGE = {
   url: "/og-image.png",
   width: 1200,
   height: 630,
-  alt: "Zaya — Web & App Development",
+  alt: "Zaya — Indie developer, iPhone apps",
 } as const;
 
 /** hreflang一覧（x-default含む）。日本語を既定言語として提示する。 */

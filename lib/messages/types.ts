@@ -288,6 +288,12 @@ export type ContactFormContent = {
   namePlaceholder: string;
   emailLabel: string;
   emailPlaceholder: string;
+  /** ご用件。キーは lib/contact-message.ts の CONTACT_TOPICS と同じ */
+  topicLabel: string;
+  topics: Record<"dev" | "work" | "app" | "other", string>;
+  /** 「アプリのサポート」を選んだときに出す、Feedback の窓への案内 */
+  appHint: string;
+  appHintLink: string;
   messageLabel: string;
   messagePlaceholder: string;
   sending: string;
