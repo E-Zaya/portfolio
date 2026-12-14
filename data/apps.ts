@@ -58,7 +58,7 @@ const appItemList = [
   },
   {
     slug: "futari",
-    status: "coming",
+    status: "released",
     appStoreId: "6838605308",
     webUrl: "https://futari.ezaya.dev/",
     price: "freemium",
