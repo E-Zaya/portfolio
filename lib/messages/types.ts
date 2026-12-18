@@ -194,6 +194,17 @@ export type AppMessageItem = {
   focus: string;
   /** 制作の裏側。書けることがあるアプリだけ */
   behind?: string;
+  /** あるアプリだけ、ページを「約束 → 章 → 質問 → もう一度ボタン」の並びで見せる */
+  story?: AppStory;
+};
+
+// アプリのページの並び (広告から来た人向け)。
+// 約束 = 動詞で言い切る 2〜3 行。章 = 1 つの動作と、それが分かる画面 1 枚 (public/apps/<slug>/screens/ の何枚目か)。
+// 質問 = 来た人が気にすること (お金・端末・データ・始め方)。
+export type AppStory = {
+  promise: readonly string[];
+  chapters: readonly { title: string; body: string; screen: 1 | 2 | 3 }[];
+  faq: readonly { question: string; answer: string }[];
 };
 
 // 自分のアプリ (data/apps.ts) の文。ホームの段とアプリのページで使う
@@ -231,6 +242,11 @@ export type AppsContent = {
   qrCaption: string;
   /** QR コードの読み上げ名 */
   qrAlt: (name: string) => string;
+  /** story のあるページの見出し。章の一覧、よくある質問、最後のボタンの段、作った人の話 */
+  chaptersLabel: (name: string) => string;
+  faqTitle: string;
+  ctaTitle: (name: string) => string;
+  makerTitle: string;
   // data/apps.ts の slug を key にする。アプリを足したら 3 言語とも足さないと型で落ちる
   items: Record<AppSlug, AppMessageItem>;
 };

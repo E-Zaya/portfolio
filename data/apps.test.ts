@@ -1,7 +1,7 @@
 import { existsSync } from "node:fs";
 import { join } from "node:path";
 import { describe, expect, it } from "vitest";
-import { locales } from "@/lib/i18n";
+import { getMessages, locales } from "@/lib/i18n";
 import {
   appIcon,
   appItems,
@@ -87,5 +87,27 @@ describe("appItems", () => {
     expect(new Set(slugs).size).toBe(slugs.length);
     expect(getApp("typemon")?.slug).toBe("typemon");
     expect(getApp("no-such-app")).toBeUndefined();
+  });
+
+  // story (約束 → 章 → 質問 の並び) は言語ごとに書く。1 つの言語だけ抜けると、その言語のページだけ前の並びに戻る
+  it("story のあるアプリは、3 言語とも同じ形の story を持つ", () => {
+    for (const app of appItems) {
+      const shapes = locales.map((locale) => {
+        const story = getMessages(locale).apps.items[app.slug].story;
+        return story
+          ? {
+              promise: story.promise.length,
+              screens: story.chapters.map((chapter) => chapter.screen),
+              faq: story.faq.length,
+            }
+          : null;
+      });
+      for (const shape of shapes) expect(shape).toEqual(shapes[0]);
+      if (shapes[0]) {
+        expect(shapes[0].promise).toBeGreaterThanOrEqual(2);
+        expect(shapes[0].promise).toBeLessThanOrEqual(3);
+        expect(shapes[0].screens).toHaveLength(3);
+      }
+    }
   });
 });

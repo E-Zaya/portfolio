@@ -213,6 +213,10 @@ export const ja = {
     videoLabel: (name: string) => `${name} の紹介動画`,
     qrCaption: "iPhone のカメラで読み取ると、App Store がひらきます。",
     qrAlt: (name: string) => `${name} の App Store のページをひらく QR コード`,
+    chaptersLabel: (name: string) => `${name} でできること`,
+    faqTitle: "よくある質問",
+    ctaTitle: (name: string) => `${name} を iPhone に`,
+    makerTitle: "つくった人より",
     items: {
       typemon: {
         name: "TypeMon",
@@ -226,6 +230,43 @@ export const ja = {
           "ラテン文字入力に慣れているモンゴル語ユーザーが、より早く自然にキリル文字の文章を作れるように、シンプルで実用的なUIを意識しました。",
         behind:
           "深夜、変換テーブルと1文字ずつにらめっこ。母語のことだから、妥協できませんでした。",
+        story: {
+          promise: ["ラテン文字で打つ。", "キリル文字になる。"],
+          chapters: [
+            {
+              title: "いつもの打ち方で、そのまま",
+              body: "「sain baina uu」と打てば「Сайн байна уу」。打ったそばから、キリル文字に変わります。",
+              screen: 1,
+            },
+            {
+              title: "迷う語は、候補から選ぶ",
+              body: "どちらの字か迷う語は、上に出る候補をタップするだけ。よく使う語ほど先に出ます。",
+              screen: 3,
+            },
+            {
+              title: "好きな色に、着せかえ",
+              body: "色のテーマから、好きなキーボードを選べます。",
+              screen: 2,
+            },
+          ],
+          faq: [
+            { question: "無料ですか？", answer: "無料です。広告もありません。" },
+            {
+              question: "打った文は、どこかに送られますか？",
+              answer:
+                "送られません。キーボードは通信せず、打った文は iPhone の外に出ません。打つだけなら「フルアクセス」も要りません。",
+            },
+            {
+              question: "どの iPhone で使えますか？",
+              answer: "iOS 17 以上の iPhone で使えます。",
+            },
+            {
+              question: "使い始めるには？",
+              answer:
+                "アプリを開き、案内のとおり「設定」で TypeMon をオンにします。あとは地球儀のキーで TypeMon に切り替えるだけです。",
+            },
+          ],
+        },
       },
       futari: {
         name: "Futari",

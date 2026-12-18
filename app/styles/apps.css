@@ -279,6 +279,238 @@
   border-radius: var(--radius-sm);
 }
 
+/* ── アプリのページ (story のあるアプリ): 約束 → 章 01〜03 → よくある質問 → もう一度ボタン ──
+   動きは 3 つだけ。約束の行が順に入る、段が画面に入ったとき 1 回だけ下から入る、紹介動画が流れる。
+   くり返す動きは紹介動画の 1 つだけにする */
+.app-story {
+  /* 段が入るときの距離・長さ・曲線 */
+  --arrive-distance: 22px;
+  --arrive-duration: 0.75s;
+  --arrive-ease: cubic-bezier(0.2, 0.7, 0.2, 1);
+  /* 約束の行: 1 行ずつ 80ms ずらして、下から少し傾いた所から */
+  --line-duration: 0.9s;
+  --line-ease: cubic-bezier(0.16, 1, 0.3, 1);
+  --line-stagger: 80ms;
+}
+
+.app-story-hero {
+  display: grid;
+  gap: 2.5rem;
+  align-items: center;
+}
+
+.app-story-hero-visual {
+  display: flex;
+  justify-content: center;
+}
+
+.app-story-video {
+  width: min(16rem, 68vw);
+  height: auto;
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow);
+}
+
+@media (min-width: 64rem) {
+  .app-story-hero {
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: 4rem;
+  }
+
+  .app-story-video {
+    width: 18rem;
+  }
+}
+
+.app-promise {
+  font-size: clamp(2.125rem, 7vw, 4.25rem);
+  line-height: 1.12;
+  letter-spacing: -0.02em;
+}
+
+.app-promise-line {
+  display: block;
+  transform-origin: 0 100%;
+}
+
+.app-chapters {
+  display: grid;
+  gap: 1.25rem;
+  margin-top: 5rem;
+  padding: 0;
+  list-style: none;
+}
+
+.app-chapter {
+  display: grid;
+  gap: 2rem;
+  align-items: center;
+  padding: 2rem 1.5rem 0;
+  overflow: hidden;
+  border: 1px solid var(--border-soft);
+  border-radius: var(--radius-lg);
+  background: var(--card);
+}
+
+.app-chapter-number {
+  font-size: 3.25rem;
+  line-height: 1;
+  color: var(--foreground);
+}
+
+.app-chapter-visual {
+  display: flex;
+  justify-content: center;
+}
+
+/* 扇と同じ画面の枠を、1 枚だけで置く。下は段の端で切って、手に持った端末の上の方だけ見せる */
+.app-chapter-screen {
+  position: relative;
+  top: auto;
+  left: auto;
+  width: min(15rem, 62vw);
+  margin-bottom: -18%;
+}
+
+@media (min-width: 48rem) {
+  .app-chapter {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    gap: 3rem;
+    padding: 0 3rem;
+  }
+
+  .app-chapter-text {
+    padding-block: 3rem;
+  }
+
+  .app-chapter-visual {
+    padding-top: 3rem;
+    align-self: end;
+  }
+
+  /* 偶数の章は左右を入れ替える */
+  .app-chapters > li:nth-child(even) .app-chapter-visual {
+    order: -1;
+  }
+
+  .app-chapter-screen {
+    width: 15rem;
+  }
+}
+
+@media (min-width: 64rem) {
+  .app-chapter {
+    padding-inline: 4.5rem;
+  }
+
+  .app-chapter-screen {
+    width: 16rem;
+  }
+}
+
+.app-faq {
+  margin-top: 5rem;
+}
+
+.app-faq-list,
+.app-maker {
+  border-bottom: 1px solid var(--border-soft);
+}
+
+.app-faq-item {
+  border-top: 1px solid var(--border-soft);
+}
+
+.app-faq-question {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  min-height: 3.5rem;
+  padding-block: 0.75rem;
+  font-weight: 700;
+  color: var(--foreground);
+  cursor: pointer;
+  list-style: none;
+}
+
+.app-faq-question::-webkit-details-marker {
+  display: none;
+}
+
+/* 開くと + が - になる */
+.app-faq-question::after {
+  content: "+";
+  flex: none;
+  font-size: 1.25rem;
+  font-weight: 400;
+  color: var(--text-muted);
+}
+
+details[open] > .app-faq-question::after {
+  content: "\2212";
+}
+
+.app-faq-question:focus-visible {
+  outline: 2px solid var(--accent-2);
+  outline-offset: 4px;
+  border-radius: var(--radius-sm);
+}
+
+.app-cta {
+  display: grid;
+  gap: 2.5rem;
+  margin-top: 5rem;
+  padding: 2rem 1.5rem;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  background: var(--card);
+}
+
+@media (min-width: 64rem) {
+  .app-cta {
+    grid-template-columns: minmax(0, 1fr) 19rem;
+    gap: 4rem;
+    padding: 3rem;
+  }
+}
+
+.app-maker {
+  border-top: 1px solid var(--border-soft);
+}
+
+/* 動き。動きを減らす設定と JavaScript 無しのときは、どれも止めたまま見せる */
+@media (prefers-reduced-motion: no-preference) and (scripting: enabled) {
+  .app-promise-line {
+    animation: app-line-in var(--line-duration) var(--line-ease) both;
+    animation-delay: calc(var(--line) * var(--line-stagger) + 0.1s);
+  }
+
+  .app-reveal:not([data-seen]) {
+    opacity: 0;
+    translate: 0 var(--arrive-distance);
+  }
+
+  .app-reveal[data-seen] {
+    animation: app-arrive var(--arrive-duration) var(--arrive-ease) both;
+  }
+}
+
+@keyframes app-line-in {
+  from {
+    opacity: 0;
+    translate: 0 0.6em;
+    rotate: 3deg;
+  }
+}
+
+@keyframes app-arrive {
+  from {
+    opacity: 0;
+    translate: 0 var(--arrive-distance);
+  }
+}
+
 /* ── プロジェクトのページ: アプリ、実案件、制作例の 3 つのまとまり ── */
 .project-group + .project-group {
   margin-top: 4rem;
