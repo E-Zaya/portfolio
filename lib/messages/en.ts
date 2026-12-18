@@ -214,6 +214,10 @@ export const en = {
     videoLabel: (name: string) => `${name} intro video`,
     qrCaption: "Scan with your iPhone camera to open the App Store.",
     qrAlt: (name: string) => `QR code for ${name} on the App Store`,
+    chaptersLabel: (name: string) => `What ${name} does`,
+    faqTitle: "Questions",
+    ctaTitle: (name: string) => `Get ${name} on your iPhone`,
+    makerTitle: "From the maker",
     items: {
       typemon: {
         name: "TypeMon",
@@ -227,6 +231,43 @@ export const en = {
           "Making Mongolian Cyrillic typing faster for people who are used to writing in Latin letters, while keeping the interface minimal and practical.",
         behind:
           "Late nights staring down the conversion table, one character at a time. It's my mother tongue, so no compromises.",
+        story: {
+          promise: ["Type in Latin.", "Get Cyrillic."],
+          chapters: [
+            {
+              title: "Type the way you always do",
+              body: "Type \"sain baina uu\" and get \"Сайн байна уу\". Letters turn Cyrillic as you type.",
+              screen: 1,
+            },
+            {
+              title: "Not sure? Pick a suggestion",
+              body: "When a word could be spelled two ways, just tap the one you mean in the suggestions above. Words you use often come first.",
+              screen: 3,
+            },
+            {
+              title: "Make it your color",
+              body: "Choose the keyboard color you like from the themes.",
+              screen: 2,
+            },
+          ],
+          faq: [
+            { question: "Is it free?", answer: "Yes, and there are no ads." },
+            {
+              question: "Is what I type sent anywhere?",
+              answer:
+                "No. The keyboard doesn't connect to the internet, and what you type never leaves your iPhone. You don't need Full Access just to type.",
+            },
+            {
+              question: "Which iPhones does it work on?",
+              answer: "Any iPhone on iOS 17 or later.",
+            },
+            {
+              question: "How do I start?",
+              answer:
+                "Open the app and follow the steps to turn on TypeMon in Settings. Then switch to it with the globe key.",
+            },
+          ],
+        },
       },
       futari: {
         name: "Futari",
