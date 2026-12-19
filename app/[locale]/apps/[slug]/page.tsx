@@ -9,6 +9,7 @@ import {
   appIcon,
   appItems,
   appOgImage,
+  appPrivacyLink,
   appQrCode,
   appStoreShots,
   appStoreUrl,
@@ -98,6 +99,7 @@ export default async function AppPage({ params }: { params: PageParams }) {
   const t = messages.apps;
   const item = t.items[app.slug];
   const storeUrl = appStoreUrl(app);
+  const privacy = appPrivacyLink(app, locale);
   // 1 枚目は紹介動画にして、ストア画像は 2・3 枚目を並べる
   const shots = appStoreShots(app, locale).slice(1);
   const video = appVideo(app, locale);
@@ -250,12 +252,23 @@ export default async function AppPage({ params }: { params: PageParams }) {
             </dl>
             <ul className="mt-5">
               <li>
-                <Link href={`/${locale}/contact`} className={textLinkClass}>
+                {/* お問い合わせは、このアプリの話だと分かる形で開く */}
+                <Link
+                  href={`/${locale}/contact?app=${app.slug}`}
+                  className={textLinkClass}
+                >
                   {t.supportLink}
                 </Link>
               </li>
               <li>
-                <Link href={`/${locale}/privacy`} className={textLinkClass}>
+                {/* このアプリのポリシー (App Store に登録してあるものと同じ場所) */}
+                <Link
+                  href={privacy.href}
+                  className={textLinkClass}
+                  {...(privacy.external
+                    ? { target: "_blank", rel: "noopener noreferrer" }
+                    : {})}
+                >
                   {messages.footer.privacy}
                 </Link>
               </li>

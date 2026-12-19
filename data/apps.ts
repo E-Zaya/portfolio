@@ -41,6 +41,9 @@ export type AppItem = {
   /** ホームの Hero でアイコンに触れたときに流す所。紹介動画の start 秒から length 秒をくり返す。
       動画そのものは appVideo と同じファイルなので、差し替えるときは video/ のファイルとこの 2 つの数字を直す */
   heroPreview: { start: number; length: number };
+  /** そのアプリ専用のプライバシーポリシーのページ。App Store Connect に登録してある URL と同じにする。
+      無いアプリは、このサイトの共通ページ (/[locale]/privacy) の中にそのアプリの段がある */
+  privacyUrl?: string;
 };
 
 const appItemList = [
@@ -55,6 +58,7 @@ const appItemList = [
     storeLocales: ["mn", "ja", "en"],
     videoLocales: ["mn"],
     heroPreview: { start: 2, length: 5 },
+    privacyUrl: "https://type-mon.vercel.app/privacy",
   },
   {
     slug: "futari",
@@ -67,6 +71,7 @@ const appItemList = [
     storeLocales: ["ja", "en", "mn"],
     videoLocales: ["ja", "en", "mn"],
     heroPreview: { start: 0, length: 5 },
+    privacyUrl: "https://futari.ezaya.dev/privacy",
   },
   {
     slug: "zaza",
@@ -90,6 +95,7 @@ const appItemList = [
     storeLocales: ["ja", "en"],
     videoLocales: ["ja", "en"],
     heroPreview: { start: 6, length: 4 },
+    privacyUrl: "https://sain-baina-uu.vercel.app/privacy/",
   },
   {
     slug: "kintore",
@@ -125,6 +131,17 @@ export function appStoreUrl(app: AppItem): string | undefined {
   return app.status === "released"
     ? `https://apps.apple.com/app/id${app.appStoreId}`
     : undefined;
+}
+
+/** そのアプリのプライバシーポリシーの場所。専用のページがあればそこ (別のサイト)、
+    無ければこのサイトの共通ページの、そのアプリの段 */
+export function appPrivacyLink(
+  app: AppItem,
+  locale: Locale,
+): { href: string; external: boolean } {
+  return app.privacyUrl
+    ? { href: app.privacyUrl, external: true }
+    : { href: `/${locale}/privacy#${app.slug}`, external: false };
 }
 
 export function appIcon(app: AppItem): string {
