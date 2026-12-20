@@ -70,7 +70,7 @@ const appItemList = [
   },
   {
     slug: "zaza",
-    status: "coming",
+    status: "released",
     appStoreId: "6845440044",
     webUrl: "https://zaza-lab.ezaya.dev/",
     price: "freemium",
