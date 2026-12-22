@@ -259,11 +259,11 @@ export const en = {
         kind: "Mongolian for beginners",
         tagline: "From Cyrillic letters to real sentences",
         summary:
-          "A first course in Mongolian for Japanese speakers. Travel the steppe with Botgo the baby camel, from Cyrillic letters to words and real sentences. The app is in Japanese.",
+          "A first course in Mongolian. Travel the steppe with Botgo the baby camel, from Cyrillic letters to words and real sentences. The app is in English and Japanese.",
         scope:
           "Concept, lesson content, UI design, and the Flutter build, all handled on my own.",
         focus:
-          "So that people new to Cyrillic keep going, every word comes with a kana reading, and Botgo's steppe gets livelier the more you learn.",
+          "So that people new to Cyrillic keep going, every word comes with an easy reading, and Botgo's steppe gets livelier the more you learn.",
       },
       kintore: {
         name: "超やさしい筋トレ",
