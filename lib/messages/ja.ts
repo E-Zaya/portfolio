@@ -45,7 +45,7 @@ export const ja = {
     },
   },
   header: {
-    subtitle: "AI-Native Product Engineer",
+    subtitle: "Developer",
     logoAria: "トップページへ移動",
     menuAria: "メニューを開く",
   },
@@ -776,7 +776,7 @@ export const ja = {
   },
 
   footer: {
-    title: "Zaya — AI-Native Product Engineer",
+    title: "Zaya — Developer",
     subtitle: "",
     copyright: "© 2026 Designed & Built by Zaya",
     emailLabel: "メール",

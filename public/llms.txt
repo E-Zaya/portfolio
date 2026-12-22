@@ -1,6 +1,6 @@
 # Zaya — Web & App Development (ezaya.dev)
 
-> Portfolio of Zaya, an AI-Native Product Engineer based in Ulaanbaatar, Mongolia.
+> Portfolio of Zaya, a Developer based in Ulaanbaatar, Mongolia.
 > I design and build websites and apps for small businesses — "a face that gets
 > chosen, and systems that make daily busywork disappear." I work in Japanese,
 > Mongolian, and English, and stay with clients past launch.

@@ -44,7 +44,7 @@ export const en = {
     },
   },
   header: {
-    subtitle: "AI-Native Product Engineer",
+    subtitle: "Developer",
     logoAria: "Back to home",
     menuAria: "Open menu",
   },
@@ -797,7 +797,7 @@ export const en = {
   },
 
   footer: {
-    title: "Zaya — AI-Native Product Engineer",
+    title: "Zaya — Developer",
     subtitle: "A face that gets chosen. Systems that lighten the work.",
     copyright: "© 2026 Designed & Built by Zaya",
     emailLabel: "Email",

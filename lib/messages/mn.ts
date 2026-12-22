@@ -45,7 +45,7 @@ export const mn = {
   },
 
   header: {
-    subtitle: "AI-Native Product Engineer",
+    subtitle: "Developer",
     logoAria: "Нүүр хуудас",
     menuAria: "Цэс нээх",
   },
