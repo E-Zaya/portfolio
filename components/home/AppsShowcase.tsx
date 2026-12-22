@@ -18,7 +18,7 @@ export default function AppsShowcase({ locale }: { locale: Locale }) {
 
   return (
     <SectionShell className="home-apps-section">
-      <div className="mx-auto max-w-6xl">
+      <div id="apps" className="mx-auto max-w-6xl scroll-mt-28">
         <div className="max-w-3xl">
           <h2 className="heading-display jp-phrase text-balance text-2xl leading-tight text-foreground sm:text-3xl">
             {t.title}

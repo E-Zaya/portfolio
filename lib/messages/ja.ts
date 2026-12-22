@@ -3,29 +3,29 @@ import type { HeroVisualContent, Messages } from "./types";
 export const ja = {
   // 中身
   meta: {
-    title: "Zaya | 選ばれるお店の顔と、楽になる仕組み — Web・アプリ制作",
+    title: "Zaya — 個人開発者・アプリとWebの開発",
     description:
-      "予約・お会計・多言語対応まで。お店や事業の「選ばれる顔」と「手間が消える仕組み」を、設計から公開後まで一人で伴走してつくります。日本語・モンゴル語・英語対応。",
+      "モンゴル出身の個人開発者、Zayaです。日本で10年暮らし、現在はウランバートルを拠点に、iPhoneアプリやWebサービスを開発しています。個人開発のアプリ、開発実績、制作の裏側をご紹介します。",
     pages: {
       about: {
-        title: "私について — 経歴・スキル",
+        title: "私について",
         description:
-          "ウランバートル拠点のDeveloper、Zayaの経歴、技術スタック（Next.js / TypeScript）、制作に対する考え方を紹介します。日本語・モンゴル語・英語対応。",
+          "モンゴル出身、日本で10年暮らした個人開発者 Zaya の自己紹介です。アプリを企画から公開、その後の運用までひとりでつくる流れも紹介します。",
       },
       projects: {
-        title: "制作実績 — Web・アプリ開発事例",
+        title: "開発実績 — アプリと実案件",
         description:
-          "Webサイト・Webアプリの制作事例一覧。設計から公開後の運用まで一人で伴走した実績を、使用技術とあわせて紹介します。",
+          "自分でつくって公開しているアプリと、企業の仕事で動いているシステムやサイト。使った技術とあわせて紹介します。",
       },
       services: {
-        title: "サービス内容と料金",
+        title: "仕事のご相談",
         description:
-          "Web制作・アプリ開発のサービス内容、進め方、料金と納期の目安。予約・お会計・多言語対応など、お店の手間が消える仕組みづくりを提供します。",
+          "自分のアプリを開発・運営しながら、企業や個人のプロダクト開発にも携わっています。iPhone アプリ、Web アプリ、Web サイト。日本語・モンゴル語・英語対応。",
       },
       contact: {
-        title: "お問い合わせ・ご相談",
+        title: "お問い合わせ",
         description:
-          "制作のご相談・お見積もりはこちらから。日本語・モンゴル語・英語で対応、通常1〜2営業日以内に返信します。",
+          "開発のご相談、業務委託、採用のお話、アプリについてのご質問など、お気軽にご連絡ください。日本語・モンゴル語・英語で対応しています。",
       },
       privacy: {
         title: "プライバシーポリシー",
@@ -38,9 +38,9 @@ export const ja = {
           "気づいたこと・困ったこと・ほしい機能を送れる窓です。",
       },
       blog: {
-        title: "ブログ — Web制作の記録",
+        title: "ブログ — 開発の記録",
         description:
-          "Web制作・プロダクトづくり・多言語サイト運用についての記事。開発の記録と学びを発信しています。",
+          "アプリ開発、プロダクトづくり、多言語対応についての記事。つくる過程と学びを書いています。",
       },
     },
   },
@@ -50,21 +50,21 @@ export const ja = {
     menuAria: "メニューを開く",
   },
   nav: [
-    { label: "サービス", href: "/services" },
-    { label: "プロジェクト", href: "/projects" },
+    { label: "仕事のご相談", href: "/services" },
+    { label: "開発実績", href: "/projects" },
     { label: "ブログ", href: "/blog" },
     { label: "私について", href: "/about" },
     { label: "連絡先", href: "/contact" },
   ],
   hero: {
     eyebrow: "/ 選ばれる / 楽になる /",
-    title: "お店は、もっと\n選ばれる。\n",
-    highlight: "仕事は、もっと\n楽になる。",
+    title: "日々の暮らしに、\n",
+    highlight: "小さな発明を。",
     description:
-      "信頼される「お店の顔」づくりと、手間が消える「仕組み」づくり。\n予約の受付も、お会計も、外国人のお客様への案内も——難しいことは、全部こちらの仕事です。",
+      "はじめまして、Zayaです。\n日本で10年暮らした、モンゴル出身の個人開発者です。\n今はウランバートルで、アプリとWebの開発をしています。",
     badges: ["Custom Design", "Fast Delivery", "Practical Features"],
-    primaryCta: "無料相談",
-    secondaryCta: "プロジェクトを見る",
+    primaryCta: "アプリを見る",
+    secondaryCta: "私について",
     meta: {
       status: "案件受付中",
       focus: "Websites & Apps",
@@ -133,11 +133,11 @@ export const ja = {
     projectsTitle: "実際の仕事で動いているもの。",
     projectsDescription:
       "App Store・Google Playで配信中のアプリ、モンゴルのOdoo公式パートナーのコーポレートサイト、多言語の旅行サイトをご覧ください。",
-    projectsLink: "すべての実績を見る",
+    projectsLink: "開発実績を見る",
     contactEyebrow: "START A PROJECT",
-    contactTitle: "いちばん困っていることを、一つ聞かせてください。",
+    contactTitle: "一緒に、何かつくりませんか。",
     contactDescription:
-      "まだ要件が決まっていなくても大丈夫です。ご相談には24時間以内を目安に本人が返信します。",
+      "自分のアプリを開発・運営しながら、企業や個人のプロダクト開発にも携わっています。ご依頼、業務委託、採用について、お気軽にご連絡ください。",
     contactLink: "お問い合わせページへ",
     messengerLink: "Messengerで無料相談",
   },
@@ -210,7 +210,9 @@ export const ja = {
     listSeparator: "、",
     supportLink: "サポートに連絡する",
     othersTitle: "ほかのアプリ",
-    contactTitle: "こういうアプリを、あなたの事業にも。",
+    videoLabel: (name: string) => `${name} の紹介動画`,
+    qrCaption: "iPhone のカメラで読み取ると、App Store がひらきます。",
+    qrAlt: (name: string) => `${name} の App Store のページをひらく QR コード`,
     items: {
       typemon: {
         name: "TypeMon",
@@ -278,7 +280,7 @@ export const ja = {
   projects: {
     eyebrow: "",
     titleA: "",
-    titleB: "主な実績",
+    titleB: "開発実績",
     description:
       "設計・デザイン・実装まで一人で担当。使いやすさと見た目の両方にこだわってつくっています。",
     featuredEyebrow: "",
@@ -487,6 +489,36 @@ export const ja = {
 
   // サービスページのテキスト — 「選ばれる × 楽になる」2本柱・ビフォー→アフター形式・技術語ゼロ
   services: {
+    work: {
+      title: "一緒に、何かつくりませんか。",
+      description:
+        "自分のアプリを開発・運営しながら、企業や個人のプロダクト開発にも携わっています。企画から公開、その後の運用まで、ひとりで通して担当します。",
+      itemsTitle: "お手伝いできること",
+      items: [
+        {
+          title: "iPhone アプリの開発",
+          text: "Swift / SwiftUI と Flutter。App Store の審査、課金、公開後の更新まで。",
+        },
+        {
+          title: "Web アプリ・業務の仕組み",
+          text: "Next.js と Supabase。勤怠、予約、管理画面など、毎日使う道具をつくります。",
+        },
+        {
+          title: "Web サイト",
+          text: "会社やサービスの顔になるサイト。多言語にも対応します。",
+        },
+        {
+          title: "日本語・モンゴル語・英語",
+          text: "3 つの言語で、やり取りも画面の文も対応できます。",
+        },
+        {
+          title: "業務委託・採用のご相談",
+          text: "チームに入っての開発も歓迎です。まずは気軽にご連絡ください。",
+        },
+      ],
+      cta: "相談する",
+      casesLink: "開発実績を見る",
+    },
     title: "何ができるか、より。\n何が楽になるか。",
     intro: [
       "私が売っているのは、WebサイトやアプリというIT用語ではありません。「選ばれるお店の顔」と、「手間が消える仕組み」です。",
@@ -695,15 +727,15 @@ export const ja = {
 
   contact: {
     eyebrow: "連絡先",
-    titleA: "「うちの場合、何が楽になる？」",
-    titleB: "から、始めましょう",
+    titleA: "お気軽に、",
+    titleB: "ご連絡ください。",
     description:
       "「お店の顔」づくりと、「手間が消える仕組み」づくり。相談は無料、返信は24時間以内です。",
 
     primaryLabel: "無料相談",
-    primaryTitle: "まずはメールで相談する",
+    primaryTitle: "フォームで連絡する",
     primaryDescription:
-      "「予約をネットで受けたい」「お店の顔になるサイトがほしい」「何ができるか知りたい」——その一言だけで大丈夫です。24時間以内に返信します。",
+      "開発のご相談、業務委託、採用のお話、アプリについてのご質問など、お気軽にご連絡ください。日本語・モンゴル語・英語で対応しています。",
 
     emailLabel: "メールアドレス",
     copy: "アドレスをコピー",
@@ -716,21 +748,29 @@ export const ja = {
 
     availabilityLabel: "新規案件受付中",
     availability:
-      "Webサイト・業務の仕組み・スマホアプリ。自分のアプリも作って公開している開発者が、企画から公開まで責任もって担当します。",
+      "iPhone アプリ、Web アプリ、Web サイト。自分のアプリを開発・運営しながら、企画から公開、その後の運用までひとりで担当します。",
 
     form: {
       nameLabel: "お名前",
       namePlaceholder: "お名前を入力してください",
       emailLabel: "メールアドレス",
       emailPlaceholder: "you@example.com",
-      messageLabel: "ご相談内容",
-      messagePlaceholder:
-        "例：新しくオープンするカフェのホームページを作りたいです。予算は5万円程度で考えています。",
+      topicLabel: "ご用件",
+      topics: {
+        dev: "アプリ・Web開発のご相談",
+        work: "業務委託・採用",
+        app: "アプリのサポート",
+        other: "その他",
+      },
+      appHint: "不具合やほしい機能は、こちらからも送れます。",
+      appHintLink: "Feedback を送る",
+      messageLabel: "お問い合わせ内容",
+      messagePlaceholder: "例：iPhone アプリの開発について相談したいです。",
       sending: "Zazaが届けに走ってます…",
       submit: "送ってみる",
       success: "メッセージを送信しました。",
       error: "送信に失敗しました。時間をおいてもう一度お試しください。",
-      note: "まだ何も決まってなくて大丈夫。一緒に考えましょう！",
+      note: "一言だけでも大丈夫です。",
       close: "閉じる",
     },
   },

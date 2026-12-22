@@ -1,5 +1,5 @@
 import { isLocale, type Locale } from "@/lib/i18n";
-import ServicesContent from "@/components/services/ServicesContent";
+import WorkWithMe from "@/components/services/WorkWithMe";
 import { buildPageMetadata } from "@/lib/seo";
 
 export function generateMetadata({
@@ -10,8 +10,7 @@ export function generateMetadata({
   return buildPageMetadata(params, "services", "/services");
 }
 
-/**
- データはすべてlibからとってきてる。*/
+/** 「仕事のご相談」。前の料金つきの紹介 (ServicesContent) は使っていない。 */
 export default async function ServicesPage({
   params,
 }: {
@@ -20,5 +19,5 @@ export default async function ServicesPage({
   const { locale: rawLocale } = await params;
   const locale: Locale = isLocale(rawLocale) ? rawLocale : "ja";
 
-  return <ServicesContent locale={locale} />;
+  return <WorkWithMe locale={locale} />;
 }

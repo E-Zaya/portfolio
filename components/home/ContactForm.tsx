@@ -3,19 +3,30 @@
 import { useEffect, useRef, useState } from "react";
 import { createPortal } from "react-dom";
 import Image from "next/image";
+import Link from "next/link";
 import { motion } from "framer-motion";
 import { track } from "@vercel/analytics";
 import Button from "@/components/ui/Button";
 import Card from "@/components/ui/Card";
 import { briefLabels } from "@/lib/contact-brief";
+import { CONTACT_TOPICS, type ContactTopic } from "@/lib/contact-message";
 import { getMessages, type Locale } from "@/lib/i18n";
 
 type FormState = "idle" | "loading" | "success" | "error";
 
-export default function ContactForm({ locale, initialMessage = "" }: { locale: Locale; initialMessage?: string }) {
+export default function ContactForm({
+  locale,
+  initialMessage = "",
+  initialTopic = "dev",
+}: {
+  locale: Locale;
+  initialMessage?: string;
+  initialTopic?: ContactTopic;
+}) {
   const t = getMessages(locale).contact;
   const zaza = getMessages(locale).zaza;
   const [state, setState] = useState<FormState>("idle");
+  const [topic, setTopic] = useState<ContactTopic>(initialTopic);
   // 送信完了は1行表示だと気づきにくいので、ポップアップで確実に伝える
   const [showSuccess, setShowSuccess] = useState(false);
   const [errorMessage, setErrorMessage] = useState("");
@@ -46,6 +57,7 @@ export default function ContactForm({ locale, initialMessage = "" }: { locale: L
       name: String(formData.get("name") || "").trim(),
       email: String(formData.get("email") || "").trim(),
       message: String(formData.get("message") || "").trim(),
+      topic,
       company: String(formData.get("company") || "").trim(),
     };
 
@@ -139,6 +151,36 @@ export default function ContactForm({ locale, initialMessage = "" }: { locale: L
                 autoComplete="email"
               />
             </label>
+          </div>
+
+          <div>
+            <label className="block">
+              <span className="mb-2 block text-sm text-soft">{t.form.topicLabel}</span>
+              <select
+                name="topic"
+                value={topic}
+                onChange={(event) => setTopic(event.target.value as ContactTopic)}
+                className="w-full rounded-md border border-border bg-card px-4 py-3 text-base text-foreground outline-none transition focus:border-[var(--accent-2)] focus-visible:ring-2 focus-visible:ring-[var(--accent-2)]"
+              >
+                {CONTACT_TOPICS.map((key) => (
+                  <option key={key} value={key}>
+                    {t.form.topics[key]}
+                  </option>
+                ))}
+              </select>
+            </label>
+            {/* アプリの不具合・要望は、アプリ名や版を一緒に送れる Feedback の窓も案内する */}
+            {topic === "app" && (
+              <p className="mt-2 text-sm text-muted">
+                {t.form.appHint}{" "}
+                <Link
+                  href={`/${locale}/feedback`}
+                  className="font-semibold text-foreground underline underline-offset-4"
+                >
+                  {t.form.appHintLink}
+                </Link>
+              </p>
+            )}
           </div>
 
           <label className="block">

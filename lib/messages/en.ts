@@ -2,29 +2,29 @@ import type { HeroVisualContent, Messages } from "./types";
 
 export const en = {
   meta: {
-    title: "Zaya | Web & App Development — Get chosen, work lighter",
+    title: "Zaya — Indie developer, apps and web",
     description:
-      "Bookings, payments, multilingual support and more. I design, build, and stay with shops and businesses past launch — a trustworthy face and systems that make the daily busywork disappear. Japanese, Mongolian, English.",
+      "I'm Zaya, an indie developer from Mongolia. After ten years in Japan, I now build iPhone apps and web services in Ulaanbaatar. Here are my own apps, client work, and how they get made.",
     pages: {
       about: {
-        title: "About — Background & Skills",
+        title: "About",
         description:
-          "Developer based in Ulaanbaatar. My background, tech stack (Next.js / TypeScript), and how I approach building for shops and businesses. Japanese, Mongolian, English.",
+          "About Zaya, an indie developer from Mongolia who lived in Japan for ten years. My background, the languages I work in, and how I build.",
       },
       projects: {
-        title: "Projects — Websites & Web Apps",
+        title: "Case Studies — Apps & Client Work",
         description:
-          "Selected websites and web apps — designed, built, and supported past launch, end to end, with the tech stack behind each.",
+          "Apps I build and publish myself, and systems and sites running in real client work, with the tech stack behind each.",
       },
       services: {
-        title: "Services & Pricing",
+        title: "Work with me",
         description:
-          "Web and app development services: process, pricing, and timelines. Bookings, payments, multilingual support — systems that make daily busywork disappear.",
+          "While building and running my own apps, I also work on products for companies and individuals. iPhone apps, web apps, websites. Japanese, Mongolian, English.",
       },
       contact: {
         title: "Contact",
         description:
-          "Tell me about your project — quotes and consultations in Japanese, Mongolian, or English. I usually reply within 1–2 business days.",
+          "Development projects, contract work, hiring, or questions about my apps — feel free to get in touch. I reply in Japanese, Mongolian, or English.",
       },
       privacy: {
         title: "Privacy Policy",
@@ -37,9 +37,9 @@ export const en = {
           "Tell us what you noticed, what got in the way, or what you want.",
       },
       blog: {
-        title: "Blog — Notes on Web Development",
+        title: "Blog — Notes on building apps",
         description:
-          "Notes on building useful websites, product decisions, and running multilingual sites.",
+          "Notes on building apps, product decisions, and working in three languages.",
       },
     },
   },
@@ -49,21 +49,21 @@ export const en = {
     menuAria: "Open menu",
   },
   nav: [
-    { label: "Service", href: "/services" },
-    { label: "Projects", href: "/projects" },
+    { label: "Work with me", href: "/services" },
+    { label: "Case studies", href: "/projects" },
     { label: "Blog", href: "/blog" },
     { label: "About", href: "/about" },
     { label: "Contact", href: "/contact" },
   ],
   hero: {
     eyebrow: "/ Get chosen / Work lighter /",
-    title: "A business\npeople choose.\n",
-    highlight: "A workday that\nruns itself.",
+    title: "Small inventions\n",
+    highlight: "for everyday life.",
     description:
-      "A trustworthy face for your business, and systems that make the daily grind disappear.\nBookings, payments, customers in other languages — the hard parts are my job.",
+      "Hi, I'm Zaya.\nAn indie developer from Mongolia who lived in Japan for ten years.\nNow I develop apps and web services in Ulaanbaatar.",
     badges: ["Custom Design", "Fast Delivery", "Practical Features"],
-    primaryCta: "Free consultation",
-    secondaryCta: "See projects",
+    primaryCta: "See the apps",
+    secondaryCta: "About me",
     meta: {
       status: "Available for Projects",
       focus: "Websites & Apps",
@@ -211,7 +211,9 @@ export const en = {
     listSeparator: ", ",
     supportLink: "Contact support",
     othersTitle: "Other apps",
-    contactTitle: "An app like this, for your business too.",
+    videoLabel: (name: string) => `${name} intro video`,
+    qrCaption: "Scan with your iPhone camera to open the App Store.",
+    qrAlt: (name: string) => `QR code for ${name} on the App Store`,
     items: {
       typemon: {
         name: "TypeMon",
@@ -279,7 +281,7 @@ export const en = {
   projects: {
     eyebrow: "",
     titleA: "",
-    titleB: "Selected Work",
+    titleB: "Case Studies",
     description:
       "Projects where I handled planning, design, implementation, and deployment myself, with attention to both usability and visual quality.",
     featuredEyebrow: "",
@@ -484,6 +486,36 @@ export const en = {
 
   // Services page content
   services: {
+    work: {
+      title: "Let's build something together.",
+      description:
+        "While building and running my own apps, I also work on products for companies and individuals. I handle everything from planning to release and the upkeep after it.",
+      itemsTitle: "What I can help with",
+      items: [
+        {
+          title: "iPhone apps",
+          text: "Swift / SwiftUI and Flutter. App Store review, in-app purchases, and updates after release.",
+        },
+        {
+          title: "Web apps and internal tools",
+          text: "Next.js and Supabase. Attendance, bookings, admin screens: tools people use every day.",
+        },
+        {
+          title: "Websites",
+          text: "A site that represents your company or service, in more than one language if needed.",
+        },
+        {
+          title: "Japanese, Mongolian, English",
+          text: "I can work and write the interface in all three.",
+        },
+        {
+          title: "Contract work and hiring",
+          text: "Joining a team is welcome too. Feel free to reach out.",
+        },
+      ],
+      cta: "Get in touch",
+      casesLink: "See case studies",
+    },
     title: "Not what I can build.\nWhat gets easier.",
     intro: [
       "What I sell isn't tech jargon like \"websites\" or \"apps\". It's a face for your business that gets you chosen, and systems that make the daily grind disappear.",
@@ -716,15 +748,15 @@ export const en = {
 
   contact: {
     eyebrow: "Contact",
-    titleA: "Start with one question:",
-    titleB: "“what would get easier?”",
+    titleA: "Feel free to",
+    titleB: "get in touch.",
     description:
       "A face for your business, and systems that make the busywork disappear. Consultation is free — I reply within 24 hours.",
 
     primaryLabel: "Free Consultation",
-    primaryTitle: "Start with an email",
+    primaryTitle: "Send a message",
     primaryDescription:
-      "“I want to take bookings online”, “I need a proper face for my business”, “I just want to know what's possible” — one line like that is enough. I reply within 24 hours.",
+      "Development projects, contract work, hiring, or questions about my apps — feel free to get in touch. I reply in Japanese, Mongolian, or English.",
 
     emailLabel: "Email Address",
     copy: "Copy Address",
@@ -737,21 +769,29 @@ export const en = {
 
     availabilityLabel: "Available for New Projects",
     availability:
-      "Websites, business systems, and mobile apps. As a developer who builds and ships my own apps, I take full responsibility for your project from planning to launch.",
+      "iPhone apps, web apps, and websites. I build and run my own apps, and handle a project on my own from planning to release and beyond.",
 
     form: {
       nameLabel: "Name",
       namePlaceholder: "Enter your name",
       emailLabel: "Email Address",
       emailPlaceholder: "you@example.com",
+      topicLabel: "Topic",
+      topics: {
+        dev: "App or web development",
+        work: "Contract work or hiring",
+        app: "App support",
+        other: "Other",
+      },
+      appHint: "Bugs and feature requests can also be sent here.",
+      appHintLink: "Send feedback",
       messageLabel: "Message",
-      messagePlaceholder:
-        "Example: Taking bookings by phone is getting overwhelming — I'd like to take them online. My budget is around ¥100,000.",
+      messagePlaceholder: "Example: I'd like to talk about building an iPhone app.",
       sending: "Zaza is running it over…",
       submit: "Send it over",
       success: "Your message has been sent.",
       error: "Failed to send your message. Please try again later.",
-      note: "Nothing needs to be decided yet. Let's figure it out together.",
+      note: "A single line is fine.",
       close: "Close",
     },
   },

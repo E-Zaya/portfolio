@@ -186,8 +186,11 @@
   }
 }
 
-/* ストア画像。スマホとタブレットは横に流し、広い画面は全部を 1 列に並べる */
+/* 紹介動画とストア画像。スマホとタブレットは横に流し、広い画面は全部を 1 列に並べる。
+   --shot-w はストア画像 1 枚の幅。縦 9:16 の動画は、ストア画像 (720x1564) と同じ高さになる幅にする */
 .app-shots {
+  --shot-w: 58%;
+  --video-w: calc(var(--shot-w) * 1564 / 1280);
   display: flex;
   gap: 1rem;
   overflow-x: auto;
@@ -204,21 +207,36 @@
 }
 
 .app-shots-item {
-  flex: 0 0 58%;
+  flex: 0 0 var(--shot-w);
   scroll-snap-align: start;
 }
 
+.app-shots-video {
+  flex-basis: var(--video-w);
+}
+
+.app-video {
+  display: block;
+  aspect-ratio: 9 / 16;
+  object-fit: cover;
+  background: var(--card);
+}
+
 @media (min-width: 40rem) {
-  .app-shots-item {
-    flex-basis: 13.25rem;
+  .app-shots {
+    --shot-w: 13.25rem;
   }
 }
 
 @media (min-width: 64rem) {
   .app-shots {
+    /* 3 枚を大きくしすぎない。1 枚が画面の高さを超えると、下の説明まで見に行かない */
+    --shot-w: 16rem;
     display: grid;
     grid-auto-flow: column;
-    grid-auto-columns: minmax(0, 1fr);
+    grid-template-columns: var(--video-w);
+    grid-auto-columns: var(--shot-w);
+    gap: 1.5rem;
     overflow: visible;
     margin-inline: 0;
     padding-inline: 0;
@@ -264,4 +282,10 @@
 /* ── プロジェクトのページ: アプリ、実案件、制作例の 3 つのまとまり ── */
 .project-group + .project-group {
   margin-top: 4rem;
+}
+
+/* PC で開いた人がスマホで読み取る QR コード (アプリのページ、広い画面だけ) */
+.app-qr {
+  border: 1px solid var(--border);
+  background: var(--card);
 }

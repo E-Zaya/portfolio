@@ -62,6 +62,15 @@ export type ServicesPackage = {
 };
 
 export type ServicesContent = {
+  /** 「仕事のご相談」のページ。自分のアプリが主で、受ける仕事は 1 ページに縮めた */
+  work: {
+    title: string;
+    description: string;
+    itemsTitle: string;
+    items: { title: string; text: string }[];
+    cta: string;
+    casesLink: string;
+  };
   title: string;
   intro: string[];
   ctaLabel: string;
@@ -216,7 +225,12 @@ export type AppsContent = {
   listSeparator: string;
   supportLink: string;
   othersTitle: string;
-  contactTitle: string;
+  /** 1 枚目の紹介動画の読み上げ名 */
+  videoLabel: (name: string) => string;
+  /** PC で開いた人向けの QR コードの横に出す文 */
+  qrCaption: string;
+  /** QR コードの読み上げ名 */
+  qrAlt: (name: string) => string;
   // data/apps.ts の slug を key にする。アプリを足したら 3 言語とも足さないと型で落ちる
   items: Record<AppSlug, AppMessageItem>;
 };
@@ -274,6 +288,12 @@ export type ContactFormContent = {
   namePlaceholder: string;
   emailLabel: string;
   emailPlaceholder: string;
+  /** ご用件。キーは lib/contact-message.ts の CONTACT_TOPICS と同じ */
+  topicLabel: string;
+  topics: Record<"dev" | "work" | "app" | "other", string>;
+  /** 「アプリのサポート」を選んだときに出す、Feedback の窓への案内 */
+  appHint: string;
+  appHintLink: string;
   messageLabel: string;
   messagePlaceholder: string;
   sending: string;

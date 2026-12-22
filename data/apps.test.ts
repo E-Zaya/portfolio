@@ -5,9 +5,12 @@ import { locales } from "@/lib/i18n";
 import {
   appIcon,
   appItems,
+  appOgImage,
+  appQrCode,
   appScreens,
   appStoreShots,
   appStoreUrl,
+  appVideo,
   getApp,
 } from "./apps";
 
@@ -20,9 +23,13 @@ describe("appItems", () => {
     for (const app of appItems) {
       const paths = [
         appIcon(app),
+        appQrCode(app),
         ...locales.flatMap((locale) => [
           ...appScreens(app, locale),
           ...appStoreShots(app, locale),
+          appOgImage(app, locale),
+          appVideo(app, locale).src,
+          appVideo(app, locale).poster,
         ]),
       ];
       for (const path of paths) {
@@ -39,11 +46,30 @@ describe("appItems", () => {
         expect(appScreens(app, locale)[0]).toContain(`/screens/${locale}/`);
       }
       for (const locale of app.storeLocales) {
-        expect(appStoreShots(app, locale)[0]).toContain(`/store/${locale}/`);
+        expect(appStoreShots(app, locale)[0]).toContain(`/listing/${locale}/`);
+        expect(appOgImage(app, locale)).toContain(`/og/${locale}.jpg`);
+      }
+      for (const locale of app.videoLocales) {
+        expect(appVideo(app, locale).src).toContain(`/video/${locale}.mp4`);
       }
     }
   });
 
+  // ユーザーの指示: TypeMon の動画はどの言語のページでもモンゴル語、ほかは無い言語だけ日本語
+  it("動画の無い言語のページは、TypeMon はモンゴル語、ほかは日本語の動画を出す", () => {
+    const typemon = getApp("typemon")!;
+    const kintore = getApp("kintore")!;
+    expect(appVideo(typemon, "ja").src).toBe("/apps/typemon/video/mn.mp4");
+    expect(appVideo(kintore, "mn").src).toBe("/apps/kintore/video/ja.mp4");
+  });
+
+  it("ストア画像は App Store の検索結果に出るのと同じ 3 枚", () => {
+    for (const app of appItems) {
+      expect(appStoreShots(app, app.storeLocales[0])).toHaveLength(3);
+    }
+  });
+
+  // 公開前の App Store の URL は開いても見つからないので、ボタンも QR コードも出さない
   it("App Store へのリンクは公開中のアプリだけに出る", () => {
     for (const app of appItems) {
       if (app.status === "released") {

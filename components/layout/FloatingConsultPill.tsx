@@ -14,11 +14,13 @@ import {
 } from "@/lib/i18n";
 
 /**
- * 右下フローティングの「無料相談」ピル + 左から覗くZaza。
- * - ヒーローを過ぎたら登場、ページ末尾(Contact付近)では退場
- * - /contact ページでは表示しない
- * - ヘッダーがスクロールで隠れても、相談導線だけは常に生きている状態を作る
+ * 右下の「相談する」ピル + 左から覗くZaza。
+ * - 仕事の話を読んでいるページ (開発実績・仕事のご相談) でだけ出す。
+ *   ホーム・私について・アプリのページでは本文とボタンを隠さないよう出さない
+ * - 少しスクロールしたら登場、ページ末尾(Contact付近)では退場
  */
+const pillPaths = ["/projects", "/services"];
+
 export default function FloatingConsultPill({ locale }: { locale: Locale }) {
   const t = getMessages(locale);
   const pathname = usePathname();
@@ -45,7 +47,10 @@ export default function FloatingConsultPill({ locale }: { locale: Locale }) {
     return () => window.removeEventListener("scroll", onScroll);
   }, []);
 
-  if (cleanPath === "/contact") return null;
+  const onWorkPage = pillPaths.some(
+    (path) => cleanPath === path || cleanPath.startsWith(`${path}/`),
+  );
+  if (!onWorkPage) return null;
 
   return (
     <AnimatePresence>
@@ -110,7 +115,7 @@ export default function FloatingConsultPill({ locale }: { locale: Locale }) {
             className="services-primary-button relative z-10 inline-flex min-h-11 items-center rounded-full px-5 py-3 text-sm font-bold transition-transform duration-200 hover:-translate-y-0.5 active:scale-[0.98]"
             style={{ boxShadow: "var(--shadow)" }}
           >
-            {t.hero.primaryCta}
+            {t.services.work.cta}
           </Link>
         </motion.div>
       )}

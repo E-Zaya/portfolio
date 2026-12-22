@@ -22,7 +22,7 @@ const CONTENT: Record<
 > = {
   ja: {
     title: "プライバシーポリシー",
-    updated: "最終更新日: 2026年12月10日",
+    updated: "最終更新日: 2026年12月13日",
     intro:
       "本サイト(ezaya.dev、以下「当サイト」)における個人情報の取り扱いについて、以下のとおり定めます。",
     sections: [
@@ -44,21 +44,25 @@ const CONTENT: Record<
       },
       {
         heading: "5. アプリ「Zaza」",
-        body: "運営者が配布するアプリ「Zaza」は、学習の記録(答えた問題、連続日数、設定)を端末の中だけに保存し、外部へ送信しません。アカウント登録、広告、アクセス解析はありません。外部へ送信されるのは、アプリの「Feedback を送る」からご自身で送信した場合だけで、内容は 1 のとおりです(書いた文章、任意のメールアドレス、アプリの版、機種)。毎日のお知らせは端末の中で予約され、外部のサーバーを使いません。",
+        body: "運営者が配布するアプリ「Zaza」は、学習の記録(答えた問題、連続日数、設定)を端末の中だけに保存し、外部へ送信しません。アカウント登録と広告はありません。外部へ送信されるのは、アプリの「Feedback を送る」からご自身で送信した場合(内容は 1 のとおり。書いた文章、任意のメールアドレス、アプリの版、機種)と、7 の匿名の回数だけです。毎日のお知らせは端末の中で予約され、外部のサーバーを使いません。",
       },
       {
         heading: "6. アプリ「超やさしい筋トレ」",
-        body: "運営者が配布するアプリ「超やさしい筋トレ」は、トレーニングの記録(種目、重さ、回数、日付、設定)を端末の中だけに保存し、外部へ送信しません。アカウント登録、広告、アクセス解析はなく、アプリから運営者へ送られる情報はありません。記録をファイルに書き出すときの保存先は、ご自身で選びます。有料パックの購入は Apple の App Store を通じて行われ、支払いの情報を運営者が受け取ることはありません。",
+        body: "運営者が配布するアプリ「超やさしい筋トレ」は、トレーニングの記録(種目、重さ、回数、日付、設定)を端末の中だけに保存し、外部へ送信しません。アカウント登録と広告はなく、アプリから運営者へ送られるのは 7 の匿名の回数だけです。記録をファイルに書き出すときの保存先は、ご自身で選びます。有料パックの購入は Apple の App Store を通じて行われ、支払いの情報を運営者が受け取ることはありません。",
       },
       {
-        heading: "7. お問い合わせ",
+        heading: "7. アプリの匿名の回数",
+        body: "アプリ「Zaza」と「超やさしい筋トレ」は、「初めて開いた」「最初の成功(Zaza は今日の 10 問をはじめて解き終えた、超やさしい筋トレは最初の 1 セットを記録した)」「初めて開いてから 7〜13 日後にまた開いた」の 3 つを、それぞれ 1 回だけ運営者のデータベース(Supabase)に送ります。一緒に送るのは、初めて開いた週、iOS か Android か、アプリの版だけです。端末やご本人を見分ける ID、名前、記録の中身は送りません。何人が最初の一歩まで進んだかを知り、アプリを改善するためだけに使います。受け取るサーバーには通信の記録として IP アドレスなどが短期間残ることがありますが、回数と結びつけて保存しません。",
+      },
+      {
+        heading: "8. お問い合わせ",
         body: "個人情報の訂正・削除のご依頼やご質問は、フッター記載のメールアドレスまたは電話番号までご連絡ください。",
       },
     ],
   },
   en: {
     title: "Privacy Policy",
-    updated: "Last updated: December 10, 2026",
+    updated: "Last updated: December 13, 2026",
     intro:
       "This page explains how personal information is handled on this website (ezaya.dev).",
     sections: [
@@ -80,27 +84,31 @@ const CONTENT: Record<
       },
       {
         heading: "5. The Zaza app",
-        body: "The Zaza app, distributed by the site owner, keeps your study record (answered questions, streak, and settings) only on your device and does not send it anywhere. It has no account, no ads, and no analytics. Data leaves the app only when you choose to send feedback from \"Feedback を送る\", and it is the data described in section 1 (your message, an optional email address, the app version, and the device model). Daily reminders are scheduled on the device and use no external server.",
+        body: "The Zaza app, distributed by the site owner, keeps your study record (answered questions, streak, and settings) only on your device and does not send it anywhere. It has no account and no ads. Data leaves the app only when you choose to send feedback from \"Feedback を送る\" (the data described in section 1: your message, an optional email address, the app version, and the device model) and as the anonymous counts in section 7. Daily reminders are scheduled on the device and use no external server.",
       },
       {
         heading: "6. The 超やさしい筋トレ app",
-        body: "The 超やさしい筋トレ app (a workout log), distributed by the site owner, keeps your workout record (exercises, weights, reps, dates, and settings) only on your device and does not send it anywhere. It has no account, no ads, and no analytics, and the app sends nothing to the site owner. When you export your record to a file, you choose where it is saved. Paid packs are bought through Apple's App Store, and the site owner does not receive your payment details.",
+        body: "The 超やさしい筋トレ app (a workout log), distributed by the site owner, keeps your workout record (exercises, weights, reps, dates, and settings) only on your device and does not send it anywhere. It has no account and no ads, and the only thing the app sends to the site owner is the anonymous counts in section 7. When you export your record to a file, you choose where it is saved. Paid packs are bought through Apple's App Store, and the site owner does not receive your payment details.",
       },
       {
-        heading: "7. Contact",
+        heading: "7. Anonymous counts from the apps",
+        body: "The Zaza and 超やさしい筋トレ apps send three events to the site owner's database (Supabase), each only once: the first open, the first success (in Zaza, finishing the day's 10 questions for the first time; in 超やさしい筋トレ, recording the first set), and opening the app again 7 to 13 days after the first open. Only the week of the first open, iOS or Android, and the app version go with them. No ID that tells your device or you apart, no name, and none of your records are sent. They are used only to learn how many people reach the first step and to improve the apps. The receiving server may briefly keep connection logs such as IP addresses, but they are not stored with the counts.",
+      },
+      {
+        heading: "8. Contact",
         body: "To request correction or deletion of your information, or for any questions, please reach out via the email address or phone number in the footer.",
       },
     ],
   },
   mn: {
     title: "Нууцлалын бодлого",
-    updated: "Сүүлд шинэчилсэн: 2026 оны 12-р сарын 10",
+    updated: "Сүүлд шинэчилсэн: 2026 оны 12-р сарын 13",
     intro:
       "Энэ хуудсанд тус вэбсайт (ezaya.dev) дээрх хувийн мэдээллийн боловсруулалтыг тайлбарлав.",
     sections: [
       {
         heading: "1. Цуглуулах мэдээлэл",
-        body: "Холбоо барих маягт илгээх үед таны нэр, имэйл хаяг, хүсэлтийн агуулгыг хүлээн авна. Санал хүсэлтийн цонхоор бичсэн агуулга, хүсвэл үлдээсэн цахим шуудангийн хаяг, хэрэглүүрийн хувилбар, төхөөрөмж, хуудасны мэдээллийг хүлээн авна. Үүнээс өөр хувийн мэдээлэл цуглуулдаггүй.",
+        body: "Холбоо барих маягт илгээх үед таны нэр, цахим шуудангийн хаяг, хүсэлтийн агуулгыг хүлээн авна. Санал хүсэлтийн цонхоор бичсэн агуулга, хүсвэл үлдээсэн цахим шуудангийн хаяг, хэрэглүүрийн хувилбар, төхөөрөмж, хуудасны мэдээллийг хүлээн авна. Үүнээс өөр хувийн мэдээлэл цуглуулдаггүй.",
       },
       {
         heading: "2. Ашиглах зорилго",
@@ -108,7 +116,7 @@ const CONTENT: Record<
       },
       {
         heading: "3. Илгээлт ба хадгалалт",
-        body: "Маягт болон санал хүсэлтийн агуулга имэйл үйлчилгээ (Resend)-ээр дамжин сайт эзэмшигчийн имэйл рүү илгээгдэнэ. Серверийн өгөгдлийн санд хадгалагдахгүй.",
+        body: "Маягт болон санал хүсэлтийн агуулга цахим шуудангийн үйлчилгээ (Resend)-ээр дамжин сайт эзэмшигчийн цахим шуудан руу илгээгдэнэ. Серверийн өгөгдлийн санд хадгалагдахгүй.",
       },
       {
         heading: "4. Аналитик",
@@ -116,15 +124,19 @@ const CONTENT: Record<
       },
       {
         heading: "5. «Zaza» хэрэглүүр",
-        body: "Сайтын эзэмшигчийн гаргасан «Zaza» хэрэглүүр нь суралцсан тэмдэглэл (хариулсан асуулт, дараалсан өдөр, тохиргоо)-ийг зөвхөн таны төхөөрөмж дотор хадгалах бөгөөд гадагш илгээдэггүй. Бүртгэл, зар сурталчилгаа, аналитик байхгүй. Зөвхөн «Feedback を送る» хэсгээс та өөрөө илгээсэн үед 1-д дурдсан мэдээлэл (бичсэн агуулга, хүсвэл үлдээсэн цахим шуудангийн хаяг, хэрэглүүрийн хувилбар, төхөөрөмжийн загвар) илгээгдэнэ. Өдөр тутмын сануулга нь төхөөрөмж дотор товлогддог бөгөөд гадны сервер ашигладаггүй.",
+        body: "Сайтын эзэмшигчийн гаргасан «Zaza» хэрэглүүр нь суралцсан тэмдэглэл (хариулсан асуулт, дараалсан өдөр, тохиргоо)-ийг зөвхөн таны төхөөрөмж дотор хадгалах бөгөөд гадагш илгээдэггүй. Бүртгэл, зар сурталчилгаа байхгүй. Зөвхөн «Feedback を送る» хэсгээс та өөрөө илгээсэн үед 1-д дурдсан мэдээлэл (бичсэн агуулга, хүсвэл үлдээсэн цахим шуудангийн хаяг, хэрэглүүрийн хувилбар, төхөөрөмжийн загвар), мөн 7-д дурдсан нэргүй тоо илгээгдэнэ. Өдөр тутмын сануулга нь төхөөрөмж дотор товлогддог бөгөөд гадны сервер ашигладаггүй.",
       },
       {
         heading: "6. «超やさしい筋トレ» хэрэглүүр",
-        body: "Сайтын эзэмшигчийн гаргасан «超やさしい筋トレ» хэрэглүүр нь дасгалын тэмдэглэл (дасгал, жин, давталт, огноо, тохиргоо)-ийг зөвхөн таны төхөөрөмж дотор хадгалах бөгөөд гадагш илгээдэггүй. Бүртгэл, зар сурталчилгаа, аналитик байхгүй. Хэрэглүүр сайтын эзэмшигч рүү ямар ч мэдээлэл илгээдэггүй. Тэмдэглэлээ файл болгон хадгалах үед хадгалах газрыг та өөрөө сонгоно. Төлбөртэй багцыг Apple-ийн App Store-оор худалдан авах бөгөөд төлбөрийн мэдээллийг сайтын эзэмшигч хүлээн авдаггүй.",
+        body: "Сайтын эзэмшигчийн гаргасан «超やさしい筋トレ» хэрэглүүр нь дасгалын тэмдэглэл (дасгал, жин, давталт, огноо, тохиргоо)-ийг зөвхөн таны төхөөрөмж дотор хадгалах бөгөөд гадагш илгээдэггүй. Бүртгэл, зар сурталчилгаа байхгүй. Хэрэглүүр сайтын эзэмшигч рүү зөвхөн 7-д дурдсан нэргүй тоог илгээнэ. Тэмдэглэлээ файл болгон хадгалах үед хадгалах газрыг та өөрөө сонгоно. Төлбөртэй багцыг Apple-ийн App Store-оор худалдан авах бөгөөд төлбөрийн мэдээллийг сайтын эзэмшигч хүлээн авдаггүй.",
       },
       {
-        heading: "7. Холбоо барих",
-        body: "Мэдээллээ засуулах, устгуулах хүсэлт болон асуултаа footer дэх имэйл хаяг эсвэл утасны дугаараар илгээнэ үү.",
+        heading: "7. Хэрэглүүрийн нэргүй тоо",
+        body: "«Zaza», «超やさしい筋トレ» хэрэглүүр нь «анх нээсэн», «анхны амжилт (Zaza-д өнөөдрийн 10 асуултыг анх удаа дуусгасан, 超やさしい筋トレ-д анхны сетээ тэмдэглэсэн)», «анх нээснээс хойш 7–13 өдрийн дараа дахин нээсэн» гэсэн 3 зүйлийг тус бүр нэг л удаа сайтын эзэмшигчийн өгөгдлийн сан (Supabase) руу илгээнэ. Үүнтэй хамт зөвхөн анх нээсэн 7 хоног, iOS эсвэл Android, хэрэглүүрийн хувилбарыг илгээнэ. Төхөөрөмж эсвэл таныг ялгах ID, нэр, тэмдэглэлийн агуулгыг илгээдэггүй. Хэдэн хүн анхны алхмаа хийснийг мэдэж, хэрэглүүрээ сайжруулахад л ашиглана. Хүлээн авах сервер дээр холболтын бүртгэл (IP хаяг гэх мэт) богино хугацаанд үлдэж болох ч энэ тоотой холбож хадгалдаггүй.",
+      },
+      {
+        heading: "8. Холбоо барих",
+        body: "Мэдээллээ засуулах, устгуулах хүсэлт болон асуултаа footer дэх цахим шуудангийн хаяг эсвэл утасны дугаараар илгээнэ үү.",
       },
     ],
   },

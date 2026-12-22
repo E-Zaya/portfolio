@@ -4,7 +4,15 @@ import type { Locale } from "@/lib/i18n";
 // 名前や説明の文は lib/messages/<言語>.ts の apps.items[slug] に置く。
 //
 // App Store に出た日にやること: status を "released" に替える。
-// それだけでホームとアプリのページに「App Store で見る」が出る (出たリンクは 1 回押して確かめる)。
+// それだけでホームとアプリのページに「App Store で見る」と PC 用の QR コードが出る
+// (出たリンクは 1 回押して確かめる)。
+//
+// アプリのページの画像 (public/apps/<slug>/):
+// - listing/<言語>/1〜3.webp: 各アプリの repo のストア画像 (6.9 の 1〜3 枚目) を 720x1564 の WebP に
+// - og/<言語>.jpg: SNS の共有画像 1200x630。アイコンと上の 3 枚を、1 枚目の地の色を少し暗くした地に並べる
+// - qr.svg: appStoreUrl と同じ URL の QR コード (誤り訂正 M)
+// - video/<言語>.mp4 と .webp: 1 枚目に出す紹介動画 (SNS・広告用の縦動画を 720x1280、CRF 30 にしたもの) と最初の絵
+// ストア画像を差し替えたら listing と og を作り直す。
 export type AppStatus = "released" | "coming";
 
 // 無料 / 無料で始められてアプリ内課金あり
@@ -24,11 +32,15 @@ export type AppItem = {
   /** ホームに出す画面 3 枚 (public/apps/<slug>/screens/<言語>/1〜3.webp) がある言語。
       見ている言語の分が無いときは先頭の言語を出す */
   screenLocales: readonly Locale[];
-  /** アプリのページに並べるストア画像 (public/apps/<slug>/store/<言語>/1〜n.webp) がある言語。
-      無いときは先頭の言語を出す */
+  /** アプリのページに並べるストア画像 (public/apps/<slug>/listing/<言語>/1〜3.webp) と
+      SNS の共有画像 (public/apps/<slug>/og/<言語>.jpg) がある言語。無いときは先頭の言語を出す */
   storeLocales: readonly Locale[];
-  /** ストア画像の枚数 */
-  storeCount: number;
+  /** アプリのページの 1 枚目に出す紹介動画 (public/apps/<slug>/video/<言語>.mp4 と .webp) がある言語。
+      見ている言語の分が無いときは先頭の言語を出す (TypeMon はモンゴル語、ほかは日本語) */
+  videoLocales: readonly Locale[];
+  /** ホームの Hero でアイコンに触れたときに流す所。紹介動画の start 秒から length 秒をくり返す。
+      動画そのものは appVideo と同じファイルなので、差し替えるときは video/ のファイルとこの 2 つの数字を直す */
+  heroPreview: { start: number; length: number };
 };
 
 const appItemList = [
@@ -40,19 +52,21 @@ const appItemList = [
     price: "free",
     languages: ["mn"],
     screenLocales: ["mn"],
-    storeLocales: ["mn", "ja"],
-    storeCount: 5,
+    storeLocales: ["mn", "ja", "en"],
+    videoLocales: ["mn"],
+    heroPreview: { start: 2, length: 5 },
   },
   {
     slug: "futari",
-    status: "coming",
+    status: "released",
     appStoreId: "6838605308",
     webUrl: "https://futari.ezaya.dev/",
     price: "freemium",
     languages: ["ja", "en", "mn"],
     screenLocales: ["ja", "en", "mn"],
     storeLocales: ["ja", "en", "mn"],
-    storeCount: 6,
+    videoLocales: ["ja", "en", "mn"],
+    heroPreview: { start: 0, length: 5 },
   },
   {
     slug: "zaza",
@@ -63,27 +77,30 @@ const appItemList = [
     languages: ["ja"],
     screenLocales: ["ja"],
     storeLocales: ["ja", "en"],
-    storeCount: 6,
+    videoLocales: ["ja", "en"],
+    heroPreview: { start: 2, length: 5 },
   },
   {
     slug: "sain-baina-uu",
-    status: "coming",
+    status: "released",
     appStoreId: "6838605564",
     price: "freemium",
     languages: ["ja"],
     screenLocales: ["ja"],
     storeLocales: ["ja", "en"],
-    storeCount: 6,
+    videoLocales: ["ja", "en"],
+    heroPreview: { start: 6, length: 4 },
   },
   {
     slug: "kintore",
-    status: "coming",
+    status: "released",
     appStoreId: "6845437163",
     price: "freemium",
     languages: ["ja"],
     screenLocales: ["ja"],
     storeLocales: ["ja", "en", "mn"],
-    storeCount: 5,
+    videoLocales: ["ja"],
+    heroPreview: { start: 3, length: 4 },
   },
 ] as const satisfies readonly AppItem[];
 
@@ -123,11 +140,33 @@ export function appScreens(
   return [`${base}/1.webp`, `${base}/2.webp`, `${base}/3.webp`];
 }
 
-/** アプリのページに並べるストア画像 */
+// アプリのページに出すストア画像の枚数。App Store の検索結果に出る最初の 3 枚と同じ
+const STORE_SHOT_COUNT = 3;
+
+/** アプリのページに並べるストア画像 (各アプリの repo のストア画像 6.9 の 1〜3 枚目) */
 export function appStoreShots(app: AppItem, locale: Locale): string[] {
-  const base = `/apps/${app.slug}/store/${pickLocale(app.storeLocales, locale)}`;
+  const base = `/apps/${app.slug}/listing/${pickLocale(app.storeLocales, locale)}`;
   return Array.from(
-    { length: app.storeCount },
+    { length: STORE_SHOT_COUNT },
     (_, index) => `${base}/${index + 1}.webp`,
   );
+}
+
+/** アプリのページの 1 枚目に出す紹介動画 (縦 9:16、720x1280) と、読み込む前に出す絵 */
+export function appVideo(
+  app: AppItem,
+  locale: Locale,
+): { src: string; poster: string } {
+  const base = `/apps/${app.slug}/video/${pickLocale(app.videoLocales, locale)}`;
+  return { src: `${base}.mp4`, poster: `${base}.webp` };
+}
+
+/** PC で開いた人がスマホで読み取る QR コード。中身は App Store のページ (appStoreUrl と同じ URL) */
+export function appQrCode(app: AppItem): string {
+  return `/apps/${app.slug}/qr.svg`;
+}
+
+/** SNS で共有したときの画像 (1200x630)。アイコンとストア画像 3 枚 */
+export function appOgImage(app: AppItem, locale: Locale): string {
+  return `/apps/${app.slug}/og/${pickLocale(app.storeLocales, locale)}.jpg`;
 }
