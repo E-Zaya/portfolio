@@ -51,7 +51,7 @@ html.light .ez-process {
   color: var(--ez-secondary);
 }
 .ez-process .control button.skip {
-  font-size: 12px;
+  font-size: 13px;
   color: var(--ez-active);
 }
 .ez-process .control button.skip:hover {
@@ -161,18 +161,6 @@ html.light .ez-process {
   height: 100%;
   pointer-events: none;
 }
-.ez-process .base {
-  position: absolute;
-  left: 52%;
-  width: 45%;
-  top: 79%;
-  text-align: center;
-  color: var(--ez-secondary);
-  font:
-    500 11px/1.4 ui-monospace,
-    monospace;
-  letter-spacing: 0.11em;
-}
 .ez-process .control {
   position: absolute;
   z-index: 3;
@@ -208,7 +196,7 @@ html.light .ez-process {
   cursor: default;
 }
 .ez-process .control .replay {
-  font-size: 12px;
+  font-size: 13px;
   gap: 6px;
 }
 .ez-process .control svg {
@@ -224,9 +212,9 @@ html.light .ez-process {
   border-radius: 50%;
 }
 .ez-process .counter {
-  font:
-    500 12px ui-monospace,
-    monospace;
+  font-size: 13px;
+  font-weight: 500;
+  font-variant-numeric: tabular-nums;
   white-space: nowrap;
 }
 .ez-process .bar {
@@ -267,11 +255,6 @@ html.light .ez-process {
     line-height: 1.65;
     min-height: 0;
     font-size: 13px;
-  }
-  .ez-process .base {
-    left: 0;
-    width: 100%;
-    top: 83%;
   }
   .ez-process .control {
     gap: 8px;
@@ -460,9 +443,6 @@ html.light .ez-process {
   overflow: hidden;
 }
 @container (max-width:480px) {
-  .ez-process .control button.skip {
-    font-size: 11px;
-  }
   .ez-process .control .bar {
     gap: 2px;
   }
@@ -472,12 +452,8 @@ html.light .ez-process {
   .ez-process .control {
     gap: 5px;
   }
-  .ez-process .control .counter {
-    font-size: 11px;
-  }
   .ez-process .control button.replay {
     gap: 3px;
-    font-size: 12px;
   }
   .ez-process .control button.skip span {
     display: none;

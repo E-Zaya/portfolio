@@ -500,6 +500,21 @@ export type Messages = {
       description: string;
     }[];
 
+    /** 経歴の年表 */
+    career: {
+      title: string;
+      rows: { when: string; what: string }[];
+      note: string;
+      noteLink: { label: string; href: string };
+    };
+
+    /** アプリのキャラクター。並びは Zaza・しろまる・ボトゴ・小鳥 (AboutCharacters の絵と同じ順) */
+    characters: {
+      title: string;
+      lead: string;
+      items: { name: string; app: string }[];
+    };
+
     /** 相棒紹介カード */
     zaza: {
       name: string;
