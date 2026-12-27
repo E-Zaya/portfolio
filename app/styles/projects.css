@@ -17,22 +17,7 @@
   color: var(--accent-1);
 }
 
-/* ── Project card ── */
-.project-card {
-  transition:
-    transform 0.3s cubic-bezier(0.16, 1, 0.3, 1),
-    border-color 0.3s ease,
-    box-shadow 0.3s ease;
-}
-
-.project-card:hover {
-  transform: translateY(-2px);
-  border-color: color-mix(in srgb, var(--accent-2) 32%, var(--border));
-  box-shadow:
-    0 24px 56px color-mix(in srgb, var(--shadow-color) 30%, transparent),
-    0 0 0 1px color-mix(in srgb, var(--foreground) 6%, transparent);
-}
-
+/* ── Project card (枠は無い。画像と文だけ) ── */
 .project-accent-text {
   color: var(--accent-2);
 }
@@ -52,7 +37,7 @@
 .project-card button:focus-visible,
 .project-card a:focus-visible {
   outline: 2px solid var(--accent-2);
-  outline-offset: -2px;
+  outline-offset: 2px;
 }
 
 /* ── Modal backdrop ── */
@@ -196,9 +181,6 @@
 
 /* ── Reduced motion ── */
 @media (prefers-reduced-motion: reduce) {
-  .project-card {
-    transition: none;
-  }
   .project-modal-backdrop,
   .project-modal-panel {
     animation: none;

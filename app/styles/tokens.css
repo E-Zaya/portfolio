@@ -62,6 +62,8 @@
   --border: rgb(140 165 255 / 0.22);
   --border-soft: rgb(140 165 255 / 0.12);
   --hairline: rgb(140 165 255 / 0.07);
+  /* 箱の代わりに行や段を区切る 1 本の線 */
+  --line: rgb(140 165 255 / 0.18);
 
   /* social brand colors */
   --brand-email: #ea4335;
@@ -120,9 +122,6 @@
   );
   --header-shadow: 0 8px 30px rgb(2 6 23 / 0.35);
 
-  --blog-blob-primary: color-mix(in srgb, var(--accent-2) 14%, transparent);
-  --blog-blob-secondary: color-mix(in srgb, var(--accent-1) 12%, transparent);
-  --blog-blob-bottom: color-mix(in srgb, var(--foreground) 6%, transparent);
   --blog-link-underline: rgba(240, 242, 245, 0.28);
   --blog-link-underline-hover: rgba(240, 242, 245, 0.68);
   --blog-divider: rgba(240, 242, 245, 0.12);
@@ -170,6 +169,7 @@ html.light {
   --border: rgb(120 135 190 / 0.28);
   --border-soft: rgb(120 135 190 / 0.16);
   --hairline: rgb(120 135 190 / 0.09);
+  --line: rgb(120 135 190 / 0.32);
 
   --shadow: 0 18px 48px rgb(40 52 110 / 0.12);
   --shadow-color: rgb(40 52 110);
@@ -221,9 +221,6 @@ html.light {
   );
   --header-shadow: 0 8px 30px rgb(40 52 110 / 0.1);
 
-  --blog-blob-primary: color-mix(in srgb, var(--accent-2) 12%, transparent);
-  --blog-blob-secondary: color-mix(in srgb, var(--accent-1) 12%, transparent);
-  --blog-blob-bottom: rgba(31, 36, 46, 0.07);
   --blog-link-underline: rgba(31, 36, 46, 0.22);
   --blog-link-underline-hover: rgba(31, 36, 46, 0.5);
   --blog-divider: rgba(31, 36, 46, 0.12);

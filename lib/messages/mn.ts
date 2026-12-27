@@ -778,7 +778,6 @@ export const mn = {
     viewProjects: "Хийсэн ажлуудыг үзэх",
 
     socialTitle: "Шууд холбогдох",
-    connectVia: "",
 
     availabilityLabel: "Шинэ захиалга авч байна",
     availability:

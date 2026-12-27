@@ -12,6 +12,13 @@
   overflow-wrap: anywhere;
 }
 
+/* 日本語の説明文は文節の切れ目で折り、最後の行に 1〜2 字だけ残さない
+   (auto-phrase は対応する browser だけ。ほかは今までどおり折れる) */
+.jp-body {
+  word-break: auto-phrase;
+  text-wrap: pretty;
+}
+
 /* アイコンと画像の輪郭(1px、文字色の 10%)。明るい絵が明るい地に溶けないように */
 .app-icon,
 .app-shot {

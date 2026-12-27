@@ -1,15 +1,12 @@
 "use client";
 import { useEffect, useRef } from "react";
-import { createPortal } from "react-dom";
 import Link from "next/link";
-import { ArrowUpRight, X } from "lucide-react";
+import ThemeToggle from "@/components/ui/ThemeToggle";
 import { getMessages, withLocale, type Locale } from "@/lib/i18n";
-type HeaderNavItem = { label: string; href: string };
+import Logo from "./Logo";
 type MobileMenuProps = {
   locale: Locale;
   currentPath: string;
-  primaryItems: readonly HeaderNavItem[];
-  items: readonly HeaderNavItem[];
   onClose: (options?: { restoreFocus?: boolean }) => void;
 };
 const labels = {
@@ -17,6 +14,11 @@ const labels = {
   en: ["Site menu", "Close menu"],
   mn: ["Сайтын цэс", "Цэс хаах"],
 };
+const languages: readonly { code: Locale; label: string }[] = [
+  { code: "ja", label: "日本語" },
+  { code: "mn", label: "Монгол" },
+  { code: "en", label: "English" },
+];
 const focusableSelector = 'a[href], button:not([disabled]), [tabindex="0"]';
 export default function MobileMenu({
   locale,
@@ -26,7 +28,9 @@ export default function MobileMenu({
   const panelRef = useRef<HTMLElement>(null);
   const lastFocusedElementRef = useRef<HTMLElement | null>(null);
   const restoreFocusOnCloseRef = useRef(true);
-  const nav = getMessages(locale).nav;
+  const t = getMessages(locale);
+  // 連絡先だけは、一覧ではなく下のボタンにする
+  const pages = t.nav.filter((item) => item.href !== "/contact");
   useEffect(() => {
     const previousHtmlOverflow = document.documentElement.style.overflow;
     const previousBodyOverflow = document.body.style.overflow;
@@ -101,53 +105,81 @@ export default function MobileMenu({
     onClose(options);
   };
 
-  return createPortal(
-    <div
-      className="compact-menu-overlay"
+  return (
+    <section
+      ref={panelRef}
+      role="dialog"
+      aria-modal="true"
+      aria-label={labels[locale][0]}
+      tabIndex={-1}
+      id="site-drawer"
+      className="site-menu"
       data-locale={locale}
-      onClick={() => closeMenu()}
     >
-      <section
-        ref={panelRef}
-        role="dialog"
-        aria-modal="true"
-        aria-labelledby="compact-menu-title"
-        tabIndex={-1}
-        id="site-drawer"
-        className="compact-menu-panel"
-        onClick={(e) => e.stopPropagation()}
-      >
-        <div className="compact-menu-top">
-          <h2 id="compact-menu-title">{labels[locale][0]}</h2>
-          <button
-            type="button"
-            aria-label={labels[locale][1]}
-            onClick={() => closeMenu()}
+      {/* 閉じるボタンは、開いたボタンと同じ場所に重ねる */}
+      <div className="container-custom flex h-16 shrink-0 items-center justify-between">
+        <Link
+          href={withLocale(locale, "/")}
+          className="site-header-logo"
+          aria-label={t.header.logoAria}
+          onClick={() => closeMenu({ restoreFocus: false })}
+        >
+          <Logo size={40} />
+        </Link>
+        <button
+          type="button"
+          className="menu-button"
+          aria-label={labels[locale][1]}
+          onClick={() => closeMenu()}
+        >
+          <span className="menu-button-lines menu-button-lines-open" aria-hidden />
+        </button>
+      </div>
+
+      <nav className="site-menu-nav container-custom">
+        {pages.map((item, index) => (
+          <Link
+            key={item.href}
+            style={{ "--i": index } as React.CSSProperties}
+            href={withLocale(locale, item.href)}
+            aria-current={
+              currentPath === item.href ||
+              currentPath.startsWith(item.href + "/")
+                ? "page"
+                : undefined
+            }
+            onClick={() => closeMenu({ restoreFocus: false })}
           >
-            <X size={20} />
-          </button>
+            {item.label}
+          </Link>
+        ))}
+      </nav>
+
+      <div className="site-menu-foot container-custom">
+        <Link
+          href={withLocale(locale, "/contact")}
+          className="site-menu-contact"
+          onClick={() => closeMenu({ restoreFocus: false })}
+        >
+          {t.homeOverview.contactLink}
+        </Link>
+        <div className="site-menu-settings">
+          <div className="site-menu-langs">
+            {languages.map((lang) => (
+              <Link
+                key={lang.code}
+                href={withLocale(lang.code, currentPath)}
+                lang={lang.code}
+                aria-current={lang.code === locale ? "true" : undefined}
+                onClick={() => closeMenu({ restoreFocus: false })}
+              >
+                {lang.label}
+              </Link>
+            ))}
+          </div>
+          <ThemeToggle />
         </div>
-        <nav>
-          {nav.map((item, index) => (
-            <Link
-              key={item.href}
-              href={withLocale(locale, item.href)}
-              aria-current={
-                currentPath === item.href ||
-                currentPath.startsWith(item.href + "/")
-                  ? "page"
-                  : undefined
-              }
-              onClick={() => closeMenu({ restoreFocus: false })}
-            >
-              <span className="compact-menu-number">0{index + 1}</span>
-              {item.label}
-              <ArrowUpRight size={19} aria-hidden />
-            </Link>
-          ))}
-        </nav>
-      </section>
-    </div>,
-    document.body,
+      </div>
+    </section>
   );
 }

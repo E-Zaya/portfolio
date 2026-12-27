@@ -323,7 +323,6 @@ export type ContactContent = {
   viewProjects: string;
 
   socialTitle: string;
-  connectVia: string;
 
   availabilityLabel: string;
   availability: string;

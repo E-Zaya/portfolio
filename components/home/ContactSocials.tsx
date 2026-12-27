@@ -5,7 +5,6 @@ import { ArrowUpRight } from "lucide-react";
 import { FaFacebookMessenger } from "react-icons/fa6";
 import { track } from "@vercel/analytics";
 import { socialLinks } from "@/data/portfolio";
-import Card from "@/components/ui/Card";
 import { MESSENGER_URL } from "@/lib/contact";
 import { getMessages, type Locale } from "@/lib/i18n";
 
@@ -30,12 +29,12 @@ export default function ContactSocials({ locale }: { locale: Locale }) {
       : snsLinks;
 
   return (
-    <Card strong className="flex h-full flex-col rounded-lg p-5 sm:p-6 md:p-7">
+    <div>
       <h2 className="text-lg font-semibold text-foreground">
         {t.socialTitle}
       </h2>
 
-      <div className="mt-6 space-y-3">
+      <div className="mt-4 border-t border-(--line)">
         {directLinks.map((item) => {
           // social icon
           const Icon = item.icon;
@@ -53,24 +52,17 @@ export default function ContactSocials({ locale }: { locale: Locale }) {
                   channel: item.name.toLowerCase(),
                 })
               }
-              className="group flex items-center justify-between rounded-md border border-border bg-card px-4 py-3 transition duration-300 hover:scale-[1.01] focus:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent-2)] focus-visible:ring-offset-2 focus-visible:ring-offset-transparent md:py-4"
+              className="group flex min-h-16 items-center justify-between border-b border-(--line) focus:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent-2)]"
             >
               <div className="flex items-center gap-4">
-                {/* icon */}
-                <div className="flex h-11 w-11 items-center justify-center rounded-full border border-border bg-card-strong">
-                  <Icon
-                    className="h-5 w-5 shrink-0"
-                    style={{ color: item.color }}
-                  />
-                </div>
-
-                {/* text */}
-                <div>
-                  <p className="text-sm text-muted">{t.connectVia}</p>
-                  <p className="text-base font-normal text-foreground">
-                    {item.name}
-                  </p>
-                </div>
+                <Icon
+                  aria-hidden
+                  className="h-5 w-5 shrink-0"
+                  style={{ color: item.color }}
+                />
+                <p className="text-base font-bold text-foreground">
+                  {item.name}
+                </p>
               </div>
 
               {/* arrow */}
@@ -80,15 +72,12 @@ export default function ContactSocials({ locale }: { locale: Locale }) {
         })}
       </div>
 
-      {/* mt-auto でカード下端に固定 → フォーム側と下端が揃う */}
-      <div className="mt-auto pt-6">
-      <div className="rounded-md border border-border bg-card-strong p-4">
+      <div className="mt-8">
         <p className="text-xs text-muted">
           {t.availabilityLabel}
         </p>
-        <p className="mt-2 text-sm leading-7 text-soft">{t.availability}</p>
+        <p className="mt-2 max-w-xl text-sm leading-7 text-soft">{t.availability}</p>
       </div>
-      </div>
-    </Card>
+    </div>
   );
 }

@@ -25,9 +25,9 @@ export default function BlogListClient({ posts, tags, locale }: Props) {
   return (
     <div className="space-y-8">
       <div className="flex items-center justify-between gap-4">
-        <h2 className="text-xl sm:text-2xl font-semibold text-foreground">
+        <h1 className="heading-display text-3xl text-foreground sm:text-4xl">
           <MarkerHighlight>{t.browseTitle}</MarkerHighlight>
-        </h2>
+        </h1>
       </div>
 
       <BlogFilter
@@ -38,13 +38,13 @@ export default function BlogListClient({ posts, tags, locale }: Props) {
       />
 
       {filteredPosts.length > 0 ? (
-        <div className="grid grid-cols-1 gap-6 md:grid-cols-2 xl:grid-cols-3">
+        <div className="grid grid-cols-1 gap-x-8 gap-y-12 md:grid-cols-2 xl:grid-cols-3">
           {filteredPosts.map((post) => (
             <BlogCard key={post.slug} post={post} locale={locale} />
           ))}
         </div>
       ) : (
-        <div className="rounded-lg border border-border bg-card px-4 py-10 md:px-6 md:py-12 lg:py-14 text-center">
+        <div className="py-14 text-center">
           <p className="text-base font-normal text-foreground">
             {t.noPostsTitle}
           </p>
