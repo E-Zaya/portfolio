@@ -120,12 +120,12 @@ h6,
    EN/MN: セリフが不自然なので、太めのサンセリフ+詰めトラッキングで対比を作る */
 .heading-display {
   font-family: var(--font-en), var(--font-ja), system-ui, sans-serif;
-  font-weight: 700;
+  font-weight: 600;
   letter-spacing: -0.02em;
 }
 
 [data-locale="ja"] .heading-display {
   font-family: var(--font-serif-ja), var(--font-ja), "Hiragino Mincho ProN", serif;
-  font-weight: 700;
+  font-weight: 600;
   letter-spacing: 0;
 }

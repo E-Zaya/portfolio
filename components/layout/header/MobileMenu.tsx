@@ -29,6 +29,8 @@ export default function MobileMenu({
   const lastFocusedElementRef = useRef<HTMLElement | null>(null);
   const restoreFocusOnCloseRef = useRef(true);
   const t = getMessages(locale);
+  // 連絡先だけは、一覧ではなく下のボタンにする
+  const pages = t.nav.filter((item) => item.href !== "/contact");
   useEffect(() => {
     const previousHtmlOverflow = document.documentElement.style.overflow;
     const previousBodyOverflow = document.body.style.overflow;
@@ -135,9 +137,10 @@ export default function MobileMenu({
       </div>
 
       <nav className="site-menu-nav container-custom">
-        {t.nav.map((item) => (
+        {pages.map((item, index) => (
           <Link
             key={item.href}
+            style={{ "--i": index } as React.CSSProperties}
             href={withLocale(locale, item.href)}
             aria-current={
               currentPath === item.href ||
@@ -153,20 +156,29 @@ export default function MobileMenu({
       </nav>
 
       <div className="site-menu-foot container-custom">
-        <div className="site-menu-langs">
-          {languages.map((lang) => (
-            <Link
-              key={lang.code}
-              href={withLocale(lang.code, currentPath)}
-              lang={lang.code}
-              aria-current={lang.code === locale ? "true" : undefined}
-              onClick={() => closeMenu({ restoreFocus: false })}
-            >
-              {lang.label}
-            </Link>
-          ))}
+        <Link
+          href={withLocale(locale, "/contact")}
+          className="site-menu-contact"
+          onClick={() => closeMenu({ restoreFocus: false })}
+        >
+          {t.homeOverview.contactLink}
+        </Link>
+        <div className="site-menu-settings">
+          <div className="site-menu-langs">
+            {languages.map((lang) => (
+              <Link
+                key={lang.code}
+                href={withLocale(lang.code, currentPath)}
+                lang={lang.code}
+                aria-current={lang.code === locale ? "true" : undefined}
+                onClick={() => closeMenu({ restoreFocus: false })}
+              >
+                {lang.label}
+              </Link>
+            ))}
+          </div>
+          <ThemeToggle />
         </div>
-        <ThemeToggle />
       </div>
     </section>
   );

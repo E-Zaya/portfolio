@@ -23,7 +23,7 @@ export default function AppsShowcase({ locale }: { locale: Locale }) {
           <h2 className="heading-display jp-phrase text-balance text-2xl leading-tight text-foreground sm:text-3xl">
             {t.title}
           </h2>
-          <p className="mt-4 max-w-xl text-base text-soft">{t.description}</p>
+          <p className="mt-4 max-w-xl text-base text-muted">{t.description}</p>
         </div>
 
         <div className="app-rows">
@@ -66,7 +66,7 @@ export default function AppsShowcase({ locale }: { locale: Locale }) {
                   <p className="jp-phrase mt-6 text-lg font-bold text-foreground">
                     {item.tagline}
                   </p>
-                  <p className="mt-3 max-w-md text-base text-soft">
+                  <p className="mt-3 max-w-md text-base text-muted">
                     {item.summary}
                   </p>
 
