@@ -1,5 +1,4 @@
 import Link from "next/link";
-import Wordmark from "@/components/layout/header/Wordmark";
 import { socialLinks } from "@/data/portfolio";
 import { PHONE_DISPLAY, PHONE_HREF } from "@/lib/contact";
 import { getMessages, withLocale, type Locale } from "@/lib/i18n";
@@ -17,14 +16,6 @@ export default function Footer({ locale }: { locale: Locale }) {
     <footer className="site-footer">
       <div className="container-custom">
         <div className="site-footer-top">
-          <Link
-            href={withLocale(locale, "/")}
-            className="site-header-logo"
-            aria-label={messages.header.logoAria}
-          >
-            <Wordmark />
-          </Link>
-
           <ul className="site-footer-links">
             {pages.map((page) => (
               <li key={page.href}>

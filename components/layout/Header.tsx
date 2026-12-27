@@ -7,7 +7,7 @@ import { cn } from "@/lib/cn";
 import DesktopNav from "./header/DesktopNav";
 import DesktopDock from "./header/DesktopDock";
 import MobileMenu from "./header/MobileMenu";
-import Wordmark from "./header/Wordmark";
+import Logo from "./header/Logo";
 import { useHeaderScroll } from "@/hooks/useHeaderScroll";
 import {
   getMessages,
@@ -49,7 +49,7 @@ export default function Header({ locale }: { locale: Locale }) {
             className="site-header-logo"
             aria-label={t.header.logoAria}
           >
-            <Wordmark />
+            <Logo size={40} />
           </Link>
 
           <DesktopNav locale={locale} currentPath={cleanPath} items={primaryNavItems} />

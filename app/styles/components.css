@@ -364,23 +364,6 @@ html.light .mouse-glow::before {
   align-items: center;
 }
 
-.wordmark {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.6rem;
-  color: var(--foreground);
-  font-family: var(--font-en), system-ui, sans-serif;
-  font-size: var(--text-xl);
-  font-weight: 600;
-  letter-spacing: -0.03em;
-  line-height: 1;
-}
-
-.wordmark svg {
-  width: 1.5rem;
-  height: auto;
-}
-
 /* 見た目は 36px の丸、押せる範囲は 44px */
 .menu-button {
   position: relative;
@@ -646,10 +629,6 @@ html.light .mouse-glow::before {
 }
 
 @media (min-width: 48rem) {
-  .site-footer-top {
-    grid-template-columns: 1fr 2fr;
-  }
-
   .site-footer-links {
     grid-template-columns: repeat(4, auto);
     justify-content: space-between;

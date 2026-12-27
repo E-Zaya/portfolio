@@ -3,7 +3,7 @@ import { useEffect, useRef } from "react";
 import Link from "next/link";
 import ThemeToggle from "@/components/ui/ThemeToggle";
 import { getMessages, withLocale, type Locale } from "@/lib/i18n";
-import Wordmark from "./Wordmark";
+import Logo from "./Logo";
 type MobileMenuProps = {
   locale: Locale;
   currentPath: string;
@@ -124,7 +124,7 @@ export default function MobileMenu({
           aria-label={t.header.logoAria}
           onClick={() => closeMenu({ restoreFocus: false })}
         >
-          <Wordmark />
+          <Logo size={40} />
         </Link>
         <button
           type="button"
