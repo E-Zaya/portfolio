@@ -132,7 +132,7 @@ export default function HomeSalesOverview({ locale }: { locale: Locale }) {
             <h2 className="heading-display jp-phrase text-balance text-2xl leading-tight text-foreground sm:text-3xl">
               {t.contactTitle}
             </h2>
-            <p className="mt-4 max-w-xl text-pretty text-base text-soft">
+            <p className="mt-4 max-w-xl text-balance text-base text-soft">
               {t.contactDescription}
             </p>
           </div>
