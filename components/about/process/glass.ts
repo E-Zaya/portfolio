@@ -1,5 +1,4 @@
 import { steps } from "./content";
-const num = (i: number) => String(i + 1).padStart(2, "0");
 const lim = (n: number) => Math.max(0, Math.min(1, n));
 const ease = (t: number) => 1 - (1 - lim(t)) ** 3;
 const last = steps.length - 1;
@@ -126,7 +125,7 @@ export function mountGlass(root: HTMLElement) {
       ctx.fill();
     }
     ctx.restore();
-    function plate(cy: number, col: string, opacity: number, label: string) {
+    function plate(cy: number, col: string, opacity: number) {
       ctx.save();
       ctx.globalAlpha = opacity;
       ctx.translate(x, cy);
@@ -165,16 +164,6 @@ export function mountGlass(root: HTMLElement) {
       }
       ctx.restore();
       ctx.restore();
-      if (label) {
-        ctx.save();
-        ctx.globalAlpha = opacity;
-        ctx.textAlign = "center";
-        ctx.textBaseline = "middle";
-        ctx.fillStyle = "#102044";
-        ctx.font = "600 12px ui-monospace, monospace";
-        ctx.fillText(label, x, cy + 1);
-        ctx.restore();
-      }
     }
     if (active === last) {
       for (let j = 0; j < last; j++)
@@ -182,9 +171,8 @@ export function mountGlass(root: HTMLElement) {
           y - (j * gap * shown) / Math.max(1, from),
           steps[j].color,
           1 - j * 0.04,
-          "",
         );
-      plate(top - 4, color, 1, "");
+      plate(top - 4, color, 1);
       const light = ctx.createRadialGradient(
         x,
         top - 4,
@@ -212,9 +200,9 @@ export function mountGlass(root: HTMLElement) {
       ctx.restore();
     } else {
       for (let j = 0; j < active; j++)
-        plate(y - j * gap, steps[j].color, 0.78, "");
+        plate(y - j * gap, steps[j].color, 0.78);
       const pop = ease((t - 0.47) / 0.46);
-      plate(top + (1 - pop) * 18, color, 0.1 + 0.9 * pop, num(active));
+      plate(top + (1 - pop) * 18, color, 0.1 + 0.9 * pop);
     }
     if (t < 1) frame = requestAnimationFrame(paint);
   }

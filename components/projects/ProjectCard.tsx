@@ -22,8 +22,17 @@ export function ProjectCard({ project, itemText, t, onClick }: Props) {
   // ブラウザ枠に出す実URLのホスト名(デモが無い作品は省略)
   const demoHost = project.demo ? new URL(project.demo).hostname : null;
 
+  // 案: スマホの画面は切り取らず、3 枚を並べる (元の画像が小さいので拡大しない)
+  const isPhone = project.category === "app" && (project.gallery?.length ?? 0) >= 3;
+  const g = project.gallery ?? [];
+  const phoneShots = isPhone ? [g[0], g[2], g[3]] : [];
+
   return (
-    <article className="project-card group">
+    <article
+      className={`project-card group ${
+        isPhone ? "lg:col-span-2 lg:grid lg:grid-cols-2 lg:items-center lg:gap-x-8" : ""
+      }`}
+    >
       <button
         type="button"
         className="block w-full cursor-pointer rounded-md text-left"
@@ -31,6 +40,22 @@ export function ProjectCard({ project, itemText, t, onClick }: Props) {
         aria-label={`${itemText.title} - ${t.detailHint}`}
       >
         <div className="relative aspect-[16/10] overflow-hidden rounded-md bg-card">
+          {isPhone ? (
+            <div className="absolute inset-0 flex items-center justify-center gap-[4%] px-[6%] py-[5%]">
+              {phoneShots.map((src) => (
+                <div key={src} className="relative h-full flex-1">
+                  <Image
+                    src={src}
+                    alt=""
+                    fill
+                    sizes="(max-width: 1023px) 30vw, 14vw"
+                    className="object-contain"
+                  />
+                </div>
+              ))}
+            </div>
+          ) : (
+            <>
           <Image
             src={project.image}
             alt={itemText.title}
@@ -39,8 +64,10 @@ export function ProjectCard({ project, itemText, t, onClick }: Props) {
             className="object-cover object-top transition-transform duration-500 group-hover:scale-[1.025]"
           />
           <div className="project-image-overlay" />
+            </>
+          )}
 
-          {isLive && (
+          {isLive && !isPhone && (
             <span className="project-live-badge absolute left-3 top-3 z-10 inline-flex items-center gap-1.5 rounded-sm border px-2.5 py-1 text-xs font-bold">
               <span className="project-live-dot h-1.5 w-1.5 rounded-full" />
               {t.liveLabel}
@@ -49,12 +76,19 @@ export function ProjectCard({ project, itemText, t, onClick }: Props) {
         </div>
       </button>
 
-      <div className="pt-5">
+      <div>
+      <div className={isPhone ? "pt-5 lg:pt-0" : "pt-5"}>
         {/* 依頼主と期間、右に公開先のホスト名 (種類は段の見出しが言っている) */}
         <p className="flex flex-wrap items-baseline gap-x-3 text-xs">
           <span className="project-accent-text font-bold">
             {itemText.client ?? t.kindLabels[project.kind]}
           </span>
+          {isLive && isPhone && (
+            <span className="project-live-badge inline-flex items-center gap-1.5 rounded-sm border px-2 py-0.5 text-xs font-bold">
+              <span className="project-live-dot h-1.5 w-1.5 rounded-full" />
+              {t.liveLabel}
+            </span>
+          )}
           {itemText.duration && (
             <span className="text-muted">{itemText.duration}</span>
           )}
@@ -108,6 +142,7 @@ export function ProjectCard({ project, itemText, t, onClick }: Props) {
             <ArrowUpRight aria-hidden size={14} strokeWidth={1.8} />
           </a>
         )}
+      </div>
       </div>
     </article>
   );

@@ -58,10 +58,10 @@ export const ja = {
   ],
   hero: {
     eyebrow: "/ 選ばれる / 楽になる /",
-    title: "日々の暮らしに、\n",
-    highlight: "小さな発明を。",
+    title: "企画から公開まで、\n",
+    highlight: "ひとりで。",
     description:
-      "はじめまして、Zayaです。\n日本で10年暮らした、モンゴル出身の個人開発者です。\n今はウランバートルで、アプリとWebの開発をしています。",
+      "日本で10年暮らした、モンゴル出身のDeveloperです。",
     badges: ["Custom Design", "Fast Delivery", "Practical Features"],
     primaryCta: "アプリを見る",
     secondaryCta: "私について",
@@ -130,7 +130,7 @@ export const ja = {
       "1ページのWebサイトから、多言語の予約サイト、業務システムまで。必要な規模を明確な価格と期間で提案します。",
     servicesLink: "サービスと料金を見る",
     projectsEyebrow: "CLIENT WORK",
-    projectsTitle: "実際の仕事で\u200b動いているもの。",
+    projectsTitle: "仕事でつくったもの",
     projectsDescription:
       "App Store・Google Playで配信中のアプリ、モンゴルのOdoo公式パートナーのコーポレートサイト、多言語の旅行サイトをご覧ください。",
     projectsLink: "開発実績を見る",
@@ -152,29 +152,65 @@ export const ja = {
     // 経歴の説明ではなく「手紙」。読んだ人の心の距離を縮めるためのセクション。
     paragraphs: [
       "日本で10年暮らして、本気で「つくる人」になりたくて、モンゴルに帰ってきました。",
-      "いま手伝っているのは、お店や事業を営む人たちです。予約の電話に追われる毎日や、いいものを作っているのに伝わらないもどかしさ——そういう「困った」を、Webやアプリのかたちでほどいていくのが私の仕事です。",
-      "派手なことは言えません。でも、あなたの話をちゃんと聞いて、一緒に考えて、完成のその先まで並走することは約束できます。日本語でも、モンゴル語でも、英語でも。",
+      "いまはウランバートルで、自分のアプリをつくって運営しています。モンゴル語のキーボード、ふたりの交換日記、JLPTの対策、モンゴル語の入門、筋トレの記録です。企画からApp Storeへの公開、そのあとの直しまで、一人でやっています。",
+      "仕事では、勤怠アプリをApp StoreとGoogle Playに出し、いまは約300人が毎日の打刻に使っています。旅行サイトもつくりました。いまは、AIを使う開発会社でCTOとして働いています。",
     ],
-    signature: "— ウランバートルの作業机から　Zaya",
+    signature: "ウランバートルより　Zaya",
     strengthsEyebrow: "強み",
-    strengthsTitle: "私が提供できること",
+    strengthsTitle: "できること",
     strengths: [
       {
-        title: "多言語に対応したWeb制作",
+        title: "アプリ",
         description:
-          "日本語・モンゴル語・英語に対応し、言語や文化の違いをふまえたWebサイト制作ができます。日本向け・モンゴル向け、どちらの発信にも対応できます。",
+          "企画からApp Storeへの公開まで。iPhoneはSwift、iPhoneとAndroidの両方はFlutterでつくります。",
       },
       {
-        title: "伝わりやすいUI設計",
-        description:
-          "Next.js と React を中心に、見た目の美しさだけでなく、情報の伝わりやすさ・使いやすさを意識したWebサイトを制作します。",
+        title: "Webサイトと業務システム",
+        description: "Next.js、Supabase、Odooでつくります。",
       },
       {
-        title: "丁寧なコミュニケーション",
+        title: "3つの言語",
         description:
-          "目的や予算、必要な機能を一緒に整理しながら、無駄のない形で制作を進めます。初めてWebサイトを作る方にも、わかりやすく丁寧に対応します。",
+          "日本語（JLPT N1、171 / 180）、モンゴル語、英語。日本とモンゴルの両方に向けて出せます。",
       },
     ],
+    career: {
+      title: "経歴",
+      rows: [
+        {
+          when: "2025年",
+          what: "飲食店で働きながら、HTMLとJavaScriptから独学でプログラミングを始める。",
+        },
+        {
+          when: "2026年2月",
+          what: "モンゴルの財政経済大学（University of Finance and Economics）のIO Instituteで、フルスタックの開発を学ぶ。3.8 / 4.0、1位で卒業。",
+        },
+        {
+          when: "2026年7月",
+          what: "OdooTechでWebとアプリの開発。勤怠アプリ「OdooTech Time」をつくる。いまは約300人が利用し、保守を続けている。",
+        },
+        {
+          when: "2026年10月",
+          what: "AIを使う開発会社のCTOに。会社を育てる仕事に集中している。",
+        },
+        {
+          when: "並行して",
+          what: "自分のアプリを5本つくり、4本をApp Storeに公開。企画から宣伝まで一人で進める。",
+        },
+      ],
+      note: "AIに任せて、自分で確かめます。作り方のルールはGitHubで公開し、変更はtestとlintを通してから入れています。",
+      noteLink: { label: "ルールを見る", href: "https://github.com/E-Zaya/Agents" },
+    },
+    characters: {
+      title: "アプリのキャラクター",
+      lead: "アプリごとに、キャラクターも自分でつくっています。",
+      items: [
+        { name: "Zaza", app: "Zaza" },
+        { name: "しろまる", app: "超やさしい筋トレ" },
+        { name: "ボトゴ", app: "サインバイノー" },
+        { name: "小鳥", app: "Futari" },
+      ],
+    },
     zaza: {
       name: "Zaza",
       role: "応援係(相棒)",
@@ -185,7 +221,7 @@ export const ja = {
   },
   // 自分のアプリ (data/apps.ts)。tagline は App Store のサブタイトルに合わせる
   apps: {
-    title: "自分で考えて、つくったアプリ。",
+    title: "つくったアプリ",
     description:
       "企画、デザイン、実装、App Store への公開まで、一人でやっています。",
     statusReleased: "App Store で公開中",
@@ -219,7 +255,7 @@ export const ja = {
         kind: "モンゴル語のキーボード",
         tagline: "ラテン文字で打てば、キリル文字に",
         summary:
-          "ラテン文字で打ったモンゴル語を、そのままキリル文字にする iPhone のキーボードです。「sain baina uu」と打てば「Сайн байна уу」。迷う語は、候補から選ぶだけです。",
+          "ラテン文字で打ったモンゴル語を、そのままキリル文字にする iPhone のキーボードです。「sain baina uu」と打てば「Сайн байна уу」。迷う語は、候補から選ぶだけです。モンゴルのApp Storeでは、「галиг」の検索で3位です（2026年12月）。",
         scope:
           "企画、UI 設計、変換の仕組み、iPhone のキーボード、App Store への公開まで一人で担当。",
         focus:
@@ -282,7 +318,7 @@ export const ja = {
     titleA: "",
     titleB: "開発実績",
     description:
-      "設計・デザイン・実装まで一人で担当。使いやすさと見た目の両方にこだわってつくっています。",
+      "自分のアプリと、仕事でつくったものです。",
     featuredEyebrow: "",
     featuredTitle: "主要プロジェクト",
     otherEyebrow: "その他のプロジェクト",
@@ -727,8 +763,8 @@ export const ja = {
 
   contact: {
     eyebrow: "連絡先",
-    titleA: "お気軽に、",
-    titleB: "ご連絡ください。",
+    titleA: "",
+    titleB: "連絡先",
     description:
       "「お店の顔」づくりと、「手間が消える仕組み」づくり。相談は無料、返信は24時間以内です。",
 

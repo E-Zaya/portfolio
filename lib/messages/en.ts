@@ -62,10 +62,10 @@ export const en = {
   ],
   hero: {
     eyebrow: "/ Get chosen / Work lighter /",
-    title: "Small inventions\n",
-    highlight: "for everyday life.",
+    title: "From idea to release,\n",
+    highlight: "on my own.",
     description:
-      "Hi, I'm Zaya.\nAn indie developer from Mongolia who lived in Japan for ten years.\nNow I develop apps and web services in Ulaanbaatar.",
+      "A developer from Mongolia who lived in Japan for ten years.",
     badges: ["Custom Design", "Fast Delivery", "Practical Features"],
     primaryCta: "See the apps",
     secondaryCta: "About me",
@@ -138,7 +138,7 @@ export const en = {
       "From a focused one-page website to multilingual booking flows and internal systems, each project starts with a clear scope, price, and timeline.",
     servicesLink: "View services and pricing",
     projectsEyebrow: "CLIENT WORK",
-    projectsTitle: "Built for real businesses and real users.",
+    projectsTitle: "Client work",
     projectsDescription:
       "Start with a mobile app shipped to both stores, the corporate site of Mongolia's official Odoo partner, and a multilingual travel site.",
     projectsLink: "View all projects",
@@ -159,29 +159,65 @@ export const en = {
     title: "Hi, I'm Zaya.",
     paragraphs: [
       "I lived in Japan for ten years, then came home to Mongolia because I wanted to become someone who truly builds things.",
-      "The people I help run shops and businesses. Days eaten up by booking calls, good work that somehow doesn't come across — untangling that kind of \"stuck\", with websites and apps, is my job.",
-      "I won't promise fireworks. What I can promise: I'll listen properly, think it through with you, and stay beside you past launch. In Japanese, Mongolian, or English.",
+      "Today I build and run my own apps from Ulaanbaatar: a Mongolian keyboard, a shared diary for couples, JLPT practice, a Mongolian course for beginners, and a workout log. I do everything myself, from the idea to the App Store release and the fixes that follow.",
+      "At work, I shipped an attendance app to the App Store and Google Play, and about 300 people now clock in with it every day. I also built a travel site. I currently work as CTO at a development company that builds with AI.",
     ],
-    signature: "— from my desk in Ulaanbaatar, Zaya",
+    signature: "From Ulaanbaatar, Zaya",
     strengthsEyebrow: "Strengths",
-    strengthsTitle: "What I can offer",
+    strengthsTitle: "What I do",
     strengths: [
       {
-        title: "Multilingual web production",
+        title: "Apps",
         description:
-          "I can create websites in Japanese, Mongolian, and English while considering language, tone, and cultural differences. I can support both Japan-facing and Mongolia-facing projects.",
+          "From the idea to the App Store release. Swift for iPhone, Flutter for both iPhone and Android.",
       },
       {
-        title: "Clear and practical UI design",
-        description:
-          "Using Next.js and React, I build websites that are not only visually clean, but also easy to understand, easy to navigate, and practical for real users.",
+        title: "Websites and business systems",
+        description: "Built with Next.js, Supabase, and Odoo.",
       },
       {
-        title: "Careful communication",
+        title: "Three languages",
         description:
-          "I help organize your goals, budget, and required features before building. Even if this is your first website, I will explain the process clearly and keep the project moving step by step.",
+          "Japanese (JLPT N1, 171 / 180), Mongolian, and English. I can ship for both Japan and Mongolia.",
       },
     ],
+    career: {
+      title: "Career",
+      rows: [
+        {
+          when: "2025",
+          what: "Started teaching myself programming with HTML and JavaScript while working in restaurants.",
+        },
+        {
+          when: "Feb 2026",
+          what: "Studied full-stack development at IO Institute, at the University of Finance and Economics (UFE) in Mongolia. Graduated top of the class with a 3.8 / 4.0 GPA.",
+        },
+        {
+          when: "Jul 2026",
+          what: "Web and app development at OdooTech. Built the attendance app OdooTech Time. About 300 people use it today, and I still maintain it.",
+        },
+        {
+          when: "Oct 2026",
+          what: "Became CTO of a development company that builds with AI. Focused on growing the company.",
+        },
+        {
+          when: "Alongside",
+          what: "Built five apps of my own and released four on the App Store, handling everything from planning to marketing alone.",
+        },
+      ],
+      note: "I let AI do the work and check it myself. My working rules are public on GitHub, and every change goes through tests and lint before it lands.",
+      noteLink: { label: "See the rules", href: "https://github.com/E-Zaya/Agents" },
+    },
+    characters: {
+      title: "App characters",
+      lead: "I make a character for each app myself.",
+      items: [
+        { name: "Zaza", app: "Zaza" },
+        { name: "Shiromaru", app: "Easy Workout Log" },
+        { name: "Botgo", app: "Sain baina uu" },
+        { name: "The little bird", app: "Futari" },
+      ],
+    },
     zaza: {
       name: "Zaza",
       role: "Chief cheerleader (sidekick)",
@@ -191,7 +227,7 @@ export const en = {
   },
   // The apps I make myself (data/apps.ts). Taglines follow the App Store subtitles.
   apps: {
-    title: "Apps I designed and built myself.",
+    title: "Apps I built",
     description:
       "From the idea and the design to the build and the App Store release, I do it all on my own.",
     statusReleased: "On the App Store",
@@ -225,7 +261,7 @@ export const en = {
         kind: "Mongolian keyboard",
         tagline: "Type in Latin, get Cyrillic",
         summary:
-          "An iPhone keyboard for Mongolian: type in Latin letters, get Cyrillic. \"sain baina uu\" becomes \"Сайн байна уу\". When a word could go two ways, you just pick from the suggestions.",
+          "An iPhone keyboard for Mongolian: type in Latin letters, get Cyrillic. \"sain baina uu\" becomes \"Сайн байна уу\". When a word could go two ways, you just pick from the suggestions. It ranks third for the search «галиг» on the Mongolian App Store (December 2026).",
         scope:
           "Concept, UI design, the conversion engine, the iPhone keyboard and the App Store release, all handled on my own.",
         focus:
@@ -288,7 +324,7 @@ export const en = {
     titleA: "",
     titleB: "Case Studies",
     description:
-      "Projects where I handled planning, design, implementation, and deployment myself, with attention to both usability and visual quality.",
+      "My own apps and projects built for work.",
     featuredEyebrow: "",
     featuredTitle: "Main Projects",
     otherEyebrow: "Other Projects",
@@ -753,8 +789,8 @@ export const en = {
 
   contact: {
     eyebrow: "Contact",
-    titleA: "Feel free to",
-    titleB: "get in touch.",
+    titleA: "",
+    titleB: "Contact",
     description:
       "A face for your business, and systems that make the busywork disappear. Consultation is free — I reply within 24 hours.",
 

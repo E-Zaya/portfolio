@@ -13,7 +13,7 @@ export default function Skills({ locale }: { locale: Locale }) {
         </h2>
       </div>
 
-      <div className="grid grid-cols-3 gap-x-4 gap-y-8 lg:grid-cols-6">
+      <div className="grid grid-cols-3 gap-x-4 gap-y-8 lg:grid-cols-9">
         {skillItems.map((skill) => {
           const Icon = skill.icon;
 
