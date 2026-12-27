@@ -32,7 +32,7 @@ export default function TranslationNotice({ locale }: { locale: Locale }) {
     <aside className="translation-notice" aria-label={notice.label}>
       <div className="container-custom flex items-center gap-3 py-1">
         <Languages className="translation-notice-icon" size={18} aria-hidden />
-        <p className="min-w-0 flex-1 py-1.5 text-sm">{notice.text}</p>
+        <p className="min-w-0 flex-1 py-1.5 text-sm text-pretty">{notice.text}</p>
         <button
           type="button"
           onClick={close}

@@ -50,7 +50,7 @@ export const en = {
   },
   translationNotice: {
     label: "About the translation",
-    text: "Some translations may be slightly off. I usually write and publish in Japanese.",
+    text: "Hi, some translations may be slightly off. I usually write and publish in Japanese.",
     close: "Close",
   },
   nav: [
