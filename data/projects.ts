@@ -61,9 +61,9 @@ export const projectItems = [
     // Overlandより公式サイトを先に見せたいので、この順序を維持すること
     slug: "odootech-website",
     category: "website",
-    image: "/project-images/odootech-web-hero.png",
+    image: "/project-images/odootech-web-top.png",
     gallery: [
-      "/project-images/odootech-web-hero.png",
+      "/project-images/odootech-web-top.png",
       "/project-images/odootech-web-services.png",
       "/project-images/odootech-web-integration.png",
       "/project-images/odootech-web-mobile.png",
