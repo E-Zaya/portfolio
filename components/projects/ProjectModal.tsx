@@ -267,14 +267,14 @@ export function ProjectModal({ locale, project, itemText, t, onClose }: Props) {
           </p>
 
           {/* Scope + Focus */}
-          <div className="mb-6 grid grid-cols-1 gap-3 sm:grid-cols-2">
-            <div className="project-info-block rounded-md border border-border p-4">
+          <div className="mb-6 grid grid-cols-1 gap-x-8 gap-y-4 sm:grid-cols-2">
+            <div className="border-t border-(--line) pt-4">
               <p className="mb-2 text-xs font-normal text-muted">
                 {t.scopeLabel}
               </p>
               <p className="text-sm leading-6 text-soft">{itemText.scope}</p>
             </div>
-            <div className="project-info-block rounded-md border border-border p-4">
+            <div className="border-t border-(--line) pt-4">
               <p className="mb-2 text-xs font-normal text-muted">
                 {t.focusLabel}
               </p>
@@ -284,15 +284,7 @@ export function ProjectModal({ locale, project, itemText, t, onClose }: Props) {
 
           {/* 制作の裏側 — 一番悩んだところ。人間味とプロ味の同時出し */}
           {itemText.behind && (
-            <div
-              className="mb-6 rounded-md border p-4"
-              style={{
-                borderColor:
-                  "color-mix(in srgb, var(--marker-ink) 28%, var(--border))",
-                background:
-                  "color-mix(in srgb, var(--marker-ink) 6%, transparent)",
-              }}
-            >
+            <div className="mb-6 border-t border-(--line) pt-4">
               <p
                 className="mb-1.5 text-xs font-bold"
                 style={{ color: "var(--marker-ink)" }}

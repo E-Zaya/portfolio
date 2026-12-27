@@ -105,7 +105,7 @@ export default function HomeSalesOverview({ locale }: { locale: Locale }) {
                           <h3 className="mt-1 text-xl font-bold text-foreground">
                             {content.title}
                           </h3>
-                          <p className="mt-3 line-clamp-3 max-w-xl text-pretty text-sm leading-7 text-soft">
+                          <p className="jp-body mt-3 line-clamp-3 max-w-xl text-sm leading-7 text-soft">
                             {content.description}
                           </p>
                         </div>

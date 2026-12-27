@@ -765,7 +765,6 @@ export const en = {
     viewProjects: "View Projects",
 
     socialTitle: "SNS",
-    connectVia: "",
 
     availabilityLabel: "Available for New Projects",
     availability:

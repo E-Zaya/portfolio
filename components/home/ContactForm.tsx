@@ -7,7 +7,6 @@ import Link from "next/link";
 import { motion } from "framer-motion";
 import { track } from "@vercel/analytics";
 import Button from "@/components/ui/Button";
-import Card from "@/components/ui/Card";
 import { briefLabels } from "@/lib/contact-brief";
 import { CONTACT_TOPICS, type ContactTopic } from "@/lib/contact-message";
 import { getMessages, type Locale } from "@/lib/i18n";
@@ -90,12 +89,8 @@ export default function ContactForm({
   }
 
   return (
-    <Card
-      gradientBorder
-      className="relative overflow-hidden rounded-lg p-5 sm:p-7 md:p-9"
-    >
-
-      <div className="relative z-10">
+    <>
+      <div>
         <h2 className="text-xl font-semibold text-foreground sm:text-2xl">
           {t.primaryTitle}
         </h2>
@@ -221,7 +216,7 @@ export default function ContactForm({
       </div>
 
       {/* 送信完了ポップアップ — Zazaが喜んで知らせる。
-          Cardのbackdrop-filterがfixedの基準を変えてしまうため、
+          親の要素で fixed の基準が変わらないよう、
           createPortalでbody直下に描画して画面中央に確実に出す */}
       {showSuccess &&
         createPortal(
@@ -274,6 +269,6 @@ export default function ContactForm({
         </div>,
         document.body,
       )}
-    </Card>
+    </>
   );
 }

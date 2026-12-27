@@ -62,7 +62,7 @@ export function ProjectsClient({ locale, projects, t, children }: Props) {
             <h2 className="heading-display text-xl text-foreground sm:text-2xl">
               {t.kindLabels[kind]}
             </h2>
-            <div className="mt-6 grid gap-6 lg:grid-cols-2">
+            <div className="mt-6 grid gap-12 lg:grid-cols-2 lg:gap-x-8">
               {groupProjects.map(({ item, text }) => (
                 <ProjectCard
                   key={item.slug}

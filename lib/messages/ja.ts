@@ -744,7 +744,6 @@ export const ja = {
     viewProjects: "制作実績を見る",
 
     socialTitle: "SNS",
-    connectVia: "",
 
     availabilityLabel: "新規案件受付中",
     availability:

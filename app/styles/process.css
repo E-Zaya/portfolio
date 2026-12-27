@@ -2,14 +2,12 @@
    地・文字・罫線・面はサイトの Token をそのまま使う。
    このサイトは :root がダークで、ライトのときだけ html.light が付く。 */
 .ez-process {
-  --ez-bg: var(--background);
   --ez-ink: var(--foreground);
   --ez-secondary: rgba(226, 232, 255, 0.86);
   --ez-hair: var(--border);
   --ez-panel: var(--card);
   --ez-active: #a8caff;
   --ez-glow: #142b5d;
-  --ez-soft: #0f1d46;
   --ez-serif: var(--font-serif-ja), var(--font-ja), "Hiragino Mincho ProN", serif;
   --ez-height: clamp(490px, 56vw, 572px);
   container-type: inline-size;
@@ -26,7 +24,6 @@ html.light .ez-process {
   --ez-secondary: rgba(13, 16, 36, 0.84);
   --ez-active: #294cbb;
   --ez-glow: #cbe7fb;
-  --ez-soft: #dfe5fb;
 }
 .ez-process :focus-visible {
   outline: 2px solid var(--ez-active);
@@ -71,9 +68,12 @@ html.light .ez-process {
   border-radius: 0;
   overflow: hidden;
   position: relative;
-  background:
-    radial-gradient(ellipse at 76% 56%, var(--ez-glow), transparent 53%),
-    linear-gradient(128deg, var(--ez-panel), var(--ez-bg));
+  /* 枠は無く、絵のうしろに光だけ置く */
+  background: radial-gradient(
+    ellipse closest-side at 50% 62%,
+    var(--ez-glow),
+    transparent
+  );
   isolation: isolate;
 }
 .ez-process .scroll {
@@ -105,8 +105,8 @@ html.light .ez-process {
 .ez-process .top {
   position: absolute;
   top: 28px;
-  left: 5%;
-  right: 5%;
+  left: 0;
+  right: 0;
   border-bottom: 1px solid var(--ez-hair);
   padding-bottom: 17px;
 }
@@ -118,7 +118,7 @@ html.light .ez-process {
 }
 .ez-process .copy {
   position: absolute;
-  left: 5%;
+  left: 0;
   top: 48%;
   width: 41%;
   transform: translateY(-40%);
@@ -176,8 +176,8 @@ html.light .ez-process {
 .ez-process .control {
   position: absolute;
   z-index: 3;
-  left: 5%;
-  right: 5%;
+  left: 0;
+  right: 0;
   bottom: 12px;
   display: flex;
   align-items: center;
@@ -256,7 +256,7 @@ html.light .ez-process {
   }
   .ez-process .copy {
     top: 101px;
-    width: 90%;
+    width: 100%;
     transform: none;
   }
   .ez-process .lead {
@@ -278,18 +278,8 @@ html.light .ez-process {
     bottom: 8px;
   }
 }
-.ez-process .journey {
-  border-radius: 14px;
-  overflow: hidden;
-  background: var(--ez-bg);
-  border: 1px solid var(--ez-hair);
-}
-
 .ez-process .after {
-  background:
-    radial-gradient(ellipse at 0 10%, var(--ez-soft), transparent 48%),
-    var(--ez-bg);
-  padding: clamp(29px, 5cqw, 52px) 5% 26px;
+  padding: clamp(29px, 5cqw, 52px) 0 0;
   position: relative;
   border-top: 1px solid var(--ez-hair);
 }

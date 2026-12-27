@@ -8,11 +8,18 @@
 export default function MarkerHighlight({
   children,
   className = "",
+  wrap = false,
 }: {
   children: React.ReactNode;
+  /** 2 行以上に折れる見出し用。行ごとに、文字の幅だけ印を引く */
+  wrap?: boolean;
   /** 外側spanへの追加クラス(例: "sm:table" で1行1ブロック表示) */
   className?: string;
 }) {
+  if (wrap) {
+    return <span className={`marker-wrap ${className}`}>{children}</span>;
+  }
+
   return (
     <span className={`relative inline-block ${className}`}>
       <span className="relative z-10">{children}</span>

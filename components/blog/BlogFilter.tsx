@@ -18,17 +18,17 @@ export default function BlogFilter({
   const t = getMessages(locale).blog;
 
   const baseClass =
-    "rounded-full border px-4 py-2 text-sm font-normal transition";
+    "min-h-11 rounded-full border px-4 text-sm font-normal transition-colors";
   const activeClass =
-    "border-foreground/10 bg-card-strong text-foreground";
+    "border-transparent bg-(--foreground) text-(--background)";
   const inactiveClass =
-    "border-border bg-card text-soft hover:bg-card-strong hover:text-foreground";
+    "border-(--line) text-soft hover:text-foreground";
 
   return (
     <div className="space-y-3">
       <p className="text-sm font-normal text-soft">{t.filterLabel}</p>
 
-      <div className="flex flex-wrap gap-3">
+      <div className="flex flex-wrap gap-2">
         <button
           type="button"
           aria-pressed={activeTag === "all"}

@@ -10,17 +10,12 @@ export default function AboutContent({ locale }: { locale: Locale }) {
     <div className="section-flow">
     <section className="section-space">
       <div className="container-custom">
-        <div className="apple-panel gradient-border relative overflow-hidden rounded-lg px-4 py-6 sm:px-6 sm:py-8 md:px-10 md:py-10 lg:px-12 lg:py-12">
-          <div className="hero-bg pointer-events-none absolute inset-0 z-0" />
-
-
-          {/* SNSリンクは直下のフッターと同一アイコン群が重複していたため
-              カード内からは削除(AboutSocialLinks.tsx は温存) */}
-          <div className="relative z-10 space-y-14 md:space-y-16">
-            <AboutHero locale={locale} />
-            <AboutStrengths locale={locale} />
-            <ZazaCard locale={locale} />
-          </div>
+        {/* SNSリンクは直下のフッターと同じアイコンが並ぶので、ここには置かない
+            (AboutSocialLinks.tsx は温存) */}
+        <div className="space-y-16 md:space-y-20">
+          <AboutHero locale={locale} />
+          <AboutStrengths locale={locale} />
+          <ZazaCard locale={locale} />
         </div>
       </div>
     </section>
@@ -40,18 +35,12 @@ export default function AboutContent({ locale }: { locale: Locale }) {
   );
 }
 
-/** 相棒紹介カード — マスコットに物語を持たせて「かわいい」を「ブランド」にする */
+/** 相棒の紹介 — マスコットに物語を持たせて「かわいい」を「ブランド」にする */
 function ZazaCard({ locale }: { locale: Locale }) {
   const t = getMessages(locale).about.zaza;
 
   return (
-    <div
-      className="mx-auto flex max-w-xl items-center gap-5 rounded-lg border p-5 sm:p-6"
-      style={{
-        borderColor: "color-mix(in srgb, var(--marker-ink) 30%, var(--border))",
-        background: "color-mix(in srgb, var(--marker-ink) 6%, transparent)",
-      }}
-    >
+    <div className="mx-auto flex max-w-xl items-center gap-5">
       <Image
         src="/Zaza/mascot/zaza-proud.png"
         alt={t.name}

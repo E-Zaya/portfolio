@@ -48,39 +48,14 @@
 
 /* globals.css */
 
-.hero-bg {
-  position: absolute;
-  inset: 0;
-}
-
-.hero-bg::before,
-.hero-bg::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-}
-
-/* Aboutのガラスパネル背景。明るすぎると本文のコントラストが
-   落ちるので、装飾として感じる程度まで抑える */
-.hero-bg::before {
-  background: radial-gradient(at 75% 70%, var(--accent-2) 0%, transparent 45%);
-  opacity: 0.3;
-}
-
-.hero-bg::after {
-  background: radial-gradient(at 25% 40%, var(--accent-1) 10%, transparent 55%);
-  opacity: 0.25;
-}
-
-
-
-  .gradient-line {
-    background: linear-gradient(
-      90deg,
-      transparent,
-      color-mix(in srgb, var(--foreground) 38%, transparent),
-      transparent
-    );
+  /* 2 行以上に折れる見出しの印 (MarkerHighlight の wrap)。行ごとに文字の幅だけ引く */
+  .marker-wrap {
+    background-image: linear-gradient(var(--marker), var(--marker));
+    background-repeat: no-repeat;
+    background-size: 100% 0.35em;
+    background-position: 0 calc(100% - 0.12em);
+    -webkit-box-decoration-break: clone;
+    box-decoration-break: clone;
   }
 
   .gradient-border {

@@ -24,12 +24,9 @@ export default function ContactSection({
             <h1 className="heading-display text-2xl text-foreground sm:text-4xl">
               {t.titleA} <MarkerHighlight>{t.titleB}</MarkerHighlight>
             </h1>
-
-            <div className="gradient-line mx-auto mt-5 h-px w-28" />
           </div>
 
-          {/* items-stretch + h-full で左右カラムの下端を揃える */}
-          <div className="grid items-stretch gap-6 lg:grid-cols-[1.2fr_0.8fr]">
+          <div className="grid gap-14 lg:grid-cols-[1.2fr_0.8fr] lg:gap-16">
             <div>
               <ContactForm
                 key={`${initialTopic}:${initialMessage}`}
@@ -39,7 +36,7 @@ export default function ContactSection({
               />
             </div>
 
-            <div className="h-full">
+            <div>
               <ContactSocials locale={locale} />
             </div>
           </div>

@@ -171,39 +171,32 @@ export default async function BlogDetailPage({
         dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
       />
       <div className="container-custom">
-        <div className="relative overflow-hidden rounded-lg border border-border bg-card px-4 pb-4 pt-4 sm:px-5 sm:pb-6 sm:pt-5 md:px-8 md:pb-8 md:pt-7 xl:px-10 xl:pb-12">
-          <div className="blog-shell-blob blog-shell-blob-primary" />
-          <div className="blog-shell-blob blog-shell-blob-secondary" />
+        <div className="grid gap-6 lg:grid-cols-[minmax(0,1fr)_280px] lg:gap-8">
+          <div className="space-y-6 sm:space-y-8">
+            <BlogPostHero post={currentPost} locale={locale} />
 
-          <div className="relative z-10">
-            <div className="grid gap-6 lg:grid-cols-[minmax(0,1fr)_280px] lg:gap-8">
-              <div className="space-y-6 sm:space-y-8">
-                <BlogPostHero post={currentPost} locale={locale} />
-
-                {/* mobile の目次: hero直下に表示 */}
-                <div className="lg:hidden">
-                  <BlogPostTOC headings={headings} locale={locale} mode="mobile" />
-                </div>
-
-                <article className="article-card rounded-lg border border-border bg-card-strong p-4 sm:p-5 md:p-7">
-                  <CodeCopy locale={locale} />
-                  <div
-                    className="blog-article mx-auto max-w-[74ch]"
-                    dangerouslySetInnerHTML={{ __html: newHtml }}
-                  />
-                </article>
-
-                <RelatedPostsRow posts={recommended} locale={locale} title={t.recommended} />
-
-                <RelatedPostsRow posts={related} locale={locale} />
-              </div>
-
-              {/* desktop の目次: 右サイドのみ */}
-              <aside className="hidden lg:block">
-                <BlogPostTOC headings={headings} locale={locale} mode="desktop" />
-              </aside>
+            {/* mobile の目次: hero直下に表示 */}
+            <div className="lg:hidden">
+              <BlogPostTOC headings={headings} locale={locale} mode="mobile" />
             </div>
+
+            <article className="border-t border-(--line) pt-8">
+              <CodeCopy locale={locale} />
+              <div
+                className="blog-article mx-auto max-w-[74ch]"
+                dangerouslySetInnerHTML={{ __html: newHtml }}
+              />
+            </article>
+
+            <RelatedPostsRow posts={recommended} locale={locale} title={t.recommended} />
+
+            <RelatedPostsRow posts={related} locale={locale} />
           </div>
+
+          {/* desktop の目次: 右サイドのみ */}
+          <aside className="hidden lg:block">
+            <BlogPostTOC headings={headings} locale={locale} mode="desktop" />
+          </aside>
         </div>
       </div>
     </main>

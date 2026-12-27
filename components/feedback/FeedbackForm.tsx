@@ -3,7 +3,6 @@
 import { useEffect, useRef, useState } from "react";
 import { motion } from "framer-motion";
 import Button from "@/components/ui/Button";
-import Card from "@/components/ui/Card";
 import type { Locale } from "@/lib/i18n";
 import {
   FEEDBACK_APPS,
@@ -164,7 +163,7 @@ export default function FeedbackForm({
 
   if (state === "sent") {
     return (
-      <Card gradientBorder className="rounded-lg p-6 text-center sm:p-9">
+      <div className="py-8 text-center">
         <motion.div
           role="status"
           initial={{ opacity: 0, y: 12, scale: 0.97 }}
@@ -187,14 +186,14 @@ export default function FeedbackForm({
             {t.again}
           </Button>
         </motion.div>
-      </Card>
+      </div>
     );
   }
 
   const appName = appId === "portfolio" ? "" : FEEDBACK_APPS[appId];
 
   return (
-    <Card gradientBorder className="rounded-lg p-5 sm:p-8">
+    <div>
       <h1 className="text-xl font-semibold text-foreground sm:text-2xl">
         {t.title}
         {appName && <span className="ml-2 text-base font-normal text-soft">{appName}</span>}
@@ -276,6 +275,6 @@ export default function FeedbackForm({
           {state === "error" && <p className="text-[var(--color-error)]">{errorText}</p>}
         </div>
       </form>
-    </Card>
+    </div>
   );
 }

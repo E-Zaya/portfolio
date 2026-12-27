@@ -13,7 +13,7 @@ export default function Skills({ locale }: { locale: Locale }) {
         </h2>
       </div>
 
-      <div className="grid grid-cols-2 gap-5 sm:grid-cols-3 lg:grid-cols-6">
+      <div className="grid grid-cols-3 gap-x-4 gap-y-8 lg:grid-cols-6">
         {skillItems.map((skill) => {
           const Icon = skill.icon;
 
@@ -24,11 +24,11 @@ export default function Skills({ locale }: { locale: Locale }) {
               target="_blank"
               rel="noreferrer"
               aria-label={skill.name}
-              className="glass flex min-h-10 flex-col items-center justify-center rounded-md p-6 text-center transition-colors hover:border-[color:var(--accent-2)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent-2)]"
+              className="flex min-h-11 flex-col items-center justify-center rounded-md py-2 text-center transition-opacity hover:opacity-70 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent-2)]"
             >
               <Icon
                 aria-hidden="true"
-                className="mb-4 size-12 text-foreground"
+                className="mb-3 size-9 text-foreground"
               />
               <span className="text-sm font-normal text-foreground">{skill.name}</span>
             </a>

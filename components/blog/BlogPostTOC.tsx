@@ -63,13 +63,13 @@ export default function BlogPostTOC({ headings, locale, mode = "all" }: Props) {
 
   return (
     <aside
-      className="rounded-md border border-border bg-card p-4 sm:p-5 lg:sticky lg:top-28 lg:max-h-[calc(100vh-8rem)] lg:overflow-y-auto"
+      className="border-t border-(--line) pt-5 lg:sticky lg:top-28 lg:border-0 lg:pt-0 lg:max-h-[calc(100vh-8rem)] lg:overflow-y-auto"
     >
-      <h2 className="mb-3 text-sm font-semibold text-foreground sm:mb-4">
+      <h2 className="mb-2 text-sm font-semibold text-foreground">
         {t.toc}
       </h2>
 
-      <nav aria-label={t.toc} className="space-y-1.5 sm:space-y-2">
+      <nav aria-label={t.toc}>
         {headings.map((heading) => {
           const isActive = active === heading.id;
 
@@ -78,7 +78,7 @@ export default function BlogPostTOC({ headings, locale, mode = "all" }: Props) {
               key={heading.id}
               href={`#${heading.id}`}
               aria-current={isActive ? "true" : undefined}
-              className={`relative block rounded-md px-3 py-2 text-sm leading-5 transition ${
+              className={`relative block rounded-md px-3 py-3 text-sm leading-5 transition-colors ${
                 isActive
                   ? "bg-card-strong font-normal text-foreground"
                   : "text-soft hover:bg-card-strong hover:text-foreground"
