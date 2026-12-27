@@ -51,6 +51,8 @@ export type PostMeta = {
   readingTime: number;
   // Notion の Pinned (checkbox)。ON の記事は一覧の先頭と記事下の「おすすめ記事」に出る
   pinned: boolean;
+  // Notion の Lang (select)。mn・en の一覧にも ja の記事が出るので、記事そのものの言語を持つ
+  lang: string;
 };
 
 export type Post = PostMeta & {
@@ -86,6 +88,7 @@ function pageToPostMeta(page: BlogPage): PostMeta {
   const slugProperty = props.Slug;
   const readingTimeProperty = props.ReadingTime;
   const pinnedProperty = props.Pinned;
+  const langProperty = props.Lang;
 
   // slug を先に確定させて cover パスの生成に使う
   const slug =
@@ -140,6 +143,9 @@ function pageToPostMeta(page: BlogPage): PostMeta {
 
     pinned:
       pinnedProperty?.type === "checkbox" ? pinnedProperty.checkbox : false,
+
+    lang:
+      langProperty?.type === "select" ? (langProperty.select?.name ?? "ja") : "ja",
   };
 }
 

@@ -1,6 +1,7 @@
 import type { MetadataRoute } from "next";
 import { appItems } from "@/data/apps";
-import { locales } from "@/lib/i18n";
+import { isLocale, locales } from "@/lib/i18n";
+import { getBlogPosts } from "@/lib/notion";
 
 const BASE_URL = "https://www.ezaya.dev";
 
@@ -27,7 +28,7 @@ const appPages: PageConfig[] = appItems.map((app) => ({
   priority: 0.8,
 }));
 
-export default function sitemap(): MetadataRoute.Sitemap {
+export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const entries: MetadataRoute.Sitemap = [];
   const now = new Date();
 
@@ -49,6 +50,22 @@ export default function sitemap(): MetadataRoute.Sitemap {
         },
       });
     }
+  }
+
+  // ブログの記事は、記事そのものの言語の URL だけを載せる
+  try {
+    for (const post of await getBlogPosts()) {
+      const locale = isLocale(post.lang) ? post.lang : "ja";
+      const date = post.date ? new Date(post.date) : now;
+      entries.push({
+        url: `${BASE_URL}/${locale}/blog/${post.slug}`,
+        lastModified: Number.isNaN(date.getTime()) ? now : date,
+        changeFrequency: "monthly",
+        priority: 0.6,
+      });
+    }
+  } catch {
+    // Notion に届かないときは、記事なしの sitemap を返す
   }
 
   return entries;

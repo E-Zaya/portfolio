@@ -51,13 +51,19 @@ export async function generateMetadata({
     return { title: t.notFoundTitle };
   }
 
+  // mn・en のページにも ja の記事が出る。検索には、記事そのものの言語の URL を正として伝える
+  const postLocale: Locale = isLocale(post.lang) ? post.lang : locale;
+
   return {
     title: post.title || t.notFoundTitle,
     description: post.summary || t.noSummary,
-    alternates: {
-      canonical: `/${locale}/blog/${slug}`,
-      languages: altLanguages(`/blog/${slug}`),
-    },
+    alternates:
+      postLocale === locale
+        ? {
+            canonical: `/${locale}/blog/${slug}`,
+            languages: altLanguages(`/blog/${slug}`),
+          }
+        : { canonical: `/${postLocale}/blog/${slug}` },
     openGraph: {
       title: post.title || t.notFoundTitle,
       description: post.summary || t.noSummary,

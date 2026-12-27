@@ -28,7 +28,6 @@ export default function ContactForm({
   const [topic, setTopic] = useState<ContactTopic>(initialTopic);
   // 送信完了は1行表示だと気づきにくいので、ポップアップで確実に伝える
   const [showSuccess, setShowSuccess] = useState(false);
-  const [errorMessage, setErrorMessage] = useState("");
   const formRef = useRef<HTMLFormElement>(null);
   const startedRef = useRef(false);
   const dialogRef = useRef<HTMLDivElement>(null);
@@ -50,7 +49,6 @@ export default function ContactForm({
 
   async function handleSubmit(formData: FormData) {
     setState("loading");
-    setErrorMessage("");
 
     const payload = {
       name: String(formData.get("name") || "").trim(),
@@ -79,12 +77,10 @@ export default function ContactForm({
       setShowSuccess(true);
       formRef.current?.reset();
       track("Contact Form Submit", { locale, result: "success" });
-    } catch (error) {
+    } catch {
+      // API の失敗の文は英語なので、画面にはその言語の文を出す
       setState("error");
       track("Contact Form Submit", { locale, result: "error" });
-      setErrorMessage(
-        error instanceof Error ? error.message : "Failed to send message.",
-      );
     }
   }
 
@@ -208,7 +204,7 @@ export default function ContactForm({
           <div aria-live="polite" className="min-h-6 text-sm">
             {state === "error" && (
               <p className="text-[var(--color-error)]">
-                {errorMessage || t.form.error}
+                {t.form.error}
               </p>
             )}
           </div>

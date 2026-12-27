@@ -104,7 +104,7 @@ describe("ContactForm", () => {
     const user = userEvent.setup();
     fetchMock.mockResolvedValue({
       ok: false,
-      json: async () => ({ ok: false, error: "送信できませんでした。" }),
+      json: async () => ({ ok: false, error: "Failed to send email." }),
     });
 
     render(<ContactForm locale="ja" />);
@@ -114,6 +114,11 @@ describe("ContactForm", () => {
     await user.type(screen.getByLabelText("お問い合わせ内容"), "お問い合わせ内容です");
     await user.click(screen.getByRole("button", { name: submitLabel }));
 
-    expect(await screen.findByText("送信できませんでした。")).toBeInTheDocument();
+    expect(
+      await screen.findByText(
+        "送信に失敗しました。時間をおいてもう一度お試しください。",
+      ),
+    ).toBeInTheDocument();
+    expect(screen.queryByText("Failed to send email.")).not.toBeInTheDocument();
   });
 });

@@ -2,6 +2,7 @@
 
 import { useRef, useSyncExternalStore } from "react";
 import { Moon, Sun } from "lucide-react";
+import { useParams } from "next/navigation";
 import { useTheme } from "next-themes";
 import { cn } from "@/lib/cn";
 
@@ -16,6 +17,13 @@ const getServerSnapshot = () => false;
  * dark / light を切り替えるアニメーションを行う。対応していないブラウザでは
  * 通常通り即時切替されるだけで、UI は壊れない。
  */
+// 読み上げに出る名前。[0] は今が暗いとき、[1] は今が明るいとき
+const labels: Record<string, [string, string]> = {
+  ja: ["明るい表示に切り替える", "暗い表示に切り替える"],
+  en: ["Switch to light mode", "Switch to dark mode"],
+  mn: ["Цайвар горим руу шилжих", "Бараан горим руу шилжих"],
+};
+
 type ThemeToggleProps = {
   variant?: "header" | "dock";
 };
@@ -34,6 +42,9 @@ export default function ThemeToggle({
   // When not yet mounted, assume dark to avoid hydration mismatch
   const isDark = mounted ? resolvedTheme !== "light" : true;
   const isDock = variant === "dock";
+  const params = useParams<{ locale?: string }>();
+  const [toLight, toDark] = labels[params?.locale ?? "ja"] ?? labels.ja;
+  const label = isDark ? toLight : toDark;
 
   const toggleTheme = (event: React.MouseEvent<HTMLButtonElement>) => {
     const next = isDark ? "light" : "dark";
@@ -110,7 +121,7 @@ export default function ThemeToggle({
         ref={buttonRef}
         type="button"
         onClick={toggleTheme}
-        aria-label={isDark ? "Switch to light mode" : "Switch to dark mode"}
+        aria-label={label}
         className="desktop-dock-theme-toggle"
       >
         <span className="desktop-dock-icon" aria-hidden="true">
@@ -125,7 +136,7 @@ export default function ThemeToggle({
       ref={buttonRef}
       type="button"
       onClick={toggleTheme}
-      aria-label={isDark ? "Switch to light mode" : "Switch to dark mode"}
+      aria-label={label}
       className="group relative inline-flex h-10 w-10 items-center justify-center rounded-full border border-border bg-card/70 text-foreground shadow-theme transition duration-300 hover:-translate-y-0.5 hover:border-[var(--accent-1)] hover:bg-card-strong hover:shadow-lg active:scale-95 focus:outline-none focus-visible:ring-2 focus-visible:ring-[color:var(--accent-2)]"
     >
       {/* radial glow on hover */}

@@ -18,7 +18,7 @@ Each app page shows its current status and App Store link.
 ## Client work
 
 - OdooTech Time — attendance app for OdooTech LLC (Flutter + Odoo 17, GPS geofencing, device binding, audit log). Live on the App Store and Google Play.
-- OdooTech Corporate Site — website of Mongolia's Odoo partner (Next.js static export, custom design system): https://odootech-website.vercel.app/
+- OdooTech Corporate Site (proposal) — a new website proposed for Mongolia's Odoo partner (Next.js static export, custom design system): https://odootech-website.vercel.app/
 - Overland Beyond — multilingual luxury-expedition travel site (Odoo → Next.js rebuild): https://overlandbeyond.com/
 - Zaza Lab — free JLPT N1/N2 study PWA (1,800+ kanji with meanings, SRS review). Built and used for my own N1: passed with 171/180 (vocabulary 60/60).
 
@@ -37,6 +37,5 @@ English pages live under /en and Mongolian under /mn (e.g. https://www.ezaya.dev
 ## Contact
 
 - Contact form: https://www.ezaya.dev/ja/contact
-- Phone: +976 5055 3540
 - Location: Ulaanbaatar, Mongolia
 - Tech stack: Swift, SwiftUI, Flutter, Next.js, TypeScript, React, Tailwind CSS, Supabase, Odoo, Python.
