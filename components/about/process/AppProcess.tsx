@@ -31,7 +31,6 @@ function Icon({ name }: { name: keyof typeof paths }) {
 }
 
 const last = steps.length - 1;
-const number = (i: number) => String(i + 1).padStart(2, "0");
 
 function Stages({ onSkip }: { onSkip: () => void }) {
   const [index, setIndex] = useState(0);
@@ -135,7 +134,7 @@ function Stages({ onSkip }: { onSkip: () => void }) {
         <div className="scene">
           <canvas aria-hidden="true" />
           <div className="top">
-            <h2 className="title">アプリができるまで。</h2>
+            <h2 className="title">アプリの作り方</h2>
           </div>
           <div
             className="copy"
@@ -155,9 +154,6 @@ function Stages({ onSkip }: { onSkip: () => void }) {
             <h3 className="lead">{row.headline}</h3>
             <p className="detail">{row.detail}</p>
           </div>
-          <div className="base" aria-hidden="true">
-            {row.caption && number(index) + "　/　" + row.caption}
-          </div>
         </div>
         <div className="sheets" aria-hidden="true">
           {steps.map((s) => (
@@ -167,7 +163,7 @@ function Stages({ onSkip }: { onSkip: () => void }) {
       </div>
       <div className="control">
         <span className="counter">
-          {number(index)} / {number(last)}
+          {index + 1} / {steps.length}
         </span>
         <div className="bar" aria-hidden="true">
           {steps.map((s, i) => (

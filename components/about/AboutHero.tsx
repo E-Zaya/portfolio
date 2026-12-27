@@ -5,7 +5,6 @@ import { useCallback, useEffect, useState, useSyncExternalStore } from "react";
 import { createPortal } from "react-dom";
 import { AnimatePresence, motion } from "framer-motion";
 import { X } from "lucide-react";
-import MarkerHighlight from "@/components/ui/MarkerHighlight";
 import { getMessages, type Locale } from "@/lib/i18n";
 
 // 絵は言語の切り替え (LangToggle) と同じ、手元の SVG。外の CDN から読まない
@@ -77,7 +76,7 @@ export default function AboutHero({ locale }: { locale: Locale }) {
         </button>
 
         <h1 className="heading-display jp-phrase min-w-0 text-2xl leading-tight text-foreground sm:text-3xl md:text-4xl">
-          <MarkerHighlight wrap>{t.title}</MarkerHighlight>
+          {t.title}
         </h1>
       </div>
 

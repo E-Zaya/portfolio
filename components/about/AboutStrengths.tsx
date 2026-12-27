@@ -1,24 +1,26 @@
 import { getMessages, type Locale } from "@/lib/i18n";
 
+// 同じ形の列を 3 つ並べず、短い一覧にする。幅は上の手紙にそろえる
 export default function AboutStrengths({ locale }: { locale: Locale }) {
   const t = getMessages(locale).about;
 
   return (
-    <div className="space-y-6">
-      <div>
-        <h2 className="text-xl font-bold text-foreground md:text-2xl">{t.strengthsTitle}</h2>
-      </div>
+    <div className="mx-auto max-w-2xl">
+      <h2 className="text-xl font-bold text-foreground md:text-2xl">
+        {t.strengthsTitle}
+      </h2>
 
-      <div className="grid gap-y-8 lg:grid-cols-3 lg:gap-x-8">
+      <dl className="mt-6">
         {t.strengths.map((item) => (
-          <div key={item.title} className="border-t border-(--line) pt-5">
-            <h3 className="mb-3 text-xl font-semibold text-foreground">{item.title}</h3>
-            <p className="max-w-xl text-sm leading-7 text-soft" style={{ whiteSpace: "pre-line" }}>
-              {item.description}
-            </p>
+          <div
+            key={item.title}
+            className="grid gap-x-6 gap-y-1 border-t border-(--line) py-4 sm:grid-cols-[13rem_1fr]"
+          >
+            <dt className="font-bold text-foreground">{item.title}</dt>
+            <dd className="text-sm leading-7 text-soft">{item.description}</dd>
           </div>
         ))}
-      </div>
+      </dl>
     </div>
   );
 }

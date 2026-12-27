@@ -44,85 +44,77 @@ export const films: Film[] = [
 export const steps = [
   {
     tool: "AGENTS.md",
-    headline: "作るたびに、作り方も育てる。",
+    headline: "ルールを書き足す",
     detail:
       "開発中に気づいたことを、自分のルールとして書き足す。次の作業は、そこから始まる。",
-    caption: "FOUNDATION",
     color: "#84aaff",
   },
   {
     tool: "Claude Code",
-    headline: "アイデアを、動くところまで。",
+    headline: "実装",
     detail: "調べて、計画を立てて、コードを書く。開発の中心はClaude Code。",
-    caption: "BUILD",
     color: "#f5996c",
   },
   {
     tool: "Codex",
-    headline: "もう一つの視点で、見直す。",
+    headline: "レビュー",
     detail:
       "Claude Codeが書いたコードを、Codexの最上位モデルでレビュー。見落としを探す。",
-    caption: "REVIEW",
     color: "#52acff",
   },
   {
     tool: "Claude · Codex",
-    headline: "使う場面を、動画で伝える。",
+    headline: "紹介動画",
     detail:
       "Claudeでアプリの紹介動画を作る。画像はCodexで。",
-    caption: "MEDIA",
     color: "#c195ff",
   },
   {
     tool: "Supabase",
-    headline: "データとログインを支える。",
+    headline: "データとログイン",
     detail:
       "アカウントが必要なアプリでは、データベースとユーザー認証にSupabaseを使う。",
-    caption: "DATA & AUTH",
     color: "#45d8a6",
   },
   {
     tool: "GitHub",
-    headline: "変更を残して、動作を確かめる。",
+    headline: "履歴と確認",
     detail:
-      "コードの履歴をGitHubで管理。変更は、テストとlintを通してからPRにする。",
-    caption: "VERSION CONTROL",
+      "コードの履歴をGitHubで管理。変更は、テストとlintを通してからPRにする。画面は、最大の文字とダークでも確かめる。",
     color: "#afb9ef",
   },
   {
     tool: "Vercel",
-    headline: "Webに、すばやく公開。",
+    headline: "Webの公開",
     detail:
       "Web版のデプロイにはVercelを使う。プロジェクトによっては、ここでDBも用意する。",
-    caption: "DEPLOY",
     color: "#86cdf9",
   },
   {
     tool: "",
-    headline: "届けた経験が、設計に生きる。",
+    headline: "ここまでを一人で",
     detail:
-      "企画から開発、販売、サポートまで。すべてを経験したからこそ、使う人がどこで迷うか、設計の段階から考えられる。",
-    caption: "",
+      "自分のアプリは、この流れでつくっています。企画から公開、問い合わせの返事まで、同じ一人がやっています。",
     color: "#7ea1ff",
   },
 ];
 export const after = {
-  heading: ["売上につなげる仕組みも、", "ゼロから。"],
+  heading: ["公開したあとの仕事"],
   intro:
     "紹介動画を作り、お客様の声を聞き、プロダクトを直す。繰り返す作業を減らしながら、ひとりでこの流れを続けられる仕組みを作っています。",
   items: [
     {
-      title: "使いたくなる瞬間を、短い動画に。",
+      title: "紹介動画をつくる",
       body: "このアプリがあると、何が楽になるのか。そこがひと目で伝わる場面を選んで、紹介動画を作ります。",
     },
     {
-      title: "セキュリティと保守を、設計から。",
+      title: "セキュリティと保守",
       body: "誰がどのデータに触れられるか。機能を変えたときに、どこまで影響するか。設計の段階で整理し、繰り返すチェックは自動化します。",
       example:
         "たとえば、ふたりの日記なら、ふたり以外には読めないことを、更新のたびに確かめられるように。",
     },
     {
-      title: "一人の問い合わせを、次の改善に。",
+      title: "Feedbackから直す",
       body: "自分で問い合わせに答えていると、作っているときには見えなかった迷いに気づきます。同じ質問が続いたら、画面の言葉や操作の順番を見直します。",
       example:
         "たとえば「招待はどこから？」と聞かれたら、次の人は自分で見つけられるように、最初の画面に招待ボタンを置く。",
