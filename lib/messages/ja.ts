@@ -290,7 +290,7 @@ export const ja = {
     featuredBadge: "ピックアップ",
     kindLabels: {
       client: "実案件",
-      product: "自社プロダクト",
+      product: "自分のアプリ",
       sample: "制作例",
     },
     laneLabels: {

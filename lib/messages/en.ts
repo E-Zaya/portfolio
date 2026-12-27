@@ -143,9 +143,9 @@ export const en = {
       "Start with a mobile app shipped to both stores, the corporate site of Mongolia's official Odoo partner, and a multilingual travel site.",
     projectsLink: "View all projects",
     contactEyebrow: "START A PROJECT",
-    contactTitle: "Tell me the one thing slowing your business down.",
+    contactTitle: "Let's build something together.",
     contactDescription:
-      "You do not need a finished brief. Send a short note and I will reply personally within 24 hours.",
+      "While building and running my own apps, I also work on products for companies and individuals. Feel free to get in touch about development projects, contract work, or hiring.",
     contactLink: "Open the contact page",
     messengerLink: "Message me on Messenger",
   },
@@ -271,11 +271,11 @@ export const en = {
           "So that people new to Cyrillic keep going, every word comes with a kana reading, and Botgo's steppe gets livelier the more you learn.",
       },
       kintore: {
-        name: "超やさしい筋トレ",
+        name: "Easy Workout Log",
         kind: "Workout log",
         tagline: "A workout log with form guides",
         summary:
-          "A workout log that beginners won't get lost in. Pick an exercise and last time's weight and reps are already filled in, so all you do is tap to log. Shiromaru the Pallas's cat demonstrates the form. The app is in Japanese.",
+          "A workout log that beginners won't get lost in. Pick an exercise and last time's weight and reps are already filled in, so all you do is tap to log. Shiromaru the Pallas's cat demonstrates the form.",
         scope:
           "Concept, UI design, Shiromaru's animated form guides, and the SwiftUI build, all handled on my own.",
         focus:

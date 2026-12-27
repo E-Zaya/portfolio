@@ -85,7 +85,7 @@ export const steps = [
     tool: "GitHub",
     headline: "変更を残して、動作を確かめる。",
     detail:
-      "コードの履歴をGitHubで管理。変更を加えたら、CIで自動チェックを走らせる。",
+      "コードの履歴をGitHubで管理。変更は、テストとlintを通してからPRにする。",
     caption: "VERSION CONTROL",
     color: "#afb9ef",
   },
@@ -109,7 +109,7 @@ export const steps = [
 export const after = {
   heading: ["売上につなげる仕組みも、", "ゼロから。"],
   intro:
-    "紹介動画を作り、お客様の声を聞き、プロダクトを直す。繰り返す作業を減らしながら、ひとりでこの流れを続けられる仕組みを作り、売上につなげてきました。",
+    "紹介動画を作り、お客様の声を聞き、プロダクトを直す。繰り返す作業を減らしながら、ひとりでこの流れを続けられる仕組みを作っています。",
   items: [
     {
       title: "使いたくなる瞬間を、短い動画に。",
