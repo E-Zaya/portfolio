@@ -45,7 +45,9 @@ export type ParseResult =
   | { ok: true; drop: true }
   | { ok: false; error: string };
 
-const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+/** 返信先の形。窓の欄の pattern にも使い、ここで断る形を送る前に止める */
+export const EMAIL_PATTERN = "[^\\s@]+@[^\\s@]+\\.[^\\s@]+";
+const EMAIL_RE = new RegExp(`^${EMAIL_PATTERN}$`);
 
 function text(value: unknown, max: number): string {
   return typeof value === "string" ? value.trim().slice(0, max) : "";
