@@ -62,10 +62,10 @@ export const en = {
   ],
   hero: {
     eyebrow: "/ Get chosen / Work lighter /",
-    title: "On my own,\n",
-    highlight: "five apps.",
+    title: "From idea to release,\n",
+    highlight: "on my own.",
     description:
-      "A developer from Mongolia who lived in Japan for ten years.\nFour apps are on the App Store, and the fifth is in review.",
+      "A developer from Mongolia who lived in Japan for ten years.",
     badges: ["Custom Design", "Fast Delivery", "Practical Features"],
     primaryCta: "See the apps",
     secondaryCta: "About me",
@@ -288,7 +288,7 @@ export const en = {
     titleA: "",
     titleB: "Case Studies",
     description:
-      "Five apps of my own and three projects built for work.",
+      "My own apps and projects built for work.",
     featuredEyebrow: "",
     featuredTitle: "Main Projects",
     otherEyebrow: "Other Projects",

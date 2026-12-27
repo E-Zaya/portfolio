@@ -58,10 +58,10 @@ export const ja = {
   ],
   hero: {
     eyebrow: "/ 選ばれる / 楽になる /",
-    title: "ひとりで、\n",
-    highlight: "アプリを5つ。",
+    title: "企画から公開まで、\n",
+    highlight: "ひとりで。",
     description:
-      "日本で10年暮らした、モンゴル出身のDeveloperです。\nApp Storeに4本、あと1本は審査中です。",
+      "日本で10年暮らした、モンゴル出身のDeveloperです。",
     badges: ["Custom Design", "Fast Delivery", "Practical Features"],
     primaryCta: "アプリを見る",
     secondaryCta: "私について",
@@ -282,7 +282,7 @@ export const ja = {
     titleA: "",
     titleB: "開発実績",
     description:
-      "自分のアプリ5本と、仕事でつくった3件です。",
+      "自分のアプリと、仕事でつくったものです。",
     featuredEyebrow: "",
     featuredTitle: "主要プロジェクト",
     otherEyebrow: "その他のプロジェクト",

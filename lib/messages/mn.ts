@@ -66,10 +66,10 @@ export const mn = {
 
   hero: {
     eyebrow: "/ Илүү сонгогдох / Илүү хөнгөн /",
-    title: "Ганцаараа\n",
-    highlight: "таван хэрэглүүр.",
+    title: "Санаанаас нийтлэх хүртэл\n",
+    highlight: "ганцаараа.",
     description:
-      "Японд 10 жил амьдарсан, Монгол хөгжүүлэгч.\n4 хэрэглүүр App Store-д гарсан, 5 дахь нь хянагдаж байна.",
+      "Японд 10 жил амьдарсан, Монгол хөгжүүлэгч.",
     badges: ["Custom Design", "Fast Delivery", "Practical Features"],
     primaryCta: "Хэрэглүүр үзэх",
     secondaryCta: "Миний тухай",
@@ -299,7 +299,7 @@ export const mn = {
     titleA: "",
     titleB: "Хийсэн ажлууд",
     description:
-      "Өөрийн 5 хэрэглүүр, ажлаар хийсэн 3 төсөл.",
+      "Өөрийн хэрэглүүрүүд ба ажлаар хийсэн төслүүд.",
     featuredEyebrow: "Featured",
     featuredTitle: "Гол төсөл",
     otherEyebrow: "Archive",
