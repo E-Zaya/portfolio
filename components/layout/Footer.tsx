@@ -1,6 +1,5 @@
 import Link from "next/link";
 import { socialLinks } from "@/data/portfolio";
-import { PHONE_DISPLAY, PHONE_HREF } from "@/lib/contact";
 import { getMessages, withLocale, type Locale } from "@/lib/i18n";
 
 export default function Footer({ locale }: { locale: Locale }) {
@@ -22,9 +21,6 @@ export default function Footer({ locale }: { locale: Locale }) {
                 <Link href={withLocale(locale, page.href)}>{page.label}</Link>
               </li>
             ))}
-            <li>
-              <a href={PHONE_HREF}>{PHONE_DISPLAY}</a>
-            </li>
           </ul>
         </div>
 

@@ -1,11 +1,11 @@
 "use client";
 
 import Link from "next/link";
-import { ArrowUpRight } from "lucide-react";
+import { ArrowUpRight, Phone } from "lucide-react";
 import { FaFacebookMessenger } from "react-icons/fa6";
 import { track } from "@vercel/analytics";
 import { socialLinks } from "@/data/portfolio";
-import { MESSENGER_URL } from "@/lib/contact";
+import { MESSENGER_URL, PHONE_DISPLAY, PHONE_HREF } from "@/lib/contact";
 import { getMessages, type Locale } from "@/lib/i18n";
 
 export default function ContactSocials({ locale }: { locale: Locale }) {
@@ -70,6 +70,17 @@ export default function ContactSocials({ locale }: { locale: Locale }) {
             </Link>
           );
         })}
+
+        {/* 電話番号はこのページだけに出す (footer と llms.txt からは外した) */}
+        <a
+          href={PHONE_HREF}
+          className="flex min-h-16 items-center gap-4 border-b border-(--line) focus:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent-2)]"
+        >
+          <Phone aria-hidden className="h-5 w-5 shrink-0 text-muted" />
+          <span className="text-base font-bold text-foreground">
+            {PHONE_DISPLAY}
+          </span>
+        </a>
       </div>
 
       <div className="mt-8">
