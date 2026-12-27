@@ -7,6 +7,7 @@ import type {
 } from "@notionhq/client/build/src/api-endpoints";
 import { NotionToMarkdown } from "notion-to-md";
 import { replaceNotionMarkdownImages } from "@/lib/blog-content-images";
+import { withNotionRetry } from "@/lib/notion-retry";
 
 export const notion = new Client({
   auth: process.env.NOTION_TOKEN,
@@ -168,11 +169,13 @@ export async function getBlogPosts(lang?: string): Promise<PostMeta[]> {
         checkbox: { equals: true },
       });
 
-  const response = await notion.databases.query({
-    database_id: getBlogDatabaseId(),
-    filter,
-    sorts: [{ property: "Date", direction: "descending" }],
-  });
+  const response = await withNotionRetry(() =>
+    notion.databases.query({
+      database_id: getBlogDatabaseId(),
+      filter,
+      sorts: [{ property: "Date", direction: "descending" }],
+    }),
+  );
 
   const posts = response.results
     .filter((page): page is BlogPage => page.object === "page")
@@ -208,11 +211,13 @@ export async function getBlogPost(
         ],
       });
 
-  const response = await notion.databases.query({
-    database_id: getBlogDatabaseId(),
-    filter,
-    page_size: 1,
-  });
+  const response = await withNotionRetry(() =>
+    notion.databases.query({
+      database_id: getBlogDatabaseId(),
+      filter,
+      page_size: 1,
+    }),
+  );
 
   const page = response.results.find(
     (result): result is BlogPage => result.object === "page",
@@ -221,7 +226,7 @@ export async function getBlogPost(
   if (!page) return null;
 
   const meta = pageToPostMeta(page);
-  const mdBlocks = await n2m.pageToMarkdown(page.id);
+  const mdBlocks = await withNotionRetry(() => n2m.pageToMarkdown(page.id));
   const content = replaceNotionMarkdownImages(
     n2m.toMarkdownString(mdBlocks).parent,
     meta.slug,
