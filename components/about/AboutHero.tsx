@@ -53,8 +53,8 @@ export default function AboutHero({ locale }: { locale: Locale }) {
 
   return (
     <div className="mx-auto max-w-2xl">
-      {/* 差出人 — 小さな顔 + 挨拶。スマホは顔の下に挨拶を置く */}
-      <div className="flex flex-col items-start gap-5 sm:flex-row sm:items-center">
+      {/* 差出人 — 小さな顔の横に挨拶。スマホは顔と字を小さくして、横に 2 行で収める */}
+      <div className="flex items-center gap-4 sm:gap-5">
         <button
           type="button"
           onClick={() => setPhotoOpen(true)}
@@ -71,12 +71,12 @@ export default function AboutHero({ locale }: { locale: Locale }) {
             width={144}
             height={144}
             priority
-            className="size-20 rounded-full border-2 md:size-[104px]"
+            className="size-16 rounded-full border-2 sm:size-20 md:size-[104px]"
             style={{ borderColor: "var(--card)" }}
           />
         </button>
 
-        <h1 className="heading-display jp-phrase text-3xl leading-tight text-foreground md:text-4xl">
+        <h1 className="heading-display jp-phrase min-w-0 text-2xl leading-tight text-foreground sm:text-3xl md:text-4xl">
           <MarkerHighlight wrap>{t.title}</MarkerHighlight>
         </h1>
       </div>
