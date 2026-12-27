@@ -5,6 +5,7 @@ import { motion } from "framer-motion";
 import Button from "@/components/ui/Button";
 import type { Locale } from "@/lib/i18n";
 import {
+  EMAIL_PATTERN,
   FEEDBACK_APPS,
   MESSAGE_MAX,
   isFeedbackApp,
@@ -254,6 +255,7 @@ export default function FeedbackForm({
           <input
             type="email"
             name="email"
+            pattern={EMAIL_PATTERN}
             autoComplete="email"
             placeholder={t.emailPlaceholder}
             className={fieldClass}
