@@ -2,7 +2,7 @@ import type { MetadataRoute } from "next";
 import { appItems } from "@/data/apps";
 import { locales } from "@/lib/i18n";
 
-const BASE_URL = "https://ezaya.dev";
+const BASE_URL = "https://www.ezaya.dev";
 
 type PageConfig = {
   path: string;

@@ -3,7 +3,7 @@ import { Analytics } from "@vercel/analytics/next";
 import "./globals.css";
 
 export const metadata: Metadata = {
-  metadataBase: new URL("https://ezaya.dev"),
+  metadataBase: new URL("https://www.ezaya.dev"),
   robots: {
     index: true,
     follow: true,
