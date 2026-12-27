@@ -58,10 +58,10 @@ export const ja = {
   ],
   hero: {
     eyebrow: "/ 選ばれる / 楽になる /",
-    title: "日々の暮らしに、\n",
-    highlight: "小さな発明を。",
+    title: "企画から公開まで、\n",
+    highlight: "ひとりで。",
     description:
-      "はじめまして、Zayaです。\n日本で10年暮らした、モンゴル出身の個人開発者です。\n今はウランバートルで、アプリとWebの開発をしています。",
+      "日本で10年暮らした、モンゴル出身のDeveloperです。",
     badges: ["Custom Design", "Fast Delivery", "Practical Features"],
     primaryCta: "アプリを見る",
     secondaryCta: "私について",
@@ -130,7 +130,7 @@ export const ja = {
       "1ページのWebサイトから、多言語の予約サイト、業務システムまで。必要な規模を明確な価格と期間で提案します。",
     servicesLink: "サービスと料金を見る",
     projectsEyebrow: "CLIENT WORK",
-    projectsTitle: "実際の仕事で\u200b動いているもの。",
+    projectsTitle: "仕事でつくったもの",
     projectsDescription:
       "App Store・Google Playで配信中のアプリ、モンゴルのOdoo公式パートナーのコーポレートサイト、多言語の旅行サイトをご覧ください。",
     projectsLink: "開発実績を見る",
@@ -221,7 +221,7 @@ export const ja = {
   },
   // 自分のアプリ (data/apps.ts)。tagline は App Store のサブタイトルに合わせる
   apps: {
-    title: "自分で考えて、つくったアプリ。",
+    title: "つくったアプリ",
     description:
       "企画、デザイン、実装、App Store への公開まで、一人でやっています。",
     statusReleased: "App Store で公開中",
@@ -255,7 +255,7 @@ export const ja = {
         kind: "モンゴル語のキーボード",
         tagline: "ラテン文字で打てば、キリル文字に",
         summary:
-          "ラテン文字で打ったモンゴル語を、そのままキリル文字にする iPhone のキーボードです。「sain baina uu」と打てば「Сайн байна уу」。迷う語は、候補から選ぶだけです。",
+          "ラテン文字で打ったモンゴル語を、そのままキリル文字にする iPhone のキーボードです。「sain baina uu」と打てば「Сайн байна уу」。迷う語は、候補から選ぶだけです。モンゴルのApp Storeでは、「галиг」の検索で3位です（2026年12月）。",
         scope:
           "企画、UI 設計、変換の仕組み、iPhone のキーボード、App Store への公開まで一人で担当。",
         focus:
@@ -318,7 +318,7 @@ export const ja = {
     titleA: "",
     titleB: "開発実績",
     description:
-      "設計・デザイン・実装まで一人で担当。使いやすさと見た目の両方にこだわってつくっています。",
+      "自分のアプリと、仕事でつくったものです。",
     featuredEyebrow: "",
     featuredTitle: "主要プロジェクト",
     otherEyebrow: "その他のプロジェクト",
@@ -763,8 +763,8 @@ export const ja = {
 
   contact: {
     eyebrow: "連絡先",
-    titleA: "お気軽に、",
-    titleB: "ご連絡ください。",
+    titleA: "",
+    titleB: "連絡先",
     description:
       "「お店の顔」づくりと、「手間が消える仕組み」づくり。相談は無料、返信は24時間以内です。",
 

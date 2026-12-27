@@ -62,10 +62,10 @@ export const en = {
   ],
   hero: {
     eyebrow: "/ Get chosen / Work lighter /",
-    title: "Small inventions\n",
-    highlight: "for everyday life.",
+    title: "From idea to release,\n",
+    highlight: "on my own.",
     description:
-      "Hi, I'm Zaya.\nAn indie developer from Mongolia who lived in Japan for ten years.\nNow I develop apps and web services in Ulaanbaatar.",
+      "A developer from Mongolia who lived in Japan for ten years.",
     badges: ["Custom Design", "Fast Delivery", "Practical Features"],
     primaryCta: "See the apps",
     secondaryCta: "About me",
@@ -138,7 +138,7 @@ export const en = {
       "From a focused one-page website to multilingual booking flows and internal systems, each project starts with a clear scope, price, and timeline.",
     servicesLink: "View services and pricing",
     projectsEyebrow: "CLIENT WORK",
-    projectsTitle: "Built for real businesses and real users.",
+    projectsTitle: "Client work",
     projectsDescription:
       "Start with a mobile app shipped to both stores, the corporate site of Mongolia's official Odoo partner, and a multilingual travel site.",
     projectsLink: "View all projects",
@@ -227,7 +227,7 @@ export const en = {
   },
   // The apps I make myself (data/apps.ts). Taglines follow the App Store subtitles.
   apps: {
-    title: "Apps I designed and built myself.",
+    title: "Apps I built",
     description:
       "From the idea and the design to the build and the App Store release, I do it all on my own.",
     statusReleased: "On the App Store",
@@ -261,7 +261,7 @@ export const en = {
         kind: "Mongolian keyboard",
         tagline: "Type in Latin, get Cyrillic",
         summary:
-          "An iPhone keyboard for Mongolian: type in Latin letters, get Cyrillic. \"sain baina uu\" becomes \"Сайн байна уу\". When a word could go two ways, you just pick from the suggestions.",
+          "An iPhone keyboard for Mongolian: type in Latin letters, get Cyrillic. \"sain baina uu\" becomes \"Сайн байна уу\". When a word could go two ways, you just pick from the suggestions. It ranks third for the search «галиг» on the Mongolian App Store (December 2026).",
         scope:
           "Concept, UI design, the conversion engine, the iPhone keyboard and the App Store release, all handled on my own.",
         focus:
@@ -324,7 +324,7 @@ export const en = {
     titleA: "",
     titleB: "Case Studies",
     description:
-      "Projects where I handled planning, design, implementation, and deployment myself, with attention to both usability and visual quality.",
+      "My own apps and projects built for work.",
     featuredEyebrow: "",
     featuredTitle: "Main Projects",
     otherEyebrow: "Other Projects",
@@ -789,8 +789,8 @@ export const en = {
 
   contact: {
     eyebrow: "Contact",
-    titleA: "Feel free to",
-    titleB: "get in touch.",
+    titleA: "",
+    titleB: "Contact",
     description:
       "A face for your business, and systems that make the busywork disappear. Consultation is free — I reply within 24 hours.",
 

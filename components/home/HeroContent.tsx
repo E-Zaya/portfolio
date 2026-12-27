@@ -47,7 +47,7 @@ export default function HeroContent({ locale }: { locale: Locale }) {
       </h1>
       {/* 自己紹介。1 文ずつ行を分け、折り返すときは行の長さをそろえる
           (「です。」だけが次の行に残らないように) */}
-      <p className="mt-5 max-w-xl text-base text-muted sm:mt-7">
+      <p className="mt-5 max-w-xl text-lg text-soft sm:mt-7">
         {descriptionLines.map((line) => (
           <span key={line} className="block text-balance">
             {/* 日本語は読点の後ろでだけ折り返す (語の途中で切らない) */}

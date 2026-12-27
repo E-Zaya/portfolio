@@ -2,7 +2,6 @@
 
 import { useState } from "react";
 import { track } from "@vercel/analytics";
-import MarkerHighlight from "@/components/ui/MarkerHighlight";
 import { ProjectCard } from "./ProjectCard";
 import { ProjectModal } from "./ProjectModal";
 import type { ProjectItem, ProjectKind } from "@/data/projects";
@@ -35,14 +34,7 @@ export function ProjectsClient({ locale, projects, t, children }: Props) {
       {/* Section header */}
       <div className="mb-12 text-center">
         <h1 className="heading-display text-3xl text-foreground sm:text-4xl">
-          {t.titleA ? (
-            <>
-              <span>{t.titleA} </span>
-              <MarkerHighlight>{t.titleB}</MarkerHighlight>
-            </>
-          ) : (
-            <MarkerHighlight>{t.titleB}</MarkerHighlight>
-          )}
+          {[t.titleA, t.titleB].filter(Boolean).join(" ")}
         </h1>
         {t.description && (
           <p className="mx-auto mt-4 max-w-xl text-base leading-8 text-soft">

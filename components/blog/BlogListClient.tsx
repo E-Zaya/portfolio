@@ -3,7 +3,6 @@
 import { useMemo, useState } from "react";
 import BlogCard from "@/components/blog/BlogCard";
 import BlogFilter from "@/components/blog/BlogFilter";
-import MarkerHighlight from "@/components/ui/MarkerHighlight";
 import type { PostMeta } from "@/lib/notion";
 import { getMessages, type Locale } from "@/lib/i18n";
 
@@ -26,7 +25,7 @@ export default function BlogListClient({ posts, tags, locale }: Props) {
     <div className="space-y-8">
       <div className="flex items-center justify-between gap-4">
         <h1 className="heading-display text-3xl text-foreground sm:text-4xl">
-          <MarkerHighlight>{t.browseTitle}</MarkerHighlight>
+          {t.browseTitle}
         </h1>
       </div>
 

@@ -1,4 +1,3 @@
-import MarkerHighlight from "@/components/ui/MarkerHighlight";
 import type { ContactTopic } from "@/lib/contact-message";
 import { getMessages, type Locale } from "@/lib/i18n";
 import ContactForm from "./ContactForm";
@@ -22,7 +21,7 @@ export default function ContactSection({
           <div className="mb-12 text-center">
             {/* お問い合わせページの見出しなので h1 */}
             <h1 className="heading-display text-2xl text-foreground sm:text-4xl">
-              {t.titleA} <MarkerHighlight>{t.titleB}</MarkerHighlight>
+              {[t.titleA, t.titleB].filter(Boolean).join(" ")}
             </h1>
           </div>
 

@@ -14,7 +14,7 @@ export default function WorkWithMe({ locale }: { locale: Locale }) {
   return (
     <SectionShell>
       <div className="mx-auto max-w-3xl">
-        <h1 className="heading-display section-title text-balance">
+        <h1 className="heading-display section-title jp-phrase text-balance">
           {t.title}
         </h1>
         <p className="mt-6 max-w-2xl text-base text-soft sm:text-lg">
