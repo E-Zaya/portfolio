@@ -9,7 +9,7 @@ export default function HeroCtas({ locale }: { locale: Locale }) {
   const t = getMessages(locale).hero;
 
   return (
-    <div className="grid w-full grid-cols-2 items-center gap-3 sm:flex sm:w-auto">
+    <div className="grid w-full grid-cols-2 items-center gap-3 sm:flex sm:w-auto sm:justify-center lg:justify-start">
       <Button
         href={`/${locale}#apps`}
         variant="primary"

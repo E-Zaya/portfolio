@@ -25,7 +25,7 @@ export default function HomeSalesOverview({ locale }: { locale: Locale }) {
         <div className="mx-auto max-w-6xl">
           <div className="grid gap-7 lg:grid-cols-[minmax(0,1fr)_auto] lg:items-end">
             <div className="max-w-3xl">
-              <h2 className="heading-display text-balance text-2xl leading-tight text-foreground sm:text-3xl">
+              <h2 className="heading-display jp-phrase text-balance text-2xl leading-tight text-foreground sm:text-3xl">
                 {t.projectsTitle}
               </h2>
               <p className="mt-4 max-w-xl text-base text-soft">
@@ -43,8 +43,8 @@ export default function HomeSalesOverview({ locale }: { locale: Locale }) {
             </TrackedLink>
           </div>
 
-          <div className="home-projects-board mt-10 overflow-hidden">
-            <div className="grid lg:grid-cols-3">
+          <div className="mt-10">
+            <div className="grid gap-12 lg:grid-cols-3 lg:gap-8">
               {featuredClientWork.map((project) => {
                 const content = messages.projects.items[project.slug];
                 const href =
@@ -70,7 +70,7 @@ export default function HomeSalesOverview({ locale }: { locale: Locale }) {
                       className="block h-full focus:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-[color:var(--accent-2)]"
                       aria-label={`${content.title}: ${content.description}`}
                     >
-                      <div className="home-project-media relative aspect-[16/11] overflow-hidden">
+                      <div className="home-project-media relative aspect-[16/11] overflow-hidden rounded-md">
                         {project.category === "app" && (
                           <Image
                             src={project.image}
@@ -97,7 +97,7 @@ export default function HomeSalesOverview({ locale }: { locale: Locale }) {
                         </p>
                       </div>
 
-                      <div className="flex items-start justify-between gap-5 p-6 sm:p-7">
+                      <div className="flex items-start justify-between gap-5 pt-5">
                         <div className="min-w-0">
                           <p className="text-xs font-bold text-[color:var(--accent-2)]">
                             {content.client}
@@ -127,12 +127,12 @@ export default function HomeSalesOverview({ locale }: { locale: Locale }) {
       </SectionShell>
 
       <SectionShell className="home-story-section home-contact-section">
-        <div className="home-contact-panel mx-auto grid max-w-6xl gap-8 p-7 sm:p-10 lg:grid-cols-[minmax(0,1fr)_auto] lg:items-center lg:p-12">
+        <div className="mx-auto grid max-w-6xl gap-8 lg:grid-cols-[minmax(0,1fr)_auto] lg:items-center">
           <div className="max-w-3xl">
-            <h2 className="heading-display text-balance text-2xl leading-tight text-foreground sm:text-3xl">
+            <h2 className="heading-display jp-phrase text-balance text-2xl leading-tight text-foreground sm:text-3xl">
               {t.contactTitle}
             </h2>
-            <p className="mt-4 max-w-xl text-base text-soft">
+            <p className="mt-4 max-w-xl text-pretty text-base text-soft">
               {t.contactDescription}
             </p>
           </div>

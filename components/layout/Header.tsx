@@ -3,14 +3,11 @@
 import { useCallback, useState } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { Menu, X } from "lucide-react";
 import { cn } from "@/lib/cn";
-import ThemeToggle from "../ui/ThemeToggle";
-import LangToggle from "../ui/LangToggle";
 import DesktopNav from "./header/DesktopNav";
 import DesktopDock from "./header/DesktopDock";
 import MobileMenu from "./header/MobileMenu";
-import Logo from "./header/Logo";
+import Wordmark from "./header/Wordmark";
 import { useHeaderScroll } from "@/hooks/useHeaderScroll";
 import {
   getMessages,
@@ -28,16 +25,11 @@ export default function Header({ locale }: { locale: Locale }) {
   const primaryNavItems = t.nav.filter((item) =>
     primaryNavHrefs.includes(item.href as (typeof primaryNavHrefs)[number]),
   );
-  const drawerNavItems = t.nav.filter(
-    (item) => !primaryNavHrefs.includes(item.href as (typeof primaryNavHrefs)[number]),
-  );
 
   const [mobileOpen, setMobileOpen] = useState(false);
-  const { scrolled, hidden } = useHeaderScroll();
+  const scrolled = useHeaderScroll();
   const closeMobileMenu = useCallback(() => setMobileOpen(false), []);
-  const toggleMobileMenu = useCallback(() => {
-    setMobileOpen((prev) => !prev);
-  }, []);
+  const openMobileMenu = useCallback(() => setMobileOpen(true), []);
 
   return (
     <>
@@ -47,72 +39,38 @@ export default function Header({ locale }: { locale: Locale }) {
         items={t.nav}
       />
 
+      {/* 箱に入れず地に直接置く。スクロールしたら、下を通る文字が透けて混ざらないように地をぼかす */}
       <header
-        className={cn(
-          "sticky top-0 z-50 transition duration-300 xl:hidden",
-          hidden ? "-translate-y-full opacity-0" : "translate-y-0 opacity-100",
-          scrolled ? "py-1.5" : "py-2.5",
-        )}
+        className={cn("site-header sticky top-0 z-50 xl:hidden", scrolled && "site-header-scrolled")}
       >
-      <div className="container-custom">
-        <div
-          className={cn(
-            "header-shell relative rounded-md transition duration-300",
-            scrolled ? "px-3 py-1.5 sm:px-5" : "px-3 py-2 sm:px-5",
-          )}
-        >
-          <div className="pointer-events-none absolute inset-0 rounded-md bg-linear-to-r from-[color-mix(in_srgb,var(--accent-2)_8%,transparent)] via-transparent to-transparent" />
+        <div className="container-custom flex h-16 items-center justify-between gap-3 sm:gap-4">
+          <Link
+            href={withLocale(locale, "/")}
+            className="site-header-logo"
+            aria-label={t.header.logoAria}
+          >
+            <Wordmark />
+          </Link>
 
-          <div className="relative flex min-h-12 items-center justify-between gap-3 sm:gap-4">
-            <Link
-              href={withLocale(locale, "/")}
-              className="group flex shrink-0 items-center transition"
-              aria-label={t.header.logoAria}
-            >
-              <div className="shrink-0 transition duration-300 group-hover:scale-105 group-hover:rotate-3">
-                <Logo />
-              </div>
-{/* ノイズになってたので、今は消す。いつかヒーローセクションで復活させる！ */}
- {/* <ZazaHeaderAnimations
-  variant="tilt"
-  src="/Zaza/zaza-main.png"
-  width={220}
-  height={220}
-  className="w-[110px] sm:w-[130px] lg:w-[150px]"
-  priority
-/> */}
-            </Link>
+          <DesktopNav locale={locale} currentPath={cleanPath} items={primaryNavItems} />
 
-            <DesktopNav locale={locale} currentPath={cleanPath} items={primaryNavItems} />
-
-            <div className="flex shrink-0 items-center gap-2">
-              <LangToggle locale={locale} />
-              <ThemeToggle />
-
-              <button
-                onClick={toggleMobileMenu}
-                className="header-icon-button inline-flex h-11 w-11 items-center justify-center p-0"
-                aria-label={t.header.menuAria}
-                aria-expanded={mobileOpen}
-                aria-controls="site-drawer"
-                type="button"
-              >
-                {mobileOpen ? <X size={18} /> : <Menu size={18} />}
-              </button>
-            </div>
-          </div>
-
-          <div className="header-bottom-line pointer-events-none absolute bottom-0 left-0 h-px w-full" />
+          <button
+            onClick={openMobileMenu}
+            className="menu-button"
+            aria-label={t.header.menuAria}
+            aria-expanded={mobileOpen}
+            aria-controls="site-drawer"
+            type="button"
+          >
+            <span className="menu-button-lines" aria-hidden />
+          </button>
         </div>
-      </div>
       </header>
 
       {mobileOpen && (
         <MobileMenu
           locale={locale}
           currentPath={cleanPath}
-          primaryItems={primaryNavItems}
-          items={drawerNavItems}
           onClose={closeMobileMenu}
         />
       )}
