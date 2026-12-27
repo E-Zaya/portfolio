@@ -391,6 +391,13 @@ export type Messages = {
     menuAria: string;
   };
 
+  /** 訳した言語 (mn / en) の一番上に出す注意。原文の ja には無い */
+  translationNotice?: {
+    label: string;
+    text: string;
+    close: string;
+  };
+
   nav: {
     label: string;
     href: string;

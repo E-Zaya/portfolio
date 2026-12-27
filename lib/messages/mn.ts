@@ -50,6 +50,12 @@ export const mn = {
     menuAria: "Цэс нээх",
   },
 
+  translationNotice: {
+    label: "Орчуулгын тухай",
+    text: "Орчуулга бага зэрэг зөрсөн байж магадгүй. Би ихэвчлэн япон хэлээр бичиж нийтэлдэг.",
+    close: "Хаах",
+  },
+
   nav: [
     { label: "Хамтран ажиллах", href: "/services" },
     { label: "Хийсэн ажлууд", href: "/projects" },

@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { Inter, Noto_Sans_JP, Noto_Serif_JP } from "next/font/google";
 import Header from "@/components/layout/Header";
+import TranslationNotice from "@/components/layout/TranslationNotice";
 import Footer from "@/components/layout/Footer";
 import FloatingConsultPill from "@/components/layout/FloatingConsultPill";
 import ScrollProgress from "@/components/Effects/ScrollProgress";
@@ -8,6 +9,10 @@ import ThemeProvider from "@/components/providers/ThemeProvider";
 import MotionProvider from "@/components/providers/MotionProvider";
 import { getMessages, isLocale, locales, type Locale } from "@/lib/i18n";
 import { altLanguages, OG_IMAGE } from "@/lib/seo";
+import {
+  TRANSLATION_NOTICE_ATTRIBUTE,
+  TRANSLATION_NOTICE_KEY,
+} from "@/lib/translation-notice";
 import { SpeedInsights } from "@vercel/speed-insights/next";
 
 
@@ -141,6 +146,12 @@ export default async function LocaleLayout({
           __html: `document.documentElement.lang=${JSON.stringify(locale)};`,
         }}
       />
+      {/* 翻訳の注意を前に閉じた人には、描く前に印を付けて出さない */}
+      <script
+        dangerouslySetInnerHTML={{
+          __html: `try{if(localStorage.getItem(${JSON.stringify(TRANSLATION_NOTICE_KEY)})==="closed")document.documentElement.setAttribute(${JSON.stringify(TRANSLATION_NOTICE_ATTRIBUTE)},"closed")}catch{}`,
+        }}
+      />
       <ThemeProvider>
         <MotionProvider>
           <div
@@ -153,6 +164,7 @@ export default async function LocaleLayout({
             </a>
             <ScrollProgress />
             <div className="site-content">
+              <TranslationNotice locale={locale} />
               <Header locale={locale} />
               <main id="main" tabIndex={-1}>
                 {children}

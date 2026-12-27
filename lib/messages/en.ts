@@ -48,6 +48,11 @@ export const en = {
     logoAria: "Back to home",
     menuAria: "Open menu",
   },
+  translationNotice: {
+    label: "About the translation",
+    text: "Some translations may be slightly off. I usually write and publish in Japanese.",
+    close: "Close",
+  },
   nav: [
     { label: "Work with me", href: "/services" },
     { label: "Case studies", href: "/projects" },

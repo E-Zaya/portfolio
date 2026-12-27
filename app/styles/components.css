@@ -1871,3 +1871,47 @@ main:focus {
     --hero-face-icon: 2.375rem;
   }
 }
+
+/* ── 翻訳の注意 (mn / en の一番上)。閉じた印は <html> に付く ── */
+.translation-notice {
+  border-bottom: 1px solid var(--border);
+  background: var(--header-bg-strong);
+  color: var(--text-soft);
+}
+
+html[data-translation-notice="closed"] .translation-notice {
+  display: none;
+}
+
+.translation-notice-icon {
+  flex: none;
+  color: var(--accent-2);
+}
+
+.translation-notice-close {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  width: 2.75rem;
+  height: 2.75rem;
+  margin-right: -0.75rem;
+  border-radius: 9999px;
+  color: var(--foreground);
+  transition: transform 120ms cubic-bezier(0.23, 1, 0.32, 1);
+}
+
+.translation-notice-close:active {
+  transform: scale(0.96);
+}
+
+.translation-notice-close:focus-visible {
+  outline: 2px solid var(--accent-2);
+  outline-offset: -4px;
+}
+
+@media (hover: hover) {
+  .translation-notice-close:hover {
+    background: var(--header-hover-strong);
+  }
+}
