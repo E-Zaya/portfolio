@@ -103,7 +103,7 @@ const appItemList = [
     appStoreId: "6845437163",
     price: "freemium",
     languages: ["ja", "en", "mn"],
-    screenLocales: ["ja"],
+    screenLocales: ["ja", "en", "mn"],
     storeLocales: ["ja", "en", "mn"],
     videoLocales: ["ja"],
     heroPreview: { start: 3, length: 4 },
