@@ -66,10 +66,10 @@ export const steps = [
     color: "#52acff",
   },
   {
-    tool: "Claude · Codex · ElevenLabs",
+    tool: "Claude · Codex",
     headline: "使う場面を、動画で伝える。",
     detail:
-      "Claudeでアプリの紹介動画を作る。画像はCodexで、ナレーションはElevenLabsで。",
+      "Claudeでアプリの紹介動画を作る。画像はCodexで。",
     caption: "MEDIA",
     color: "#c195ff",
   },

@@ -350,13 +350,13 @@ export const en = {
           "The hard part was untangling the Odoo templates without losing the energy of the original travel site.",
       },
       "odootech-website": {
-        title: "OdooTech Corporate Site",
+        title: "OdooTech Corporate Site (Proposal)",
         description:
           "A corporate site that makes ten years of ERP delivery — and deep eBarimt and bank integrations — visible at a glance.",
         tags: ["A face that builds trust", "Instant static-export loads", "Services to integrations, in one story"],
         client: "OdooTech LLC",
         summary:
-          "I built the official website for OdooTech LLC, Mongolia's Odoo partner with 10+ years of ERP delivery, from scratch in Next.js. 200+ implementations, eBarimt, five-bank and payment integrations — all organized into one story a business owner can follow without getting lost.",
+          "I built a new corporate website for OdooTech LLC, Mongolia's Odoo partner with 10+ years of ERP delivery, from scratch in Next.js as a proposal. It has not replaced their production site yet. 200+ implementations, eBarimt, five-bank and payment integrations — all organized into one story a business owner can follow without getting lost.",
         scope:
           "Information architecture, a custom design system, Next.js implementation, full static export, and deployment.",
         focus:
