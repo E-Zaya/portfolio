@@ -7,12 +7,12 @@ import { AnimatePresence, motion } from "framer-motion";
 import { X } from "lucide-react";
 import MarkerHighlight from "@/components/ui/MarkerHighlight";
 import { getMessages, type Locale } from "@/lib/i18n";
-import ReactCountryFlag from "react-country-flag";
 
+// 絵は言語の切り替え (LangToggle) と同じ、手元の SVG。外の CDN から読まない
 const languages = [
-  { code: "MN", country: "MN", level: "Native" },
-  { code: "JA", country: "JP", level: "Fluent" },
-  { code: "EN", country: "US", level: "Business" },
+  { code: "MN", flagSrc: "/icons/flag-mn.svg", level: "Native" },
+  { code: "JA", flagSrc: "/icons/flag-jp.svg", level: "Fluent" },
+  { code: "EN", flagSrc: "/icons/flag-us.svg", level: "Business" },
 ];
 
 /**
@@ -101,11 +101,12 @@ export default function AboutHero({ locale }: { locale: Locale }) {
             key={lang.code}
             className="inline-flex items-center gap-2 text-sm"
           >
-            <ReactCountryFlag
-              countryCode={lang.country}
-              svg
+            <Image
+              src={lang.flagSrc}
               alt=""
               aria-hidden
+              width={16}
+              height={16}
               style={{ width: "1.1em", height: "1.1em" }}
             />
             <span className="font-normal text-foreground">{lang.code}</span>

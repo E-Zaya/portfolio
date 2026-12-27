@@ -65,7 +65,7 @@ export async function generateMetadata({
       template: "%s | Zaya",
     },
     description: t.meta.description,
-    authors: [{ name: "Zaya E", url: "https://ezaya.dev" }],
+    authors: [{ name: "Zaya E", url: "https://www.ezaya.dev" }],
     creator: "Zaya E",
     alternates: {
       canonical: `/${locale}`,
@@ -113,9 +113,9 @@ export default async function LocaleLayout({
     "@context": "https://schema.org",
     "@type": "Person",
     name: "Zaya E",
-    url: "https://ezaya.dev",
+    url: "https://www.ezaya.dev",
     sameAs: [
-      "https://github.com/zaya-dev",
+      "https://github.com/E-Zaya",
       "https://x.com/EZaya0805",
       "https://www.instagram.com/ezaya977/",
       "https://www.facebook.com/profile.php?id=61578100397690",

@@ -1,39 +1,42 @@
-# Zaya — Web & App Development (ezaya.dev)
+# Zaya — Apps & Web Development (ezaya.dev)
 
-> Portfolio of Zaya, a Developer based in Ulaanbaatar, Mongolia.
-> I design and build websites and apps for small businesses — "a face that gets
-> chosen, and systems that make daily busywork disappear." I work in Japanese,
-> Mongolian, and English, and stay with clients past launch.
+> Portfolio of Zaya, a Developer from Mongolia who lived in Japan for ten years
+> and is now based in Ulaanbaatar. I plan, design, build and publish my own
+> iPhone apps, and take on app and web development work. I work in Japanese,
+> Mongolian, and English.
 
-## What I offer
+## My apps
 
-- Launch Website (¥30,000–88,000, 1–2 weeks): a focused one-page site for small shops.
-- Business Website (¥130,000–300,000, 3–5 weeks): multi-page, multilingual sites with booking/inquiry flows and CMS.
-- Business System / App (from ¥400,000): custom systems — bookings, staff, billing, login, admin dashboards, mobile apps.
-- Ongoing care available (from ¥5,000/month).
+- TypeMon — an iPhone keyboard that turns Mongolian typed in Latin letters into Cyrillic: https://www.ezaya.dev/ja/apps/typemon
+- Futari — a shared diary for couples: days together, diary, plans and photos: https://www.ezaya.dev/ja/apps/futari
+- Zaza — JLPT N1/N2 practice, ten questions a day: https://www.ezaya.dev/ja/apps/zaza
+- Sain baina uu — a first course in Mongolian, from Cyrillic letters to words and conversation: https://www.ezaya.dev/ja/apps/sain-baina-uu
+- 超やさしい筋トレ (Easy Workout Log) — a workout log where Shiromaru the Pallas's cat demonstrates the form: https://www.ezaya.dev/ja/apps/kintore
 
-## Selected work
+Each app page shows its current status and App Store link.
 
-- OdooTech Time — attendance app for OdooTech LLC (Flutter + Odoo 17, GPS geofencing, device binding). Live on the App Store and Google Play.
-- OdooTech Corporate Site — official website of Mongolia's Odoo partner (Next.js static export, custom design system): https://odootech-website.vercel.app/
+## Client work
+
+- OdooTech Time — attendance app for OdooTech LLC (Flutter + Odoo 17, GPS geofencing, device binding, audit log). Live on the App Store and Google Play.
+- OdooTech Corporate Site — website of Mongolia's Odoo partner (Next.js static export, custom design system): https://odootech-website.vercel.app/
 - Overland Beyond — multilingual luxury-expedition travel site (Odoo → Next.js rebuild): https://overlandbeyond.com/
 - Zaza Lab — free JLPT N1/N2 study PWA (1,800+ kanji with meanings, SRS review). Built and used for my own N1: passed with 171/180 (vocabulary 60/60).
 
 ## Pages
 
-- Home: https://ezaya.dev/ja
-- Services & pricing: https://ezaya.dev/ja/services
-- Projects: https://ezaya.dev/ja/projects
-- About: https://ezaya.dev/ja/about
-- Blog: https://ezaya.dev/ja/blog
-- Contact: https://ezaya.dev/ja/contact
-- Privacy policy: https://ezaya.dev/ja/privacy
+- Home: https://www.ezaya.dev/ja
+- Work with me: https://www.ezaya.dev/ja/services
+- Projects: https://www.ezaya.dev/ja/projects
+- About: https://www.ezaya.dev/ja/about
+- Blog: https://www.ezaya.dev/ja/blog
+- Contact: https://www.ezaya.dev/ja/contact
+- Privacy policy: https://www.ezaya.dev/ja/privacy
 
-English pages live under /en and Mongolian under /mn (e.g. https://ezaya.dev/en).
+English pages live under /en and Mongolian under /mn (e.g. https://www.ezaya.dev/en).
 
 ## Contact
 
-- Contact form: https://ezaya.dev/ja/contact (replies within 24 hours)
+- Contact form: https://www.ezaya.dev/ja/contact
 - Phone: +976 5055 3540
 - Location: Ulaanbaatar, Mongolia
-- Tech stack: Next.js, TypeScript, React, Tailwind CSS, Flutter, Odoo, Python.
+- Tech stack: Swift, SwiftUI, Flutter, Next.js, TypeScript, React, Tailwind CSS, Supabase, Odoo, Python.

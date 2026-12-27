@@ -4,27 +4,6 @@ import type { NextConfig } from "next";
 const nextConfig: NextConfig = {
   allowedDevOrigins: ["http://172.16.22.98:3000"],
 
-  images: {
-    remotePatterns: [
-      {
-        protocol: "https",
-        hostname: "**.amazonaws.com",
-      },
-      {
-        protocol: "https",
-        hostname: "**.notion.so",
-      },
-      {
-        protocol: "https",
-        hostname: "secure.notion-static.com",
-      },
-      {
-        protocol: "https",
-        hostname: "images.unsplash.com",
-      },
-    ],
-  },
-
   poweredByHeader: false,
 
   async headers() {
@@ -47,6 +26,13 @@ const nextConfig: NextConfig = {
           {
             key: "Permissions-Policy",
             value: "camera=(), microphone=(), geolocation=()",
+          },
+          {
+            // script は縛らない (Next の inline script に nonce が要るため)。
+            // 枠に入れられない・base と form の行き先を外に向けられない、だけを決める
+            key: "Content-Security-Policy",
+            value:
+              "frame-ancestors 'none'; base-uri 'self'; form-action 'self'; object-src 'none'",
           },
         ],
       },

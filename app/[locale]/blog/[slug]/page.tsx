@@ -152,15 +152,15 @@ export default async function BlogDetailPage({
     author: {
       "@type": "Person",
       name: "Zaya E",
-      url: "https://ezaya.dev",
+      url: "https://www.ezaya.dev",
     },
     publisher: {
       "@type": "Person",
       name: "Zaya E",
-      url: "https://ezaya.dev",
+      url: "https://www.ezaya.dev",
     },
-    url: `https://ezaya.dev/${locale}/blog/${slug}`,
-    image: `https://ezaya.dev/${locale}/blog/${slug}/opengraph-image`,
+    url: `https://www.ezaya.dev/${locale}/blog/${slug}`,
+    image: `https://www.ezaya.dev/${locale}/blog/${slug}/opengraph-image`,
     inLanguage: locale === "ja" ? "ja" : locale === "mn" ? "mn" : "en",
   };
 
