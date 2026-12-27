@@ -53,8 +53,8 @@ export default function AboutHero({ locale }: { locale: Locale }) {
 
   return (
     <div className="mx-auto max-w-2xl">
-      {/* 差出人 — 小さな顔 + 挨拶 */}
-      <div className="flex items-center gap-4 md:gap-5">
+      {/* 差出人 — 小さな顔 + 挨拶。スマホは顔の下に挨拶を置く */}
+      <div className="flex flex-col items-start gap-5 sm:flex-row sm:items-center">
         <button
           type="button"
           onClick={() => setPhotoOpen(true)}
@@ -76,14 +76,12 @@ export default function AboutHero({ locale }: { locale: Locale }) {
           />
         </button>
 
-        <h1 className="heading-display text-balance text-3xl leading-tight text-foreground md:text-4xl">
-          <MarkerHighlight>{t.title}</MarkerHighlight>
+        <h1 className="heading-display jp-phrase text-3xl leading-tight text-foreground md:text-4xl">
+          <MarkerHighlight wrap>{t.title}</MarkerHighlight>
         </h1>
       </div>
 
-      <div className="gradient-line mt-5 h-px w-28" />
-
-      <div className="mt-7 max-w-xl space-y-5 text-soft">
+      <div className="mt-8 max-w-xl space-y-5 text-soft">
         {t.paragraphs.map((paragraph) => (
           <p key={paragraph}>{paragraph}</p>
         ))}
@@ -97,15 +95,17 @@ export default function AboutHero({ locale }: { locale: Locale }) {
         </p>
       </div>
 
-      <div className="mt-8 flex flex-wrap gap-2">
+      <div className="mt-8 flex flex-wrap gap-x-6 gap-y-2">
         {languages.map((lang) => (
           <div
             key={lang.code}
-            className="inline-flex items-center gap-2 rounded-full border border-border bg-card/80 px-3 py-1.5 text-xs"
+            className="inline-flex items-center gap-2 text-sm"
           >
             <ReactCountryFlag
               countryCode={lang.country}
               svg
+              alt=""
+              aria-hidden
               style={{ width: "1.1em", height: "1.1em" }}
             />
             <span className="font-normal text-foreground">{lang.code}</span>

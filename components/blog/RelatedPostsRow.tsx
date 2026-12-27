@@ -25,7 +25,7 @@ export default function RelatedPostsRow({ posts, locale, title }: Props) {
         {title ?? t.related}
       </h2>
 
-      <div className="grid gap-5 md:grid-cols-2 xl:grid-cols-3">
+      <div className="grid gap-x-8 md:grid-cols-2 xl:grid-cols-3">
         {posts.map((post) => {
           const title = getSafeTitle(post.title, t.untitled);
           const summary = getSafeSummary(post.summary, t.noSummary);
@@ -37,10 +37,10 @@ export default function RelatedPostsRow({ posts, locale, title }: Props) {
               href={withLocale(locale, `/blog/${post.slug}`)}
               className="group block"
             >
-              <article className="h-full rounded-md border border-border bg-card p-4 transition duration-200 hover:-translate-y-0.5 hover:border-foreground/10">
+              <article className="h-full border-t border-(--line) py-5">
                 <div className="text-xs text-muted">{formattedDate}</div>
 
-                <h3 className="mt-2 line-clamp-2 text-lg font-semibold leading-[1.2] text-foreground">
+                <h3 className="mt-2 line-clamp-2 text-lg font-semibold text-foreground underline-offset-4 group-hover:underline">
                   {title}
                 </h3>
 

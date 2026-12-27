@@ -25,10 +25,10 @@ export default function HomeSalesOverview({ locale }: { locale: Locale }) {
         <div className="mx-auto max-w-6xl">
           <div className="grid gap-7 lg:grid-cols-[minmax(0,1fr)_auto] lg:items-end">
             <div className="max-w-3xl">
-              <h2 className="heading-display text-balance text-2xl leading-tight text-foreground sm:text-3xl">
+              <h2 className="heading-display jp-phrase text-balance text-2xl leading-tight text-foreground sm:text-3xl">
                 {t.projectsTitle}
               </h2>
-              <p className="mt-4 max-w-xl text-base text-soft">
+              <p className="mt-4 max-w-xl text-base text-muted">
                 {t.projectsDescription}
               </p>
             </div>
@@ -43,8 +43,8 @@ export default function HomeSalesOverview({ locale }: { locale: Locale }) {
             </TrackedLink>
           </div>
 
-          <div className="home-projects-board mt-10 overflow-hidden">
-            <div className="grid lg:grid-cols-3">
+          <div className="mt-10">
+            <div className="grid gap-12 lg:grid-cols-3 lg:gap-8">
               {featuredClientWork.map((project) => {
                 const content = messages.projects.items[project.slug];
                 const href =
@@ -70,7 +70,7 @@ export default function HomeSalesOverview({ locale }: { locale: Locale }) {
                       className="block h-full focus:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-[color:var(--accent-2)]"
                       aria-label={`${content.title}: ${content.description}`}
                     >
-                      <div className="home-project-media relative aspect-[16/11] overflow-hidden">
+                      <div className="home-project-media relative aspect-[16/11] overflow-hidden rounded-md">
                         {project.category === "app" && (
                           <Image
                             src={project.image}
@@ -92,30 +92,29 @@ export default function HomeSalesOverview({ locale }: { locale: Locale }) {
                           }
                         />
                         <div className="home-project-media-shade absolute inset-0" />
-                        <p className="absolute left-5 top-5 z-10 text-xs font-bold text-on-image/85">
-                          {messages.projects.laneLabels[project.category]}
-                        </p>
                       </div>
 
-                      <div className="flex items-start justify-between gap-5 p-6 sm:p-7">
+                      <div className="flex items-start justify-between gap-5 pt-5">
                         <div className="min-w-0">
                           <p className="text-xs font-bold text-[color:var(--accent-2)]">
                             {content.client}
+                            <span className="ml-3 font-normal text-muted">
+                              {messages.projects.laneLabels[project.category]}
+                            </span>
                           </p>
                           <h3 className="mt-1 text-xl font-bold text-foreground">
                             {content.title}
                           </h3>
-                          <p className="mt-3 line-clamp-3 max-w-xl text-sm leading-7 text-soft">
+                          <p className="jp-body mt-3 line-clamp-3 max-w-xl text-sm leading-7 text-soft">
                             {content.description}
                           </p>
                         </div>
-                        <span className="home-project-arrow mt-1 grid h-10 w-10 shrink-0 place-items-center rounded-full border border-border text-muted transition">
-                          <ArrowUpRight
-                            aria-hidden
-                            size={18}
-                            strokeWidth={1.8}
-                          />
-                        </span>
+                        <ArrowUpRight
+                          aria-hidden
+                          size={22}
+                          strokeWidth={1.5}
+                          className="home-project-arrow mt-6 shrink-0 text-muted"
+                        />
                       </div>
                     </TrackedLink>
                   </article>
@@ -127,17 +126,17 @@ export default function HomeSalesOverview({ locale }: { locale: Locale }) {
       </SectionShell>
 
       <SectionShell className="home-story-section home-contact-section">
-        <div className="home-contact-panel mx-auto grid max-w-6xl gap-8 p-7 sm:p-10 lg:grid-cols-[minmax(0,1fr)_auto] lg:items-center lg:p-12">
+        <div className="mx-auto grid max-w-6xl justify-items-center gap-8 text-center lg:grid-cols-[minmax(0,1fr)_auto] lg:items-center lg:justify-items-start lg:text-left">
           <div className="max-w-3xl">
-            <h2 className="heading-display text-balance text-2xl leading-tight text-foreground sm:text-3xl">
+            <h2 className="heading-display jp-phrase text-balance text-2xl leading-tight text-foreground sm:text-3xl">
               {t.contactTitle}
             </h2>
-            <p className="mt-4 max-w-xl text-base text-soft">
+            <p className="mt-4 max-w-xl text-balance text-base text-muted">
               {t.contactDescription}
             </p>
           </div>
 
-          <div className="flex flex-col gap-3 sm:flex-row lg:flex-col">
+          <div className="flex flex-col items-center gap-3 sm:flex-row lg:flex-col">
             <TrackedLink
               href={consultHref}
               {...consultLinkProps}
@@ -146,7 +145,7 @@ export default function HomeSalesOverview({ locale }: { locale: Locale }) {
                 locale,
                 destination: locale === "mn" ? "messenger" : "contact",
               }}
-              className={`${actionClass} services-primary-button border-transparent px-6`}
+              className={`${actionClass} services-primary-button border-transparent min-h-12 px-6`}
             >
               <MessageCircle aria-hidden size={17} strokeWidth={1.9} />
               {locale === "mn" ? t.messengerLink : t.contactLink}

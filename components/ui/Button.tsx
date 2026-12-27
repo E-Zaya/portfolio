@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { cn } from "@/lib/cn";
 
-type Variant = "primary" | "secondary" | "ghost" | "outline";
+type Variant = "primary" | "secondary" | "line" | "ghost" | "outline";
 type Size = "default" | "lg" | "compact";
 
 type SharedProps = {
@@ -22,7 +22,7 @@ type LinkProps = SharedProps &
   };
 
 const baseClass =
-  "inline-flex items-center justify-center gap-2 rounded-full font-normal transition duration-200 hover:-translate-y-0.5 active:scale-[0.985] focus:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-offset-transparent";
+  "inline-flex items-center justify-center gap-2 rounded-full font-normal transition duration-200 hover:-translate-y-0.5 active:scale-[0.97] focus:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-offset-transparent";
 
 const variants: Record<Variant, string> = {
   // primary はサービスの「お問い合わせ」ボタンと同じソリッドな accent-2。
@@ -30,6 +30,8 @@ const variants: Record<Variant, string> = {
   primary:
     "services-primary-button border border-transparent hover:opacity-90 focus-visible:ring-[color:var(--accent-2)]",
   secondary: "border border-border bg-card text-foreground hover:bg-card/80 focus-visible:ring-[color:var(--accent-2)]",
+  // 塗りも影もない細い線だけのボタン。primary の隣に置く
+  line: "border border-border bg-transparent text-foreground hover:bg-card focus-visible:ring-[color:var(--accent-2)]",
   ghost: "border border-transparent bg-transparent text-soft hover:text-foreground hover:bg-card/50 focus-visible:ring-[color:var(--accent-2)]",
   outline:
     "border-2 border-border bg-transparent text-foreground hover:bg-card/60 hover:border-[color:color-mix(in_srgb,var(--accent-2)_40%,var(--border))] focus-visible:ring-[color:var(--accent-2)]",

@@ -37,11 +37,11 @@ export default function BlogPostHero({ post, locale }: Props) {
   return (
     <section className="space-y-5 md:space-y-7">
       {/* mobileでは縦積み / desktopでは横並び */}
-      <div className="flex flex-col gap-3 sm:gap-4">
+      <div className="flex flex-col">
         <div>
           <Link
             href={withLocale(locale, "/blog")}
-            className="inline-flex min-h-10 items-center gap-2 rounded-full border border-border bg-card px-4 py-2 text-sm text-soft transition hover:bg-card-strong hover:text-foreground"
+            className="inline-flex min-h-11 items-center gap-2 text-sm text-soft transition-colors hover:text-foreground"
           >
             <ArrowLeft size={16} />
             <span className="truncate">{t.backToAllPosts}</span>
@@ -52,7 +52,7 @@ export default function BlogPostHero({ post, locale }: Props) {
           <div className="flex min-w-0 flex-wrap items-center gap-x-2 gap-y-1.5 leading-6">
             <Link
               href={withLocale(locale, "/")}
-              className="shrink-0 transition hover:text-foreground"
+              className="inline-flex min-h-11 shrink-0 items-center transition-colors hover:text-foreground"
             >
               {t.breadcrumbHome}
             </Link>
@@ -61,7 +61,7 @@ export default function BlogPostHero({ post, locale }: Props) {
 
             <Link
               href={withLocale(locale, "/blog")}
-              className="shrink-0 transition hover:text-foreground"
+              className="inline-flex min-h-11 shrink-0 items-center transition-colors hover:text-foreground"
             >
               {t.breadcrumbBlog}
             </Link>
@@ -80,7 +80,7 @@ export default function BlogPostHero({ post, locale }: Props) {
 
       {/* article cover */}
       {post.cover && (
-        <div className="relative h-[180px] w-full overflow-hidden rounded-md border border-border bg-card sm:h-[220px] md:h-[280px] lg:h-[320px]">
+        <div className="relative h-[180px] w-full overflow-hidden rounded-md bg-card sm:h-[220px] md:h-[280px] lg:h-[320px]">
           <Image
             src={post.cover}
             alt={title}
@@ -113,7 +113,7 @@ export default function BlogPostHero({ post, locale }: Props) {
             {t.minRead(readTime)}
           </span>
 
-          <span className="max-w-full rounded-full border border-border bg-card-strong px-3 py-1 text-soft">
+          <span className="max-w-full">
             <span className="block truncate">{category}</span>
           </span>
         </div>

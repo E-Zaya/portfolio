@@ -34,10 +34,10 @@ export default function BlogCard({ post, locale }: Props) {
   const formattedDate = formatPostDate(post.date, locale) ?? t.noDate;
 
   return (
-    <article className="group h-full overflow-hidden rounded-lg border border-border bg-card transition duration-200 hover:-translate-y-0.5 hover:border-foreground/10">
+    <article className="group h-full">
       <Link href={withLocale(locale, `/blog/${post.slug}`)} className="flex h-full flex-col">
         {post.cover ? (
-          <div className="relative aspect-[1.75/1] overflow-hidden border-b border-border bg-card-strong">
+          <div className="relative aspect-[1.75/1] overflow-hidden rounded-md bg-card-strong">
             <Image
               src={post.cover}
               alt={title}
@@ -47,21 +47,16 @@ export default function BlogCard({ post, locale }: Props) {
             />
           </div>
         ) : (
-          <div className="blog-card-cover relative aspect-[1.75/1] overflow-hidden border-b border-border bg-card-strong">
-            <div className="blog-card-cover-blob blog-card-cover-blob-primary" />
-            <div className="blog-card-cover-blob blog-card-cover-blob-secondary" />
-            <div className="absolute inset-x-[14%] top-[18%] h-[52%] rounded-md border border-border bg-card" />
-            <div className="absolute left-[14%] top-[38%] pr-6 text-lg font-semibold text-foreground">
-              {category}
-            </div>
+          <div className="grid aspect-[1.75/1] place-items-center rounded-md bg-card-strong px-6 text-center text-lg font-semibold text-foreground">
+            {category}
           </div>
         )}
 
-        <div className="flex min-h-[280px] flex-1 flex-col p-5">
-          <div className="mb-3 flex items-center justify-between gap-3 text-xs text-muted">
+        <div className="flex flex-1 flex-col pt-4">
+          <div className="mb-2 flex items-center gap-4 text-xs text-muted">
             <span>{formattedDate}</span>
 
-            <span className="inline-flex items-center gap-1.5 rounded-full border border-border bg-card-strong px-2.5 py-1 text-soft">
+            <span className="inline-flex items-center gap-1.5">
               <Clock3 className="h-3.5 w-3.5" />
               {t.minRead(readTime)}
             </span>
@@ -74,16 +69,16 @@ export default function BlogCard({ post, locale }: Props) {
             </span>
           ) : null}
 
-          <h3 className="line-clamp-2 text-xl font-semibold leading-[1.18] text-foreground">
+          <h2 className="line-clamp-2 text-xl font-semibold text-foreground underline-offset-4 group-hover:underline">
             {title}
-          </h3>
+          </h2>
 
           {visibleTags.length > 0 ? (
-            <div className="mt-3 flex flex-wrap gap-2">
+            <div className="mt-2 flex flex-wrap gap-x-3 gap-y-1">
               {visibleTags.map((tag) => (
                 <span
                   key={tag}
-                  className="rounded-full border border-border bg-card-strong px-2.5 py-1 text-xs text-soft"
+                  className="text-xs text-muted"
                 >
                   #{tag}
                 </span>
@@ -91,9 +86,9 @@ export default function BlogCard({ post, locale }: Props) {
             </div>
           ) : null}
 
-          <p className="mt-4 line-clamp-3 text-sm leading-7 text-soft">{summary}</p>
+          <p className="mt-3 line-clamp-3 text-sm leading-7 text-soft">{summary}</p>
 
-          <span className="mt-auto pt-5 text-sm font-normal text-foreground">{t.readMore}</span>
+          <span className="mt-auto pt-4 text-sm font-bold text-foreground">{t.readMore}</span>
         </div>
       </Link>
     </article>

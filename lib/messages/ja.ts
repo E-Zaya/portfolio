@@ -130,7 +130,7 @@ export const ja = {
       "1ページのWebサイトから、多言語の予約サイト、業務システムまで。必要な規模を明確な価格と期間で提案します。",
     servicesLink: "サービスと料金を見る",
     projectsEyebrow: "CLIENT WORK",
-    projectsTitle: "実際の仕事で動いているもの。",
+    projectsTitle: "実際の仕事で\u200b動いているもの。",
     projectsDescription:
       "App Store・Google Playで配信中のアプリ、モンゴルのOdoo公式パートナーのコーポレートサイト、多言語の旅行サイトをご覧ください。",
     projectsLink: "開発実績を見る",
@@ -744,7 +744,6 @@ export const ja = {
     viewProjects: "制作実績を見る",
 
     socialTitle: "SNS",
-    connectVia: "",
 
     availabilityLabel: "新規案件受付中",
     availability:

@@ -9,11 +9,11 @@ export default function AboutStrengths({ locale }: { locale: Locale }) {
         <h2 className="text-xl font-bold text-foreground md:text-2xl">{t.strengthsTitle}</h2>
       </div>
 
-      <div className="grid gap-4 md:gap-5 lg:grid-cols-3">
+      <div className="grid gap-y-8 lg:grid-cols-3 lg:gap-x-8">
         {t.strengths.map((item) => (
-          <div key={item.title} className="apple-panel rounded-lg p-5 md:p-6">
+          <div key={item.title} className="border-t border-(--line) pt-5">
             <h3 className="mb-3 text-xl font-semibold text-foreground">{item.title}</h3>
-            <p className="text-sm leading-7 text-soft" style={{ whiteSpace: "pre-line" }}>
+            <p className="max-w-xl text-sm leading-7 text-soft" style={{ whiteSpace: "pre-line" }}>
               {item.description}
             </p>
           </div>

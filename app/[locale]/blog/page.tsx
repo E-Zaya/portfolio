@@ -30,31 +30,26 @@ export default async function BlogPage({
   return (
     <main className="section-space pb-12 sm:pb-16 md:pb-20">
       <section className="container-custom">
-        <div className="relative overflow-hidden rounded-lg border border-border bg-card px-4 pb-6 pt-4 sm:px-5 sm:pb-8 sm:pt-6 md:px-8 md:pb-10 md:pt-7 xl:px-10 xl:pb-12">
-          <div className="blog-shell-blob blog-shell-blob-primary" />
-          <div className="blog-shell-blob blog-shell-blob-secondary" />
-          <div className="blog-shell-blob blog-shell-blob-bottom" />
+        <nav
+          aria-label={t.breadcrumbAria}
+          // Keep only the breadcrumb and remove the oversized hero/title block.
+          className="mb-2 flex flex-wrap items-center gap-2 text-sm text-soft"
+        >
+          <Link
+            href={withLocale(locale, "/")}
+            className="inline-flex min-h-11 items-center transition-colors hover:text-foreground"
+          >
+            {t.breadcrumbHome}
+          </Link>
 
-          <div className="relative z-10">
-            <nav
-              aria-label={t.breadcrumbAria}
-              // Keep only the breadcrumb and remove the oversized hero/title block.
-              className="mb-5 flex flex-wrap items-center gap-2 text-sm text-soft md:mb-6"
-            >
-              <Link href={withLocale(locale, "/")} className="transition hover:text-foreground">
-                {t.breadcrumbHome}
-              </Link>
+          <span className="text-muted">/</span>
 
-              <span className="text-muted">/</span>
+          <span className="font-normal text-foreground">{t.breadcrumbBlog}</span>
+        </nav>
 
-              <span className="font-normal text-foreground">{t.breadcrumbBlog}</span>
-            </nav>
-
-            {/* Leave a little breathing room so the list does not start too abruptly. */}
-            <div className="pt-1 md:pt-2">
-              <BlogListClient posts={posts} tags={tags} locale={locale} />
-            </div>
-          </div>
+        {/* Leave a little breathing room so the list does not start too abruptly. */}
+        <div className="pt-1 md:pt-2">
+          <BlogListClient posts={posts} tags={tags} locale={locale} />
         </div>
       </section>
     </main>
