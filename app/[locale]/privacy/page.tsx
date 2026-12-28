@@ -27,7 +27,7 @@ const CONTENT: Record<
 > = {
   ja: {
     title: "プライバシーポリシー",
-    updated: "最終更新日: 2026年12月13日",
+    updated: "最終更新日: 2026年12月28日",
     intro:
       "本サイト(ezaya.dev、以下「当サイト」)における個人情報の取り扱いについて、以下のとおり定めます。",
     apps: {
@@ -64,7 +64,7 @@ const CONTENT: Record<
       },
       {
         heading: "7. アプリの匿名の回数",
-        body: "アプリ「Zaza」と「超やさしい筋トレ」は、「初めて開いた」「最初の成功(Zaza は今日の 10 問をはじめて解き終えた、超やさしい筋トレは最初の 1 セットを記録した)」「初めて開いてから 7〜13 日後にまた開いた」の 3 つを、それぞれ 1 回だけ運営者のデータベース(Supabase)に送ります。一緒に送るのは、初めて開いた週、iOS か Android か、アプリの版だけです。端末やご本人を見分ける ID、名前、記録の中身は送りません。何人が最初の一歩まで進んだかを知り、アプリを改善するためだけに使います。受け取るサーバーには通信の記録として IP アドレスなどが短期間残ることがありますが、回数と結びつけて保存しません。",
+        body: "アプリ「Zaza」と「超やさしい筋トレ」は、「初めて開いた」「最初の成功(Zaza は今日の 10 問をはじめて解き終えた、超やさしい筋トレは最初の 1 セットを記録した)」「初めて開いてから 7〜13 日後にまた開いた」の 3 つを、それぞれ 1 回だけ運営者のデータベース(Supabase)に送ります。「Zaza」は、「購入の画面を初めて開いた」も 1 回だけ送ります。一緒に送るのは、初めて開いた週、iOS か Android か、アプリの版だけです。端末やご本人を見分ける ID、名前、記録の中身は送りません。何人が最初の一歩まで進んだかを知り、アプリを改善するためだけに使います。受け取るサーバーには通信の記録として IP アドレスなどが短期間残ることがありますが、回数と結びつけて保存しません。",
       },
       {
         heading: "8. お問い合わせ",
@@ -74,7 +74,7 @@ const CONTENT: Record<
   },
   en: {
     title: "Privacy Policy",
-    updated: "Last updated: December 13, 2026",
+    updated: "Last updated: December 28, 2026",
     intro:
       "This page explains how personal information is handled on this website (ezaya.dev).",
     apps: {
@@ -111,7 +111,7 @@ const CONTENT: Record<
       },
       {
         heading: "7. Anonymous counts from the apps",
-        body: "The Zaza and 超やさしい筋トレ apps send three events to the site owner's database (Supabase), each only once: the first open, the first success (in Zaza, finishing the day's 10 questions for the first time; in 超やさしい筋トレ, recording the first set), and opening the app again 7 to 13 days after the first open. Only the week of the first open, iOS or Android, and the app version go with them. No ID that tells your device or you apart, no name, and none of your records are sent. They are used only to learn how many people reach the first step and to improve the apps. The receiving server may briefly keep connection logs such as IP addresses, but they are not stored with the counts.",
+        body: "The Zaza and 超やさしい筋トレ apps send three events to the site owner's database (Supabase), each only once: the first open, the first success (in Zaza, finishing the day's 10 questions for the first time; in 超やさしい筋トレ, recording the first set), and opening the app again 7 to 13 days after the first open. Zaza also sends one more, only once: the first time its purchase screen is opened. Only the week of the first open, iOS or Android, and the app version go with them. No ID that tells your device or you apart, no name, and none of your records are sent. They are used only to learn how many people reach the first step and to improve the apps. The receiving server may briefly keep connection logs such as IP addresses, but they are not stored with the counts.",
       },
       {
         heading: "8. Contact",
@@ -121,7 +121,7 @@ const CONTENT: Record<
   },
   mn: {
     title: "Нууцлалын бодлого",
-    updated: "Сүүлд шинэчилсэн: 2026 оны 12-р сарын 13",
+    updated: "Сүүлд шинэчилсэн: 2026 оны 12-р сарын 28",
     intro:
       "Энэ хуудсанд тус вэбсайт (ezaya.dev) дээрх хувийн мэдээллийн боловсруулалтыг тайлбарлав.",
     apps: {
@@ -158,7 +158,7 @@ const CONTENT: Record<
       },
       {
         heading: "7. Хэрэглүүрийн нэргүй тоо",
-        body: "«Zaza», «超やさしい筋トレ» хэрэглүүр нь «анх нээсэн», «анхны амжилт (Zaza-д өнөөдрийн 10 асуултыг анх удаа дуусгасан, 超やさしい筋トレ-д анхны сетээ тэмдэглэсэн)», «анх нээснээс хойш 7–13 өдрийн дараа дахин нээсэн» гэсэн 3 зүйлийг тус бүр нэг л удаа сайтын эзэмшигчийн өгөгдлийн сан (Supabase) руу илгээнэ. Үүнтэй хамт зөвхөн анх нээсэн 7 хоног, iOS эсвэл Android, хэрэглүүрийн хувилбарыг илгээнэ. Төхөөрөмж эсвэл таныг ялгах ID, нэр, тэмдэглэлийн агуулгыг илгээдэггүй. Хэдэн хүн анхны алхмаа хийснийг мэдэж, хэрэглүүрээ сайжруулахад л ашиглана. Хүлээн авах сервер дээр холболтын бүртгэл (IP хаяг гэх мэт) богино хугацаанд үлдэж болох ч энэ тоотой холбож хадгалдаггүй.",
+        body: "«Zaza», «超やさしい筋トレ» хэрэглүүр нь «анх нээсэн», «анхны амжилт (Zaza-д өнөөдрийн 10 асуултыг анх удаа дуусгасан, 超やさしい筋トレ-д анхны сетээ тэмдэглэсэн)», «анх нээснээс хойш 7–13 өдрийн дараа дахин нээсэн» гэсэн 3 зүйлийг тус бүр нэг л удаа сайтын эзэмшигчийн өгөгдлийн сан (Supabase) руу илгээнэ. «Zaza» хэрэглүүр нь «худалдан авах дэлгэцийг анх нээсэн» гэдгийг мөн нэг л удаа илгээнэ. Үүнтэй хамт зөвхөн анх нээсэн 7 хоног, iOS эсвэл Android, хэрэглүүрийн хувилбарыг илгээнэ. Төхөөрөмж эсвэл таныг ялгах ID, нэр, тэмдэглэлийн агуулгыг илгээдэггүй. Хэдэн хүн анхны алхмаа хийснийг мэдэж, хэрэглүүрээ сайжруулахад л ашиглана. Хүлээн авах сервер дээр холболтын бүртгэл (IP хаяг гэх мэт) богино хугацаанд үлдэж болох ч энэ тоотой холбож хадгалдаггүй.",
       },
       {
         heading: "8. Холбоо барих",
