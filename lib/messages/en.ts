@@ -190,7 +190,7 @@ export const en = {
         },
         {
           when: "Feb 2026",
-          what: "Studied full-stack development at IO Institute, at the University of Finance and Economics (UFE) in Mongolia. Graduated top of the class with a 3.8 / 4.0 GPA.",
+          what: "Studied full-stack development at IO Institute, at the University of Finance and Economics (UFE) in Mongolia. Graduated with a 3.8\u00a0/\u00a04.0 GPA.",
         },
         {
           when: "Jul 2026",

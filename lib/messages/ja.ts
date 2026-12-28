@@ -183,7 +183,7 @@ export const ja = {
         },
         {
           when: "2026年2月",
-          what: "モンゴルの財政経済大学（University of Finance and Economics）のIO Instituteで、フルスタックの開発を学ぶ。3.8 / 4.0、1位で卒業。",
+          what: "モンゴルの財政経済大学（University of Finance and Economics）のIO Instituteで、フルスタックの開発を学ぶ。GPA 3.8\u00a0/\u00a04.0 で卒業。",
         },
         {
           when: "2026年7月",
