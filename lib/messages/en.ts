@@ -200,7 +200,7 @@ export const en = {
           what: "Became CTO of a development company that builds with AI. Focused on growing the company.",
         },
         {
-          when: "Alongside",
+          when: "On the side",
           what: "Built five apps of my own and released four on the App Store, handling everything from planning to marketing alone.",
         },
       ],
@@ -323,7 +323,7 @@ export const en = {
     titleA: "",
     titleB: "Case Studies",
     description:
-      "My own apps and projects built for work.",
+      "My own apps and client work.",
     featuredEyebrow: "",
     featuredTitle: "Main Projects",
     otherEyebrow: "Other Projects",
@@ -331,7 +331,7 @@ export const en = {
     featuredBadge: "Featured",
     kindLabels: {
       client: "Client work",
-      product: "Own product",
+      product: "My own work",
       sample: "Concept work",
     },
     laneLabels: {
@@ -388,7 +388,7 @@ export const en = {
         title: "OdooTech Corporate Site (Proposal)",
         description:
           "A corporate site that makes ten years of ERP delivery — and deep eBarimt and bank integrations — visible at a glance.",
-        tags: ["A face that builds trust", "Instant static-export loads", "Services to integrations, in one story"],
+        tags: ["A site that builds trust", "Instant static-export loads", "Services to integrations, in one story"],
         client: "OdooTech LLC",
         summary:
           "I built a new corporate website for OdooTech LLC, Mongolia's Odoo partner with 10+ years of ERP delivery, from scratch in Next.js as a proposal. It has not replaced their production site yet. 200+ implementations, eBarimt, five-bank and payment integrations — all organized into one story a business owner can follow without getting lost.",
@@ -423,7 +423,7 @@ export const en = {
         scope:
           "Designed the study flow, quiz engine, dictionary, progress storage, PWA setup, audio integration, and full UI.",
         focus:
-          "Learning apps only matter if people return to them, so I kept the path short: today's word, review due items, weak-point practice, and small celebrations.",
+          "Learning apps only matter if people return to them, so I kept the path short: today's word, reviews that are due, weak-point practice, and small celebrations.",
         behind:
           "As the question set grew, the challenge became keeping the app dense but never tiring to open.",
       },
@@ -439,7 +439,7 @@ export const en = {
         focus:
           "Communicating the brand’s atmosphere through visuals and creating a natural flow toward social media and contact.",
         behind:
-          "I adjusted the whitespace around every single photo, hunting for the framing that wouldn't break the brand's air.",
+          "I adjusted the whitespace around every single photo, hunting for the framing that kept the brand's mood.",
         caseStudy: "soul-skin-project",
       },
       "type-mon": {
@@ -512,8 +512,8 @@ export const en = {
     copyCodeAria: "Copy code",
     untitled: "Untitled post",
     uncategorized: "Uncategorized",
-    noSummary: "Summary will be added later.",
-    noDate: "Date not set",
+    noSummary: "No summary yet.",
+    noDate: "No date",
     minRead: (minutes: number) => `${minutes} min read`,
     notFoundTitle: "Article not found | Zaya-dev",
     categoryLabels: {
@@ -804,7 +804,7 @@ export const en = {
     send: "Send Email",
     viewProjects: "View Projects",
 
-    socialTitle: "SNS",
+    socialTitle: "Social",
 
     availabilityLabel: "Available for New Projects",
     availability:
@@ -826,10 +826,10 @@ export const en = {
       appHintLink: "Send feedback",
       messageLabel: "Message",
       messagePlaceholder: "Example: I'd like to talk about building an iPhone app.",
-      sending: "Zaza is running it over…",
+      sending: "Zaza is carrying it over…",
       submit: "Send it over",
       success: "Your message has been sent.",
-      error: "Failed to send your message. Please try again later.",
+      error: "Couldn't send your message. Try again later.",
       note: "A single line is fine.",
       close: "Close",
     },

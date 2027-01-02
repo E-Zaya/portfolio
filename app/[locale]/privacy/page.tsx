@@ -78,8 +78,8 @@ const CONTENT: Record<
     intro:
       "This page explains how personal information is handled on this website (ezaya.dev).",
     apps: {
-      heading: "Privacy policies of the apps",
-      body: "Each app distributed by the site owner has its policy at the following place.",
+      heading: "Privacy policies for the apps",
+      body: "Each app distributed by the site owner has its own privacy policy, listed below.",
       onThisPage: "On this page",
     },
     sections: [
