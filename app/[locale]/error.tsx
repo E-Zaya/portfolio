@@ -17,9 +17,9 @@ const messages: Record<
     home: "ホームに戻る",
   },
   en: {
-    title: "An unexpected error\nhas occurred",
+    title: "Something\nwent wrong",
     description:
-      "We apologize for the inconvenience. Please try again or come back later.",
+      "Try again, or come back later.",
     retry: "Try Again",
     home: "Back to Home",
   },

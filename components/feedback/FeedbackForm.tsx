@@ -76,10 +76,10 @@ const COPY: Record<
     note: "The app version and device info are sent along with it.",
     send: "Send feedback",
     sending: "Sending…",
-    error: "Couldn't send. Please try again in a moment.",
-    tooMany: "You've sent several in a row. Please wait a bit and try again.",
+    error: "Couldn't send. Wait a moment and try again.",
+    tooMany: "You've sent several in a row. Wait a while and try again.",
     sentTitle: "Feedback received!",
-    sentBody: "Thank you. We'll use it to improve the app and build what fits after reviewing it.",
+    sentBody: "Thank you. We'll use it to improve the app, and build the ideas that fit.",
     again: "Send another",
   },
 };
