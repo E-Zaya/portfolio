@@ -3,11 +3,11 @@
    このサイトは :root がダークで、ライトのときだけ html.light が付く。 */
 .ez-process {
   --ez-ink: var(--foreground);
-  --ez-secondary: rgba(226, 232, 255, 0.86);
+  --ez-secondary: var(--text-soft);
   --ez-hair: var(--border);
   --ez-panel: var(--card);
-  --ez-active: #a8caff;
-  --ez-glow: #142b5d;
+  --ez-active: var(--accent-2);
+  --ez-glow: #1f1f1f;
   --ez-serif: var(--font-serif-ja), var(--font-ja), "Hiragino Mincho ProN", serif;
   --ez-height: clamp(490px, 56vw, 572px);
   container-type: inline-size;
@@ -39,7 +39,7 @@ html.light .ez-process {
   height: auto;
   max-height: 65svh;
   object-fit: contain;
-  background: #050d21;
+  background: #131313;
   border-radius: 14px;
   margin-top: 14px;
 }

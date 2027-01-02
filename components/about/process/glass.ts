@@ -53,7 +53,7 @@ export function mountGlass(root: HTMLElement) {
     glow.addColorStop(1, color + "00");
     ctx.fillStyle = glow;
     ctx.fillRect(0, 0, w, h);
-    const tone = dark ? "#f4f8ff" : "#153261";
+    const tone = dark ? "#f2f2f0" : "#153261";
     function ellipse(
       cx: number,
       cy: number,
@@ -142,17 +142,17 @@ export function mountGlass(root: HTMLElement) {
       ctx.restore();
       shape();
       const g = ctx.createLinearGradient(-55, -55, 64, 64);
-      g.addColorStop(0, dark ? "#223c68" : "#fafcff");
+      g.addColorStop(0, dark ? "#2e2e2e" : "#fafcff");
       g.addColorStop(0.55, col + "d8");
-      g.addColorStop(1, dark ? "#223565" : "#e6efff");
+      g.addColorStop(1, dark ? "#2e2e2e" : "#e6efff");
       ctx.fillStyle = g;
       ctx.fill();
       ctx.lineWidth = 1.5;
-      ctx.strokeStyle = dark ? "#e1edffb5" : "#ffffff";
+      ctx.strokeStyle = dark ? "#ffffffb5" : "#ffffff";
       ctx.stroke();
       ctx.save();
       ctx.clip();
-      ctx.strokeStyle = dark ? "#f0f6ff38" : "#1d458525";
+      ctx.strokeStyle = dark ? "#ffffff30" : "#1d458525";
       ctx.lineWidth = 0.5;
       for (let k = -58; k <= 58; k += 12) {
         ctx.beginPath();
@@ -182,8 +182,8 @@ export function mountGlass(root: HTMLElement) {
         a * 0.56,
       );
       light.addColorStop(0, "#ffffffcd");
-      light.addColorStop(0.38, "#cae5ff77");
-      light.addColorStop(1, "#abcfff00");
+      light.addColorStop(0.38, dark ? "#ffffff55" : "#cae5ff77");
+      light.addColorStop(1, dark ? "#ffffff00" : "#abcfff00");
       ctx.save();
       ctx.translate(x, top - 4);
       ctx.scale(1, 0.35);
