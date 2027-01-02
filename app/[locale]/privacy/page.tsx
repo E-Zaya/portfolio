@@ -74,7 +74,7 @@ const CONTENT: Record<
   },
   en: {
     title: "Privacy Policy",
-    updated: "Last updated: December 13, 2026",
+    updated: "Last updated: January 2, 2027",
     intro:
       "This page explains how personal information is handled on this website (ezaya.dev).",
     apps: {
@@ -115,13 +115,13 @@ const CONTENT: Record<
       },
       {
         heading: "8. Contact",
-        body: "To request correction or deletion of your information, or for any questions, please reach out via the email address or phone number in the footer.",
+        body: "To request correction or deletion of your information, or for any questions, please use the email address in the footer, or the form or phone number on the contact page.",
       },
     ],
   },
   mn: {
     title: "Нууцлалын бодлого",
-    updated: "Сүүлд шинэчилсэн: 2026 оны 12-р сарын 13",
+    updated: "Сүүлд шинэчилсэн: 2027 оны 1-р сарын 2",
     intro:
       "Энэ хуудсанд тус вэбсайт (ezaya.dev) дээрх хувийн мэдээллийн боловсруулалтыг тайлбарлав.",
     apps: {
@@ -162,7 +162,7 @@ const CONTENT: Record<
       },
       {
         heading: "8. Холбоо барих",
-        body: "Мэдээллээ засуулах, устгуулах хүсэлт болон асуултаа footer дэх цахим шуудангийн хаяг эсвэл утасны дугаараар илгээнэ үү.",
+        body: "Мэдээллээ засуулах, устгуулах хүсэлт болон асуултаа хуудасны доод хэсэгт байгаа цахим шуудангийн хаягаар, эсвэл «Холбоо барих» хуудасны маягт, утсаар ирүүлнэ үү.",
       },
     ],
   },

@@ -10,6 +10,7 @@
 - TypeMon — an iPhone keyboard that turns Mongolian typed in Latin letters into Cyrillic: https://www.ezaya.dev/ja/apps/typemon
 - Futari — a shared diary for couples: days together, diary, plans and photos: https://www.ezaya.dev/ja/apps/futari
 - Zaza — JLPT N1/N2 practice, ten questions a day: https://www.ezaya.dev/ja/apps/zaza
+- Zaza Lab — the web version of Zaza: a free JLPT N1/N2 study PWA (1,800+ kanji with meanings, SRS review). Built and used for my own N1: passed with 171/180 (vocabulary 60/60).
 - Sain baina uu — a first course in Mongolian, from Cyrillic letters to words and conversation: https://www.ezaya.dev/ja/apps/sain-baina-uu
 - 超やさしい筋トレ (Easy Workout Log) — a workout log where Shiromaru the Pallas's cat demonstrates the form: https://www.ezaya.dev/ja/apps/kintore
 
@@ -20,7 +21,6 @@ Each app page shows its current status and App Store link.
 - OdooTech Time — attendance app for OdooTech LLC (Flutter + Odoo 17, GPS geofencing, device binding, audit log). Live on the App Store and Google Play.
 - OdooTech Corporate Site (proposal) — a new website proposed for Mongolia's Odoo partner (Next.js static export, custom design system): https://odootech-website.vercel.app/
 - Overland Beyond — multilingual luxury-expedition travel site (Odoo → Next.js rebuild): https://overlandbeyond.com/
-- Zaza Lab — free JLPT N1/N2 study PWA (1,800+ kanji with meanings, SRS review). Built and used for my own N1: passed with 171/180 (vocabulary 60/60).
 
 ## Pages
 

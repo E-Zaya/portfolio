@@ -87,7 +87,7 @@ export default function ContactSocials({ locale }: { locale: Locale }) {
         <p className="text-xs text-muted">
           {t.availabilityLabel}
         </p>
-        <p className="mt-2 max-w-xl text-sm leading-7 text-soft">{t.availability}</p>
+        <p className="jp-body mt-2 max-w-xl text-sm leading-7 text-soft">{t.availability}</p>
       </div>
     </div>
   );

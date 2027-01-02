@@ -17,7 +17,7 @@ export default function WorkWithMe({ locale }: { locale: Locale }) {
         <h1 className="heading-display section-title jp-phrase text-balance">
           {t.title}
         </h1>
-        <p className="mt-6 max-w-2xl text-base text-soft sm:text-lg">
+        <p className="jp-body mt-6 max-w-2xl text-base text-soft sm:text-lg">
           {t.description}
         </p>
 

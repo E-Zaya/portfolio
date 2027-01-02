@@ -2,24 +2,24 @@ import type { HeroVisualContent, Messages } from "./types";
 
 export const en = {
   meta: {
-    title: "Zaya — Indie developer, apps and web",
+    title: "Zaya — Developer, apps and web",
     description:
-      "I'm Zaya, an indie developer from Mongolia. After ten years in Japan, I now build iPhone apps and web services in Ulaanbaatar. Here are my own apps, client work, and how they get made.",
+      "I'm Zaya, a developer from Mongolia. After ten years in Japan, I now build apps and websites in Ulaanbaatar. Here are my own apps, client work, and how they get made.",
     pages: {
       about: {
         title: "About",
         description:
-          "About Zaya, an indie developer from Mongolia who lived in Japan for ten years. My background, the languages I work in, and how I build.",
+          "About Zaya, a developer from Mongolia who lived in Japan for ten years. My background, the languages I work in, and my workflow from planning to after release.",
       },
       projects: {
         title: "Case Studies — Apps & Client Work",
         description:
-          "Apps I build and publish myself, and systems and sites running in real client work, with the tech stack behind each.",
+          "My own apps, and the apps and websites I made for clients, with the tech stack behind each.",
       },
       services: {
         title: "Work with me",
         description:
-          "While building and running my own apps, I also work on products for companies and individuals. iPhone apps, web apps, websites. Japanese, Mongolian, English.",
+          "I build apps, websites, and business systems. I take responsibility for the work from planning to upkeep after release. Japanese, Mongolian, English.",
       },
       contact: {
         title: "Contact",
@@ -140,12 +140,12 @@ export const en = {
     projectsEyebrow: "CLIENT WORK",
     projectsTitle: "Client work",
     projectsDescription:
-      "Start with a mobile app shipped to both stores, the corporate site of Mongolia's official Odoo partner, and a multilingual travel site.",
+      "An attendance app on the App Store and Google Play, a multilingual travel site, and a proposal for a company website.",
     projectsLink: "View all projects",
     contactEyebrow: "START A PROJECT",
     contactTitle: "Let's build something together.",
     contactDescription:
-      "While building and running my own apps, I also work on products for companies and individuals. Feel free to get in touch about development projects, contract work, or hiring.",
+      "I build apps, websites, and business systems. Feel free to get in touch about development projects, contract work, or hiring.",
     contactLink: "Open the contact page",
     messengerLink: "Message me on Messenger",
   },
@@ -160,7 +160,7 @@ export const en = {
     paragraphs: [
       "I lived in Japan for ten years, then came home to Mongolia because I wanted to become someone who truly builds things.",
       "Today I build and run my own apps from Ulaanbaatar: a Mongolian keyboard, a shared diary for couples, JLPT practice, a Mongolian course for beginners, and a workout log. I do everything myself, from the idea to the App Store release and the fixes that follow.",
-      "At work, I shipped an attendance app to the App Store and Google Play, and about 300 people now clock in with it every day. I also built a travel site. I currently work as CTO at a development company that builds with AI.",
+      "At work, I shipped an attendance app to the App Store and Google Play, and about 300 people clock in with it every day. I also built a travel site. I currently work as CTO at a development company that builds with AI.",
     ],
     signature: "From Ulaanbaatar, Zaya",
     strengthsEyebrow: "Strengths",
@@ -178,7 +178,7 @@ export const en = {
       {
         title: "Three languages",
         description:
-          "Japanese (JLPT N1, 171 / 180), Mongolian, and English. I can ship for both Japan and Mongolia.",
+          "Japanese (JLPT N1, 171 / 180), Mongolian, and English. I can build apps and websites for people in Japan or Mongolia.",
       },
     ],
     career: {
@@ -198,7 +198,7 @@ export const en = {
         },
         {
           when: "Oct 2026",
-          what: "Became CTO of a development company that builds with AI. Focused on growing the company.",
+          what: "Became CTO of a development company that builds with AI. Working on growing the company.",
         },
         {
           when: "Alongside",
@@ -210,7 +210,7 @@ export const en = {
     },
     characters: {
       title: "App characters",
-      lead: "I make a character for each app myself.",
+      lead: "I also make the characters in my apps myself.",
       items: [
         { name: "Zaza", app: "Zaza" },
         { name: "Shiromaru", app: "Easy Workout Log" },
@@ -340,7 +340,7 @@ export const en = {
       app: "APPS",
     },
     liveLabel: "Live",
-    openLive: "Open the real site",
+    openLive: "See it live",
     detailHint: "See details",
     liveDemo: "View Demo",
     viewCode: "View Code",
@@ -366,7 +366,7 @@ export const en = {
         scope:
           "Handled Flutter app architecture, Riverpod state management, Odoo JSON-RPC integration, custom Odoo 17 backend module, geofencing, device binding, audit logs, and store-release support.",
         focus:
-          "The core design goal was making each attendance punch happen from the right place, the right device, and the intended action. GPS, device IDs, work schedules, server-side intent validation, and audit logs work together to prevent buddy punching and accidental toggles.",
+          "The design makes sure people clock in at the assigned place, from their own device. GPS, device IDs, and work schedules are checked together, and verified again on the server, to prevent buddy punching and clock-in mistakes.",
         behind:
           "A store review DNS issue on a .mn domain became a deep networking problem; I solved it with a custom DNS-over-HTTPS HTTP client and correct TLS/SNI handling.",
       },
@@ -530,16 +530,16 @@ export const en = {
     work: {
       title: "Let's build something together.",
       description:
-        "While building and running my own apps, I also work on products for companies and individuals. I handle everything from planning to release and the upkeep after it.",
+        "I build apps, websites, and business systems. I take responsibility for the work from planning to upkeep after release.",
       itemsTitle: "What I can help with",
       items: [
         {
-          title: "iPhone apps",
-          text: "Swift / SwiftUI and Flutter. App Store review, in-app purchases, and updates after release.",
+          title: "Apps",
+          text: "Swift for iPhone, Flutter for both iPhone and Android. Store review, in-app purchases, and updates after release.",
         },
         {
           title: "Web apps and internal tools",
-          text: "Next.js and Supabase. Attendance, bookings, admin screens: tools people use every day.",
+          text: "Next.js, Supabase, and Odoo. Attendance, bookings, admin screens: tools people use every day.",
         },
         {
           title: "Websites",
@@ -807,9 +807,9 @@ export const en = {
 
     socialTitle: "SNS",
 
-    availabilityLabel: "Available for New Projects",
+    availabilityLabel: "Work with me",
     availability:
-      "iPhone apps, web apps, and websites. I build and run my own apps, and handle a project on my own from planning to release and beyond.",
+      "I build apps, websites, and business systems. I take responsibility for the work from planning to upkeep after release.",
 
     form: {
       nameLabel: "Name",
