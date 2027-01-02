@@ -18,7 +18,8 @@ type Props = {
 
 export function ProjectCard({ project, itemText, t, onClick }: Props) {
   const primaryHref = project.demo ?? project.links?.[0]?.href;
-  const isLive = Boolean(primaryHref) && project.status === "Completed";
+  const isLive =
+    Boolean(primaryHref) && project.status === "Completed" && !project.proposal;
   // ブラウザ枠に出す実URLのホスト名(デモが無い作品は省略)
   const demoHost = project.demo ? new URL(project.demo).hostname : null;
 

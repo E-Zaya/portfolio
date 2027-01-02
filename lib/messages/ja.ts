@@ -3,24 +3,24 @@ import type { HeroVisualContent, Messages } from "./types";
 export const ja = {
   // 中身
   meta: {
-    title: "Zaya — 個人開発者・アプリとWebの開発",
+    title: "Zaya — Developer・アプリとWebの開発",
     description:
-      "モンゴル出身の個人開発者、Zayaです。日本で10年暮らし、現在はウランバートルを拠点に、iPhoneアプリやWebサービスを開発しています。個人開発のアプリ、開発実績、制作の裏側をご紹介します。",
+      "モンゴル出身のDeveloper、Zayaです。日本で10年暮らし、いまはウランバートルでアプリとWebを開発しています。自分のアプリ、仕事でつくったもの、制作の裏側を紹介します。",
     pages: {
       about: {
         title: "私について",
         description:
-          "モンゴル出身、日本で10年暮らした個人開発者 Zaya の自己紹介です。アプリを企画から公開、その後の運用までひとりでつくる流れも紹介します。",
+          "モンゴル出身、日本で10年暮らしたDeveloper、Zayaの自己紹介です。企画から公開のあとまで、ひとりで進める作業の流れも紹介します。",
       },
       projects: {
-        title: "開発実績 — アプリと実案件",
+        title: "開発実績 — 自分のアプリと仕事",
         description:
-          "自分でつくって公開しているアプリと、企業の仕事で動いているシステムやサイト。使った技術とあわせて紹介します。",
+          "自分のアプリと、仕事でつくったアプリやサイトを、使った技術とあわせて紹介します。",
       },
       services: {
         title: "仕事のご相談",
         description:
-          "自分のアプリを開発・運営しながら、企業や個人のプロダクト開発にも携わっています。iPhone アプリ、Web アプリ、Web サイト。日本語・モンゴル語・英語対応。",
+          "アプリ、Web サイト、業務システムをつくります。企画から公開後の運用まで、ひとりで担当します。日本語・モンゴル語・英語対応。",
       },
       contact: {
         title: "お問い合わせ",
@@ -132,12 +132,12 @@ export const ja = {
     projectsEyebrow: "CLIENT WORK",
     projectsTitle: "仕事でつくったもの",
     projectsDescription:
-      "App Store・Google Playで配信中のアプリ、モンゴルのOdoo公式パートナーのコーポレートサイト、多言語の旅行サイトをご覧ください。",
+      "App StoreとGoogle Playで配信中の勤怠アプリ、多言語の旅行サイト、会社サイトの提案です。",
     projectsLink: "開発実績を見る",
     contactEyebrow: "START A PROJECT",
     contactTitle: "一緒に、何かつくりませんか。",
     contactDescription:
-      "自分のアプリを開発・運営しながら、企業や個人のプロダクト開発にも携わっています。ご依頼、業務委託、採用について、お気軽にご連絡ください。",
+      "アプリ、Web サイト、業務システムをつくります。ご依頼、業務委託、採用について、お気軽にご連絡ください。",
     contactLink: "お問い合わせページへ",
     messengerLink: "Messengerで無料相談",
   },
@@ -153,7 +153,7 @@ export const ja = {
     paragraphs: [
       "日本で10年暮らして、本気で「つくる人」になりたくて、モンゴルに帰ってきました。",
       "いまはウランバートルで、自分のアプリをつくって運営しています。モンゴル語のキーボード、ふたりの交換日記、JLPTの対策、モンゴル語の入門、筋トレの記録です。企画からApp Storeへの公開、そのあとの直しまで、一人でやっています。",
-      "仕事では、勤怠アプリをApp StoreとGoogle Playに出し、いまは約300人が毎日の打刻に使っています。旅行サイトもつくりました。いまは、AIを使う開発会社でCTOとして働いています。",
+      "仕事では、勤怠アプリをApp StoreとGoogle Playに出し、約300人が毎日の打刻に使っています。旅行サイトもつくりました。いまは、AIを使う開発会社でCTOとして働いています。",
     ],
     signature: "ウランバートルより　Zaya",
     strengthsEyebrow: "強み",
@@ -171,7 +171,7 @@ export const ja = {
       {
         title: "3つの言語",
         description:
-          "日本語（JLPT N1、171 / 180）、モンゴル語、英語。日本とモンゴルの両方に向けて出せます。",
+          "日本語（JLPT N1、171 / 180）、モンゴル語、英語。日本とモンゴル、どちらに向けたアプリやサイトもつくれます。",
       },
     ],
     career: {
@@ -191,7 +191,7 @@ export const ja = {
         },
         {
           when: "2026年10月",
-          what: "AIを使う開発会社のCTOに。会社を育てる仕事に集中している。",
+          what: "AIを使う開発会社のCTOに。会社を育てる仕事をしている。",
         },
         {
           when: "並行して",
@@ -203,7 +203,7 @@ export const ja = {
     },
     characters: {
       title: "アプリのキャラクター",
-      lead: "アプリごとに、キャラクターも自分でつくっています。",
+      lead: "アプリに出てくるキャラクターも、自分でつくっています。",
       items: [
         { name: "Zaza", app: "Zaza" },
         { name: "しろまる", app: "超やさしい筋トレ" },
@@ -325,7 +325,7 @@ export const ja = {
     otherTitle: "その他の実績",
     featuredBadge: "ピックアップ",
     kindLabels: {
-      client: "実案件",
+      client: "仕事でつくったもの",
       product: "自分のアプリ",
       sample: "制作例",
     },
@@ -360,7 +360,7 @@ export const ja = {
         scope:
           "Flutterアプリ、Riverpod状態管理、Odoo JSON-RPC連携、Odoo 17カスタムモジュール、ジオフェンス、端末バインディング、監査ログ、ストア配信対応まで担当。",
         focus:
-          "「正しい場所に、正しい端末で、正しい意図で打刻する」ことを保証する設計。GPS、端末ID、勤務スケジュール、サーバー側の意図検証を重ね、不正打刻と打刻事故を防ぎました。",
+          "「決められた場所で、本人の端末から打刻する」ことを確かめる設計。GPS、端末ID、勤務スケジュールを重ねて見て、サーバー側でも検証し、不正打刻と打刻ミスを防ぎます。",
         behind:
           "ストア審査で.mnドメインのDNS解決が不安定になった問題は、自作DNS-over-HTTPSクライアントとTLS/SNI制御で乗り越えました。",
       },
@@ -528,16 +528,16 @@ export const ja = {
     work: {
       title: "一緒に、何かつくりませんか。",
       description:
-        "自分のアプリを開発・運営しながら、企業や個人のプロダクト開発にも携わっています。企画から公開、その後の運用まで、ひとりで通して担当します。",
+        "アプリ、Web サイト、業務システムをつくります。企画から公開後の運用まで、ひとりで担当します。",
       itemsTitle: "お手伝いできること",
       items: [
         {
-          title: "iPhone アプリの開発",
-          text: "Swift / SwiftUI と Flutter。App Store の審査、課金、公開後の更新まで。",
+          title: "アプリの開発",
+          text: "iPhone は Swift、iPhone と Android の両方なら Flutter。ストアの審査、課金、公開後の更新まで。",
         },
         {
           title: "Web アプリ・業務の仕組み",
-          text: "Next.js と Supabase。勤怠、予約、管理画面など、毎日使う道具をつくります。",
+          text: "Next.js、Supabase、Odoo。勤怠、予約、管理画面など、毎日使う道具をつくります。",
         },
         {
           title: "Web サイト",
@@ -781,9 +781,9 @@ export const ja = {
 
     socialTitle: "SNS",
 
-    availabilityLabel: "新規案件受付中",
+    availabilityLabel: "お仕事のご相談",
     availability:
-      "iPhone アプリ、Web アプリ、Web サイト。自分のアプリを開発・運営しながら、企画から公開、その後の運用までひとりで担当します。",
+      "アプリ、Web サイト、業務システムをつくります。企画から公開後の運用まで、ひとりで担当します。",
 
     form: {
       nameLabel: "お名前",

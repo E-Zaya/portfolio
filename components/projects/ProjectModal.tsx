@@ -228,15 +228,17 @@ export function ProjectModal({ locale, project, itemText, t, onClose }: Props) {
             >
               {t.kindLabels[project.kind]}
             </span>
-            <span
-              className={`rounded-full border px-3 py-1 text-xs font-normal ${
-                project.status === "Completed"
-                  ? "badge-completed"
-                  : "badge-in-progress"
-              }`}
-            >
-              {status}
-            </span>
+            {!project.proposal && (
+              <span
+                className={`rounded-full border px-3 py-1 text-xs font-normal ${
+                  project.status === "Completed"
+                    ? "badge-completed"
+                    : "badge-in-progress"
+                }`}
+              >
+                {status}
+              </span>
+            )}
             {project.featured && (
               <span className="badge-featured rounded-full border px-3 py-1 text-xs font-normal">
                 {t.featuredBadge}
