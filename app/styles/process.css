@@ -1,4 +1,4 @@
-/* 「私について」の「アプリができるまで。」(components/about/process)。
+/* 「私について」の「作業の流れ」(components/about/process)。
    地・文字・罫線・面はサイトの Token をそのまま使う。
    このサイトは :root がダークで、ライトのときだけ html.light が付く。 */
 .ez-process {
@@ -25,12 +25,22 @@ html.light .ez-process {
   --ez-active: #294cbb;
   --ez-glow: #cbe7fb;
 }
+/* en・mn の見出しは明朝にしない (base.css の heading-display と同じ) */
+.ez-process:not([lang="ja"]) {
+  --ez-serif: var(--font-en), var(--font-ja), system-ui, sans-serif;
+  font-family: var(--font-en), var(--font-ja), system-ui, sans-serif;
+}
 .ez-process :focus-visible {
   outline: 2px solid var(--ez-active);
   outline-offset: 2px;
 }
+/* 中の文字は左端から始まるので、枠は部品の外側に離して出す */
 .ez-process .scroll:focus-visible {
-  outline-offset: -3px;
+  outline: none;
+}
+.ez-process .shell:has(.scroll:focus-visible) {
+  outline: 2px solid var(--ez-active);
+  outline-offset: 12px;
 }
 .ez-process .after video {
   display: block;
@@ -321,82 +331,6 @@ html.light .ez-process {
 .ez-process .after .inside {
   margin: -5px 30px 19px 42px;
 }
-.ez-process .after .sample {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  justify-content: space-between;
-  gap: 10px;
-  padding: 15px 0 0;
-}
-.ez-process .after .sample small {
-  font:
-    500 12px/1.65 -apple-system,
-    sans-serif;
-  color: var(--ez-active);
-}
-.ez-process .after .sample button {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  gap: 7px;
-  padding: 0 14px;
-  min-height: 44px;
-  border: 1px solid var(--ez-hair);
-  border-radius: 24px;
-  background: var(--ez-panel);
-  font:
-    500 13px -apple-system,
-    sans-serif;
-  color: var(--ez-ink);
-  cursor: pointer;
-}
-.ez-process .after .sample button:hover {
-  border-color: var(--ez-active);
-}
-.ez-process .after .sample svg {
-  width: 15px;
-  height: 15px;
-}
-.ez-process .after .movie {
-  position: relative;
-  padding: 19px 10px;
-  text-align: center;
-  margin-top: 12px;
-  background: radial-gradient(ellipse at 50% 100%, #254482, #0c152e 88%);
-  color: #e9f2ff;
-  border-radius: 12px;
-}
-.ez-process .movie .mark {
-  font:
-    500 11px/1.6 ui-monospace,
-    monospace;
-  letter-spacing: 0.12em;
-  color: #a8cdff;
-}
-.ez-process .movie .word {
-  font:
-    500 clamp(23px, 4.8cqw, 37px)/1.55 Georgia,
-    serif;
-  margin: 14px 0 8px;
-  min-height: 1.55em;
-}
-.ez-process .movie .caption {
-  font-size: 13px;
-  color: #d4def6;
-  min-height: 2em;
-}
-.ez-process .movie .line {
-  height: 2px;
-  background: #c3dbff33;
-  overflow: hidden;
-  margin: 14px 5px 0;
-}
-.ez-process .movie .line div {
-  background: #b8daff;
-  height: 100%;
-  transform-origin: left;
-}
 .ez-process .after .mini {
   font-size: 13px;
   color: var(--ez-active);
@@ -411,9 +345,6 @@ html.light .ez-process {
   .ez-process .after summary {
     grid-template-columns: 21px 1fr 16px;
     gap: 9px;
-  }
-  .ez-process .after .sample {
-    padding-top: 11px;
   }
 }
 @media (prefers-reduced-motion: reduce) {
@@ -438,9 +369,6 @@ html.light .ez-process {
 }
 .ez-process .after summary:hover span {
   color: var(--ez-active);
-}
-.ez-process .after .movie {
-  overflow: hidden;
 }
 @container (max-width:480px) {
   .ez-process .control .bar {
@@ -493,9 +421,6 @@ html.light .ez-process {
   .ez-process .control .skip {
     white-space: nowrap;
   }
-}
-.ez-process .after h2 span {
-  display: inline-block;
 }
 .ez-process .after h2 {
   font-size: clamp(19px, 6cqw, 32px);

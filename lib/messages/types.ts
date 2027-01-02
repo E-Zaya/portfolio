@@ -481,10 +481,6 @@ export type Messages = {
     messengerLink: string;
   };
 
-  skills: {
-    eyebrow: string;
-    title: string;
-  };
 
   about: {
     eyebrow: string;

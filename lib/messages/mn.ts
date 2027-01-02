@@ -159,10 +159,6 @@ export const mn = {
     messengerLink: "Messenger-ээр зөвлөгөө авах",
   },
 
-  skills: {
-    eyebrow: "Tech Stack",
-    title: "Өдөр тутам ашигладаг хэрэгслүүд",
-  },
 
   about: {
     eyebrow: "Миний тухай",
