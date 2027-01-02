@@ -405,7 +405,6 @@ export type Messages = {
   hero: {
     eyebrow: string;
     title: string;
-    highlight: string;
     description: string;
     badges: string[];
     primaryCta: string;

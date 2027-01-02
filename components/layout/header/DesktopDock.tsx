@@ -5,7 +5,7 @@ import {
   BookOpenText,
   FolderKanban,
   Mail,
-  Sparkles,
+  MessageCircle,
   UserRound,
   type LucideIcon,
 } from "lucide-react";
@@ -27,7 +27,7 @@ type DesktopDockProps = {
 };
 
 const navIcons: Record<string, LucideIcon> = {
-  "/services": Sparkles,
+  "/services": MessageCircle,
   "/projects": FolderKanban,
   "/blog": BookOpenText,
   "/about": UserRound,
@@ -64,7 +64,7 @@ export default function DesktopDock({
 
         <div className="desktop-dock-nav">
           {items.map((item) => {
-            const Icon = navIcons[item.href] ?? Sparkles;
+            const Icon = navIcons[item.href] ?? MessageCircle;
             const active = isActivePath(currentPath, item.href);
 
             return (

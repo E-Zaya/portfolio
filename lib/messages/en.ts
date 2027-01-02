@@ -62,10 +62,9 @@ export const en = {
   ],
   hero: {
     eyebrow: "/ Get chosen / Work lighter /",
-    title: "From idea to release,\n",
-    highlight: "on my own.",
+    title: "I'm Zaya.",
     description:
-      "A developer from Mongolia who lived in Japan for ten years.",
+      "After ten years in Japan, I came home to Mongolia.\nNow, in Ulaanbaatar, I make apps like a keyboard for my own language and a way to study Japanese.",
     badges: ["Custom Design", "Fast Delivery", "Practical Features"],
     primaryCta: "See the apps",
     secondaryCta: "About me",
