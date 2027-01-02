@@ -3,7 +3,6 @@ import AboutCharacters from "@/components/about/AboutCharacters";
 import AboutHero from "@/components/about/AboutHero";
 import AboutStrengths from "@/components/about/AboutStrengths";
 import AppProcess from "@/components/about/process/AppProcess";
-import Skills from "@/components/home/Skills";
 import type { Locale } from "@/lib/i18n";
 
 export default function AboutContent({ locale }: { locale: Locale }) {
@@ -22,17 +21,11 @@ export default function AboutContent({ locale }: { locale: Locale }) {
       </div>
     </section>
 
-    {/* 日本語は「アプリの作り方」(道具を使う順に見せる)。
-        en・mn は文がまだ無いので、前の Tech Stack のまま */}
-    {locale === "ja" ? (
-      <section className="section-space">
-        <div className="container-custom">
-          <AppProcess />
-        </div>
-      </section>
-    ) : (
-      <Skills locale={locale} />
-    )}
+    <section className="section-space">
+      <div className="container-custom">
+        <AppProcess locale={locale} />
+      </div>
+    </section>
     </div>
   );
 }

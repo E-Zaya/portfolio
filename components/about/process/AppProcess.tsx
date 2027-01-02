@@ -1,6 +1,8 @@
 "use client";
 import { useEffect, useRef, useState } from "react";
-import { after, films, steps, type Film } from "./content";
+import { appItems, appVideo } from "@/data/apps";
+import { getMessages, type Locale } from "@/lib/i18n";
+import { processText, steps, type ProcessText } from "./content";
 import { mountGlass } from "./glass";
 
 const paths = {
@@ -32,7 +34,7 @@ function Icon({ name }: { name: keyof typeof paths }) {
 
 const last = steps.length - 1;
 
-function Stages({ onSkip }: { onSkip: () => void }) {
+function Stages({ text, onSkip }: { text: ProcessText; onSkip: () => void }) {
   const [index, setIndex] = useState(0);
   const [playing, setPlaying] = useState(false);
   const shell = useRef<HTMLDivElement>(null),
@@ -40,6 +42,8 @@ function Stages({ onSkip }: { onSkip: () => void }) {
   const drawing = useRef<ReturnType<typeof mountGlass> | null>(null);
   const current = useRef(0);
   const row = steps[index];
+  const { headline, detail } = text.steps[index];
+  const { ui } = text;
 
   function move(n: number) {
     const i = Math.max(0, Math.min(last, n));
@@ -101,7 +105,7 @@ function Stages({ onSkip }: { onSkip: () => void }) {
         className="scroll"
         role="region"
         tabIndex={0}
-        aria-label="開発工程。上下キーで移動できます"
+        aria-label={ui.region}
         onWheel={stop}
         onPointerDown={stop}
         onTouchStart={stop}
@@ -134,7 +138,7 @@ function Stages({ onSkip }: { onSkip: () => void }) {
         <div className="scene">
           <canvas aria-hidden="true" />
           <div className="top">
-            <h2 className="title">アプリの作り方</h2>
+            <h2 className="title">{text.title}</h2>
           </div>
           <div
             className="copy"
@@ -151,13 +155,13 @@ function Stages({ onSkip }: { onSkip: () => void }) {
               />
               <span className="name">{row.tool}</span>
             </div>
-            <h3 className="lead">{row.headline}</h3>
-            <p className="detail">{row.detail}</p>
+            <h3 className="lead">{headline}</h3>
+            <p className="detail">{detail}</p>
           </div>
         </div>
         <div className="sheets" aria-hidden="true">
           {steps.map((s) => (
-            <div key={s.headline} className="sheet" />
+            <div key={s.tool} className="sheet" />
           ))}
         </div>
       </div>
@@ -168,7 +172,7 @@ function Stages({ onSkip }: { onSkip: () => void }) {
         <div className="bar" aria-hidden="true">
           {steps.map((s, i) => (
             <i
-              key={s.headline}
+              key={s.tool}
               style={{ background: i <= index ? s.color : undefined }}
             />
           ))}
@@ -181,20 +185,21 @@ function Stages({ onSkip }: { onSkip: () => void }) {
             onSkip();
           }}
         >
-          公開後<span>の仕事</span> ↓
+          {ui.skip}
+          <span>{ui.skipRest}</span> ↓
         </button>
         <button
           type="button"
           className="replay"
           onClick={play}
-          aria-label={playing ? "自動再生を停止" : "最初から自動再生"}
+          aria-label={playing ? ui.stopLabel : ui.playLabel}
         >
           <Icon name={playing ? "pause" : "play"} />
-          {playing ? "停止" : "再生"}
+          {playing ? ui.stop : ui.play}
         </button>
         <div className="arrows">
           <button
-            aria-label="前の工程"
+            aria-label={ui.previous}
             type="button"
             disabled={index === 0}
             onClick={() => {
@@ -205,7 +210,7 @@ function Stages({ onSkip }: { onSkip: () => void }) {
             <Icon name="up" />
           </button>
           <button
-            aria-label="次の工程"
+            aria-label={ui.next}
             type="button"
             disabled={index === last}
             onClick={() => {
@@ -221,86 +226,14 @@ function Stages({ onSkip }: { onSkip: () => void }) {
   );
 }
 
-// No media files or third-party services are needed for this placeholder.
-function TypeMonSample() {
-  const [status, setStatus] = useState<"idle" | "playing" | "done">("idle");
-  const box = useRef<HTMLDivElement>(null);
-  useEffect(() => {
-    if (status !== "playing") return;
-    const el = box.current!;
-    const word = el.querySelector<HTMLElement>(".word")!;
-    const caption = el.querySelector<HTMLElement>(".caption")!;
-    const progress = el.querySelector<HTMLElement>(".line div")!;
-    const reduced = matchMedia("(prefers-reduced-motion: reduce)");
-    const begin = performance.now();
-    let frame = 0;
-    function tick(now: number) {
-      const seconds = reduced.matches
-        ? 6
-        : Math.min(6, Math.max(0, (now - begin) / 1000));
-      const latin = "sain baina uu";
-      word.textContent =
-        seconds < 2.4
-          ? latin.slice(
-              0,
-              1 + Math.floor((latin.length - 1) * Math.min(1, seconds / 1.55)),
-            )
-          : "Сайн байна уу";
-      word.style.opacity = String(Math.min(1, Math.abs(seconds - 2.4) * 5));
-      caption.textContent =
-        seconds < 2.4
-          ? "いつものラテン文字で打つ。"
-          : seconds < 4.4
-            ? "そのまま、キリル文字に。"
-            : "TypeMon　モンゴル語キーボード";
-      progress.style.transform = "scaleX(" + seconds / 6 + ")";
-      if (seconds < 6) frame = requestAnimationFrame(tick);
-      else setStatus("done");
-    }
-    frame = requestAnimationFrame(tick);
-    return () => cancelAnimationFrame(frame);
-  }, [status]);
-  return (
-    <>
-      <p>たとえばTypeMonなら、いつもの打ち方で母語の文字が現れる瞬間です。</p>
-      <div className="sample">
-        <small>TypeMon　／　6秒の紹介動画案</small>
-        <button
-          type="button"
-          onClick={() => setStatus(status === "playing" ? "idle" : "playing")}
-          aria-expanded={status !== "idle"}
-        >
-          <Icon name={status === "playing" ? "pause" : "play"} />
-          {status === "playing"
-            ? "停止"
-            : status === "idle"
-              ? "動きを見る"
-              : "もう一度見る"}
-        </button>
-      </div>
-      <div
-        className="movie"
-        hidden={status === "idle"}
-        ref={box}
-        role="img"
-        aria-label="ラテン文字の sain baina uu がキリル文字の Сайн байна уу に変わる"
-      >
-        <div className="mark">TYPEMON　/　iPhone</div>
-        <div className="word" lang="mn" />
-        <div className="caption" />
-        <div className="line">
-          <div />
-        </div>
-      </div>
-    </>
-  );
-}
-function Video({ film }: { film: Film }) {
+type Film = { title: string; src: string; poster: string; description: string };
+
+function Video({ film, error }: { film: Film; error: string }) {
   const [failed, setFailed] = useState(false);
   return (
     <figure>
       {failed ? (
-        <p role="status">この動画を読み込めませんでした。</p>
+        <p role="status">{error}</p>
       ) : (
         <video
           aria-label={film.title}
@@ -310,27 +243,25 @@ function Video({ film }: { film: Film }) {
           poster={film.poster}
           src={film.src}
           onError={() => setFailed(true)}
-        >
-          {film.captions && (
-            <track
-              kind="captions"
-              label="日本語"
-              srcLang="ja"
-              src={film.captions}
-              default
-            />
-          )}
-        </video>
+        />
       )}
       <figcaption>
-        {film.title}
-        {film.description && "　／　" + film.description}
+        {film.title}　／　{film.description}
       </figcaption>
     </figure>
   );
 }
 const topics = ["film", "shield", "chat"] as const;
-export default function AppProcess({ videos = films }: { videos?: Film[] }) {
+export default function AppProcess({ locale }: { locale: Locale }) {
+  const text = processText[locale];
+  const { after } = text;
+  const names = getMessages(locale).apps.items;
+  // 5 アプリの縦の紹介動画 (アプリのページの 1 枚目と同じ)。声は無く、説明は画面の文字
+  const films = appItems.map((app) => ({
+    title: names[app.slug].name,
+    description: text.films[app.slug],
+    ...appVideo(app, locale),
+  }));
   const section = useRef<HTMLElement>(null);
   function skip() {
     section.current?.focus({ preventScroll: true });
@@ -342,20 +273,16 @@ export default function AppProcess({ videos = films }: { videos?: Film[] }) {
     });
   }
   return (
-    <div className="ez-process" lang="ja">
+    <div className="ez-process" lang={locale}>
       <div className="journey">
-        <Stages onSkip={skip} />
+        <Stages text={text} onSkip={skip} />
         <section
           className="after"
           ref={section}
           tabIndex={-1}
-          aria-label="公開後の仕事"
+          aria-label={after.heading}
         >
-          <h2>
-            {after.heading.map((line) => (
-              <span key={line}>{line}</span>
-            ))}
-          </h2>
+          <h2>{after.heading}</h2>
           <p className="intro">{after.intro}</p>
           {after.items.map((item, i) => (
             <details
@@ -375,16 +302,13 @@ export default function AppProcess({ videos = films }: { videos?: Film[] }) {
               </summary>
               <div className="inside">
                 <p>{item.body}</p>
-                {i === 0 &&
-                  (videos.length ? (
-                    <div className="films">
-                      {videos.map((v) => (
-                        <Video film={v} key={v.src} />
-                      ))}
-                    </div>
-                  ) : (
-                    <TypeMonSample />
-                  ))}
+                {i === 0 && (
+                  <div className="films">
+                    {films.map((film) => (
+                      <Video film={film} error={text.ui.videoError} key={film.src} />
+                    ))}
+                  </div>
+                )}
                 {item.example && <p className="mini">{item.example}</p>}
               </div>
             </details>

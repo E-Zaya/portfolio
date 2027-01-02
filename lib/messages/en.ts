@@ -150,10 +150,6 @@ export const en = {
     messengerLink: "Message me on Messenger",
   },
 
-  skills: {
-    eyebrow: "Tech Stack",
-    title: "Tools I build with",
-  },
   about: {
     eyebrow: "About",
     title: "Hi, I'm Zaya.",

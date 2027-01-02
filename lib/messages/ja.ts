@@ -142,10 +142,6 @@ export const ja = {
     messengerLink: "Messengerで無料相談",
   },
 
-  skills: {
-    eyebrow: "Tech Stack",
-    title: "普段つかっている道具",
-  },
   about: {
     eyebrow: "私について",
     title: "はじめまして、Zayaです。",
