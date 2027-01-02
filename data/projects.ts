@@ -19,6 +19,8 @@ export type ProjectItem = {
   links?: readonly ProjectLink[];
   status: ProjectStatus;
   featured?: boolean;
+  /** 提案で、依頼主の本番には出ていない。「公開中」「完了」を出さない */
+  proposal?: boolean;
   kind: ProjectKind;
   category: ProjectCategory;
 };
@@ -71,6 +73,7 @@ export const projectItems = [
     tech: ["Next.js", "TypeScript", "React", "Static Export", "Custom Design System"],
     demo: "https://odootech-website.vercel.app/",
     status: "Completed",
+    proposal: true,
     featured: true,
     kind: "client",
   },

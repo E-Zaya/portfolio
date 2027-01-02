@@ -5,7 +5,7 @@ export default function manifest(): MetadataRoute.Manifest {
     name: "Zaya Dev — Portfolio",
     short_name: "Zaya Dev",
     description:
-      "Zaya — an indie developer building iPhone apps and web services.",
+      "Zaya — a developer building apps, websites, and business systems.",
     start_url: "/ja",
     display: "standalone",
     // CSS 変数を使えないので tokens.css の --background (dark) の値を写す
